@@ -303,6 +303,8 @@ export class CrawlItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           row('CRAWLSPACE.Item.Stat', system.stat)
           if (item.actor) row('CRAWLSPACE.Item.Check', Handlebars.helpers.crawlSigned(system.checkBonus))
           row('CRAWLSPACE.Item.Cooldown', system.cooldownAtRank ?? system.cooldown)
+          if (system.aiFavor?.value)
+            row('CRAWLSPACE.AiFavor.Label', game.i18n.format(system.aiFavor.noDamageEffect ? 'CRAWLSPACE.AiFavor.RatingNoEffect' : 'CRAWLSPACE.AiFavor.Rating', { value: system.aiFavor.value }))
           if (item.type === 'spell') {
             row('CRAWLSPACE.Stat.Mana', system.mana)
             row('CRAWLSPACE.Item.Range', system.range)

@@ -1,0 +1,146 @@
+{{!-- The Merchant sheet's Shop tab (sheets/merchant-sheet.ts, apps/shop.ts): who is shopping, their gold, the merchant's purse and today's haggle, then Buy, Personal Space, Sell and Services. Controls here use data attributes, not names: they never submit the sheet. --}}
+<section class="tab merchant-shop crawl-shop {{tab.cssClass}}" data-group="primary" data-tab="shop">
+  {{#if shopOnly}}
+  <header class="merchant-shop-title">
+    <img src="{{portrait}}" alt="">
+    <div>
+      <h2>{{merchantName}}</h2>
+      {{#if restaurant}}<p class="merchant-restaurant"><i class="fa-solid fa-burger"></i> {{restaurant.name}}{{#if restaurant.food}} · {{restaurant.food}}{{/if}}{{#if restaurant.vibe}} · <i>{{restaurant.vibe}}</i>{{/if}}</p>{{/if}}
+    </div>
+  </header>
+  {{/if}}
+  {{#unless ruleOn}}<p class="notification warning">{{localize "CRAWLSPACE.Shop.RuleOffHint"}}</p>{{/unless}}
+  {{#unless enabled}}<p class="notification warning">{{localize "CRAWLSPACE.Shop.NotOpen"}}</p>{{/unless}}
+  {{#if spacesOff}}<p class="notification warning">{{localize "CRAWLSPACE.Shop.SpacesOffHint"}}</p>{{/if}}
+
+  <header class="crawl-shop-head">
+    <p class="crawl-shop-kind"><b>{{kind}}</b> · {{trades}}{{#if (and restaurant (not shopOnly))}}<br><span class="merchant-restaurant"><i class="fa-solid fa-burger"></i> {{restaurant.name}}{{#if restaurant.food}} · {{restaurant.food}}{{/if}}{{#if restaurant.vibe}} · <i>{{restaurant.vibe}}</i>{{/if}}</span>{{/if}}</p>
+    {{#if isGM}}
+    <button type="button" class="icon" data-action="shopAnnounce" data-tooltip="{{localize 'CRAWLSPACE.Shop.OpenForPlayers'}}" aria-label="{{localize 'CRAWLSPACE.Shop.OpenForPlayers'}}"><i class="fa-solid fa-bullhorn"></i></button>
+    <button type="button" class="icon" data-action="shopConfigure" data-tooltip="{{localize 'CRAWLSPACE.Shop.Config.Control'}}" aria-label="{{localize 'CRAWLSPACE.Shop.Config.Control'}}"><i class="fa-solid fa-gear"></i></button>
+    {{/if}}
+  </header>
+
+  <div class="crawl-shop-buyer">
+    {{#if buyers.length}}
+    <span class="crawl-shop-shopper"><span>{{localize "CRAWLSPACE.Shop.Shopper"}}</span>
+      <select data-shop-buyer aria-label="{{localize 'CRAWLSPACE.Shop.Shopper'}}">{{#each buyers}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+    </span>
+    {{#if buyer}}<span class="crawl-shop-gold"><i class="fa-solid fa-coins"></i> {{localize "CRAWLSPACE.Shop.Gold" gold=buyer.gold}}</span>{{/if}}
+    {{else}}
+    <p class="hint">{{localize "CRAWLSPACE.Shop.NoBuyer"}}</p>
+    {{/if}}
+    <span class="crawl-shop-purse" data-tooltip="{{localize 'CRAWLSPACE.Shop.PurseHint'}}"><i class="fa-solid fa-sack-dollar"></i>
+      {{#if isGM}}{{localize "CRAWLSPACE.Shop.PurseLabel"}} <input type="number" min="0" data-shop-field="purse" value="{{purse.left}}" aria-label="{{localize 'CRAWLSPACE.Shop.PurseLabel'}}"> / {{purse.maxText}}
+      {{else}}{{localize "CRAWLSPACE.Shop.PurseOf" gold=purse.leftText max=purse.maxText}}{{/if}}
+    </span>
+  </div>
+  {{#if haggle}}
+  <div class="crawl-shop-haggle">
+    {{#if haggle.done}}
+      <span class="{{#if haggle.better}}better{{/if}}{{#if haggle.worse}}worse{{/if}}">{{#if haggle.better}}{{localize "CRAWLSPACE.Shop.HaggleBetter" percent=haggle.percent}}{{else if haggle.worse}}{{localize "CRAWLSPACE.Shop.HaggleWorse" percent=haggle.percent}}{{else}}{{localize "CRAWLSPACE.Shop.HaggleNone"}}{{/if}}</span>
+    {{else}}
+      <button type="button" data-action="shopNegotiate" data-tooltip="{{haggle.hint}}"><i class="fa-solid fa-handshake"></i> {{localize "CRAWLSPACE.Shop.Negotiate"}}</button>
+      <span class="hint">{{haggle.hint}}</span>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  <nav class="crawl-shop-tabs" aria-label="{{localize 'CRAWLSPACE.Shop.Tabs'}}">
+    {{#each tabs}}<button type="button" data-action="shopTab" data-shop-tab="{{id}}" {{#if active}}class="active" aria-pressed="true"{{/if}}>{{label}}</button>{{/each}}
+    {{#if isGM}}<span class="shop-browse">{{crawlBrowse tab="items"}}</span>{{/if}}
+  </nav>
+
+  <div class="crawl-shop-list">
+  {{#if (eq shopTab "buy")}}
+    {{#each goods}}
+    <div class="crawl-shop-row" data-id="{{id}}">
+      <img src="{{img}}" alt="">
+      <span class="name">{{name}}</span>
+      {{#if @root.isGM}}
+      <span class="gm-field" data-tooltip="{{localize 'CRAWLSPACE.Shop.StockHint'}}">×<input type="number" min="0" data-shop-field="quantity" value="{{stock}}" aria-label="{{localize 'CRAWLSPACE.Item.Quantity'}}"></span>
+      <span class="gm-field" data-tooltip="{{localize 'CRAWLSPACE.Shop.ListHint'}}"><i class="fa-solid fa-coins"></i><input type="number" min="0" data-shop-field="price" value="{{list}}" aria-label="{{localize 'CRAWLSPACE.Shop.ListPrice'}}"></span>
+      {{else}}<span class="qty">×{{quantity}}</span>{{/if}}
+      <span class="price">{{price}}</span>
+      {{#if forSale}}
+      <input type="number" data-shop-qty value="1" min="1" max="{{max}}" aria-label="{{localize 'CRAWLSPACE.Item.Quantity'}}">
+      <button type="button" data-action="shopBuy" {{#unless @root.buyer}}disabled data-off{{/unless}}>{{localize "CRAWLSPACE.Shop.Buy"}}</button>
+      {{else}}<span class="reason">{{#if list}}{{localize "CRAWLSPACE.Shop.SoldOutShort"}}{{else}}{{localize "CRAWLSPACE.Shop.Unpriced"}}{{/if}}</span>{{/if}}
+      {{#if @root.isGM}}<a class="shop-carried {{#if carried}}active{{/if}}" data-action="shopCarry" data-tooltip="{{#if carried}}{{localize 'CRAWLSPACE.Shop.Carried'}}{{else}}{{localize 'CRAWLSPACE.Shop.NotCarried'}}{{/if}}"><i class="fa-solid fa-sack"></i></a><a data-action="shopEdit" data-tooltip="{{localize 'CRAWLSPACE.Shop.EditItem'}}"><i class="fa-solid fa-pen"></i></a><a data-action="shopRemove" data-tooltip="{{localize 'CRAWLSPACE.Shop.RemoveItem'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+    </div>
+    {{else}}
+    <p class="hint">{{localize "CRAWLSPACE.Shop.NoStock"}}{{#if isGM}} {{localize "CRAWLSPACE.Shop.DropHint"}}{{/if}}</p>
+    {{/each}}
+  {{/if}}
+
+  {{#if (eq shopTab "space")}}
+    {{#if buyer}}<p class="hint">{{#if buyer.space}}{{localize "CRAWLSPACE.Shop.YourSpace" name=buyer.space level=buyer.spaceLevel}}{{else}}{{localize "CRAWLSPACE.Shop.NoSpaceYet"}}{{/if}}</p>{{/if}}
+    {{#each spaceGroups}}
+    <h3>{{label}}</h3>
+    {{#each rows}}
+    <div class="crawl-shop-row {{#unless forSale}}refused{{/unless}}" data-id="{{id}}">
+      <img src="{{img}}" alt="">
+      <span class="name" {{#if summary}}data-tooltip="{{summary}}"{{/if}}>{{name}} <small>{{localize "CRAWLSPACE.Shop.FloorN" floor=floor}}</small></span>
+      {{#if @root.isGM}}<span class="gm-field" data-tooltip="{{localize 'CRAWLSPACE.Shop.ListHint'}}"><i class="fa-solid fa-coins"></i><input type="number" min="0" data-shop-field="price" value="{{list}}" aria-label="{{localize 'CRAWLSPACE.Shop.ListPrice'}}"></span>{{/if}}
+      <span class="price">{{price}}</span>
+      {{#if reason}}<span class="reason">{{reason}}</span>{{/if}}
+      {{#if forSale}}<button type="button" data-action="shopBuy">{{localize "CRAWLSPACE.Shop.Buy"}}</button>{{/if}}
+    </div>
+    {{/each}}
+    {{/each}}
+  {{/if}}
+
+  {{#if (eq shopTab "sell")}}
+    {{#each sell}}
+    <div class="crawl-shop-row {{#if reason}}refused{{/if}}" data-id="{{id}}">
+      <img src="{{img}}" alt="">
+      <span class="name">{{name}}</span>
+      <span class="qty">×{{quantity}}</span>
+      {{#if reason}}<span class="reason">{{reason}}</span>{{else}}
+      <span class="price">{{offer}}</span>
+      <input type="number" data-shop-qty value="1" min="1" max="{{max}}" aria-label="{{localize 'CRAWLSPACE.Item.Quantity'}}">
+      <button type="button" data-action="shopSell">{{localize "CRAWLSPACE.Shop.Sell"}}</button>
+      {{/if}}
+    </div>
+    {{else}}
+    <p class="hint">{{#if buyer}}{{localize "CRAWLSPACE.Shop.NothingToSell"}}{{else}}{{localize "CRAWLSPACE.Shop.NoBuyer"}}{{/if}}</p>
+    {{/each}}
+  {{/if}}
+
+  {{#if (eq shopTab "services")}}
+    {{#with services}}
+    {{#if safeRoom}}
+    <h3>{{localize "CRAWLSPACE.Shop.ServiceKind.safeRoom"}}</h3>
+    {{#each safeRoom}}
+    <div class="crawl-shop-row"><span class="name">{{label}}</span><span class="price">{{price}}</span><button type="button" data-action="shopService" data-service="{{key}}">{{localize "CRAWLSPACE.Shop.Pay"}}</button></div>
+    {{/each}}
+    {{/if}}
+    {{#if lessons}}
+    <h3>{{localize "CRAWLSPACE.Shop.ServiceKind.lessons"}}</h3>
+    <p class="hint">{{localize "CRAWLSPACE.Shop.LessonHint"}}</p>
+    {{#each lessons}}
+    <div class="crawl-shop-row" data-id="{{id}}"><span class="name">{{localize "CRAWLSPACE.Shop.LessonRow" name=name rank=rank}}</span>
+      {{#if done}}<span class="reason">{{localize "CRAWLSPACE.Shop.LessonTaken"}}</span>{{else}}<span class="price">{{price}}</span><button type="button" data-action="shopService" data-service="lesson">{{localize "CRAWLSPACE.Shop.Pay"}}</button>{{/if}}
+    </div>
+    {{/each}}
+    {{/if}}
+    {{#if repair}}
+    <h3>{{localize "CRAWLSPACE.Shop.ServiceKind.repair"}}</h3>
+    {{#each repair}}
+    <div class="crawl-shop-row" data-id="{{id}}"><span class="name">{{name}}</span><span class="qty">{{localize "CRAWLSPACE.Shop.Steps" steps=steps}}</span><span class="price">{{price}}</span><button type="button" data-action="shopService" data-service="repair">{{localize "CRAWLSPACE.Shop.Pay"}}</button></div>
+    {{else}}<p class="hint">{{localize "CRAWLSPACE.Shop.NothingBroken"}}</p>
+    {{/each}}
+    {{/if}}
+    {{#if appraisal}}
+    <h3>{{localize "CRAWLSPACE.Shop.ServiceKind.appraisal"}}</h3>
+    {{#each appraisal}}
+    <div class="crawl-shop-row" data-id="{{id}}"><span class="name">{{name}}</span><span class="price">{{price}}</span><button type="button" data-action="shopService" data-service="appraise">{{localize "CRAWLSPACE.Shop.Pay"}}</button></div>
+    {{else}}<p class="hint">{{localize "CRAWLSPACE.Shop.NothingToAppraise"}}</p>
+    {{/each}}
+    {{/if}}
+    {{else}}
+    <p class="hint">{{localize "CRAWLSPACE.Shop.NoBuyer"}}</p>
+    {{/with}}
+  {{/if}}
+  </div>
+</section>

@@ -57,6 +57,8 @@ import { CrawlItem } from './documents/item'
 import { CrawlCombat, promptDeclaration } from './combat/combat'
 import { createCombatTracker } from './combat/tracker'
 import { CrawlerSheet, MobSheet, NpcSheet } from './sheets/actor-sheets'
+import { MerchantSheet } from './sheets/merchant-sheet'
+import { setMerchantSheetClass } from './sheets/merchant-registry'
 import { TokenMakerApp } from './apps/token-maker'
 import { HeadshotMakerApp } from './apps/headshot-maker'
 import { CrawlItemSheet } from './sheets/item-sheet'
@@ -97,6 +99,7 @@ import { registerHomebrewMenu } from './settings/homebrew-menu'
 import { registerHandRules } from './rules/hands-upkeep'
 import { registerScrollPicker } from './actors/scrolls'
 import { registerChatPopout } from './chat/popout'
+import { registerAiFavorHooks } from './combat/ai-favor'
 import { registerMessenger } from './apps/messenger'
 import { registerFlavorTooltip } from './canvas/flavor-tooltip'
 import { registerMinimap } from './canvas/minimap'
@@ -104,6 +107,7 @@ import { readImportFile } from './import/account-import'
 import { openAccountImport } from './apps/account-import'
 import { NeighborhoodBuilder, compileFieldGuide, createBlank, registerJournals } from './journals/register'
 import { bestiaryApi, registerBestiary } from './apps/bestiary'
+import { bestiaryArtApi, registerBestiaryArt } from './apps/bestiary-art'
 
 const TEMPLATES = [
   'chat/card-footer',
@@ -182,6 +186,7 @@ Hooks.once('init', () => {
   // The action economy: Actions, Interrupts, Step and Move each round, and the Step/Move ruler colours.
   registerEconomySettings()
   registerEconomyHooks()
+  registerAiFavorHooks()
   registerMovementRuler()
   void foundry.applications.handlebars.loadTemplates([ECONOMY_TEMPLATE])
   CONFIG.CRAWLSPACE = config
@@ -272,6 +277,9 @@ Hooks.once('init', () => {
   sheets.registerSheet(Actor, 'crawlspace', CrawlerSheet, { types: ['crawler'], makeDefault: true, label: 'CRAWLSPACE.Sheet.Crawler' })
   sheets.registerSheet(Actor, 'crawlspace', MobSheet, { types: ['mob', 'minion', 'companion'], makeDefault: true, label: 'CRAWLSPACE.Sheet.Mob' })
   sheets.registerSheet(Actor, 'crawlspace', NpcSheet, { types: ['npc'], makeDefault: true, label: 'CRAWLSPACE.Sheet.Npc' })
+  // Merchant NPCs open on it without being picked (documents/actor.ts _getSheetClass).
+  sheets.registerSheet(Actor, 'crawlspace', MerchantSheet, { types: ['npc'], makeDefault: false, label: 'CRAWLSPACE.Sheet.Merchant' })
+  setMerchantSheetClass(MerchantSheet)
   sheets.registerSheet(Actor, 'crawlspace', PersonalSpaceSheet, { types: ['personalSpace'], makeDefault: true, label: 'CRAWLSPACE.Sheet.PersonalSpace' })
   hideSpaceTypes(CONFIG.Actor.documentClass, 'personalSpace')
   hideSpaceTypes(CONFIG.Item.documentClass, 'spaceUpgrade')
@@ -359,6 +367,7 @@ Hooks.once('init', () => {
   registerMinimap()
   registerJournals()
   registerBestiary()
+  registerBestiaryArt()
   registerCraftSettings()
   registerCrafting()
   registerElites()
@@ -369,7 +378,7 @@ Hooks.once('init', () => {
   registerShop()
   registerGearSets()
 
-  game.crawlspace = { config, startBossBattle, openParties, openHeadshotMaker: (actor: any) => HeadshotMakerApp.open(actor), openGrinding, openAwards, openBuilder, performUpkeep, openTime, advanceTime, settleTime, rest, importCharacter, importFile, openUpkeep, fillActorDamage, calibrateGrid, useAttack: useAttackRow, useAction: useActionRow, declareAttack: () => game.combat && promptDeclaration(game.combat), openTokenMaker: (actor: any, options?: { source?: string; foreground?: string; pixelArt?: boolean }) => TokenMakerApp.open(actor, options), openNeighborhoodBuilder: () => new NeighborhoodBuilder().render({ force: true }), createBlankJournal: createBlank, compileFieldGuide, bestiary: bestiaryApi, openBestiary: bestiaryApi.open, openCrafting: (actor?: any) => openCraftingFor(actor), encounter: encounterApi, skillCreator: skillCreatorApi, importHomebrew, leaderboard: leaderboardApi, minimapMarker: minimapMarkerApi, priceItems: itemEconomyApi.priceItems, economy: itemEconomyApi, shop: shopApi, openCompendiumBrowser: (tab?: string, filter?: string) => CompendiumBrowser.open(tab, { filter }), openLootTables: openLootBoxManager, exploreCheck }
+  game.crawlspace = { config, startBossBattle, openParties, openHeadshotMaker: (actor: any) => HeadshotMakerApp.open(actor), openGrinding, openAwards, openBuilder, performUpkeep, openTime, advanceTime, settleTime, rest, importCharacter, importFile, openUpkeep, fillActorDamage, calibrateGrid, useAttack: useAttackRow, useAction: useActionRow, declareAttack: () => game.combat && promptDeclaration(game.combat), openTokenMaker: (actor: any, options?: { source?: string; foreground?: string; pixelArt?: boolean }) => TokenMakerApp.open(actor, options), openNeighborhoodBuilder: () => new NeighborhoodBuilder().render({ force: true }), createBlankJournal: createBlank, compileFieldGuide, bestiary: bestiaryApi, bestiaryArt: bestiaryArtApi, openBestiary: bestiaryApi.open, openCrafting: (actor?: any) => openCraftingFor(actor), encounter: encounterApi, skillCreator: skillCreatorApi, importHomebrew, leaderboard: leaderboardApi, minimapMarker: minimapMarkerApi, priceItems: itemEconomyApi.priceItems, economy: itemEconomyApi, shop: shopApi, openCompendiumBrowser: (tab?: string, filter?: string) => CompendiumBrowser.open(tab, { filter }), openLootTables: openLootBoxManager, exploreCheck }
 })
 
 /** A new crawler's tokens are linked to it unless the creator said otherwise. */

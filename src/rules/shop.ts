@@ -51,16 +51,18 @@ export function categoryOf(item: { type: string; name?: string; system?: any }):
   }
 }
 
-/** A merchant's purse for buying from crawlers: 500 × Floor² gold a day. */
-export const merchantPurse = (floor: number) => {
+/** A merchant's purse for buying from crawlers: 500 × Floor² gold a day, or the GM's own daily amount. */
+export const merchantPurse = (floor: number, fixed = 0) => {
+  const own = Math.max(0, Math.floor(Number(fixed) || 0))
+  if (own > 0) return own
   const f = Math.max(1, Math.floor(Number(floor) || 1))
   return 500 * f * f
 }
 
 /** Gold the merchant has left today; a new day refills the purse. */
-export function purseLeft(state: { day?: number; spent?: number } | null | undefined, today: number, floor: number) {
+export function purseLeft(state: { day?: number; spent?: number } | null | undefined, today: number, floor: number, fixed = 0) {
   const spent = state && Math.floor(Number(state.day)) === Math.floor(today) ? Math.max(0, Math.floor(Number(state.spent) || 0)) : 0
-  return Math.max(0, merchantPurse(floor) - spent)
+  return Math.max(0, merchantPurse(floor, fixed) - spent)
 }
 
 /** Success levels of a Negotiation check, by its outcome (rules/core.ts outcomeLabel's check names). */
@@ -122,8 +124,16 @@ export type MerchantState = {
   /** Its stock never runs out. */
   unlimited: boolean
   services: Record<ServiceKind, boolean>
+  /** Gold a day for buying from crawlers; 0 uses 500 × Floor². */
+  purseMax: number
   /** Today's purse: the day it was last used and the gold spent that day. */
   purse: { day: number; spent: number }
+  /** A Bopca Protector: a safe room's keeper (food, drink, rooms, Personal Spaces; haggles only downward, to 25%). */
+  bopca: boolean
+  /** A Bopca's safe room: the restaurant it copies. */
+  restaurant: { name: string; food: string; vibe: string }
+  /** A Bopca's prices for Personal Space entries (by the pack entry's id) where the GM changed them. */
+  spacePrices: Record<string, number>
   /** One negotiation a day per crawler (actor id): its shift and day. */
   haggles: Record<string, { shift: number; day: number; outcome?: string }>
 }
@@ -139,14 +149,82 @@ export function merchantState(flag: any): MerchantState {
     floor: Math.max(0, Math.floor(Number(value.floor) || 0)),
     unlimited: !!value.unlimited,
     services,
+    purseMax: Math.max(0, Math.floor(Number(value.purseMax) || 0)),
     purse: { day: Math.floor(Number(value.purse?.day) || 0), spent: Math.max(0, Math.floor(Number(value.purse?.spent) || 0)) },
+    bopca: !!value.bopca,
+    restaurant: { name: String(value.restaurant?.name ?? ''), food: String(value.restaurant?.food ?? ''), vibe: String(value.restaurant?.vibe ?? '') },
     haggles: value.haggles && typeof value.haggles === 'object' ? value.haggles : {},
+    spacePrices: Object.fromEntries(
+      Object.entries(value.spacePrices && typeof value.spacePrices === 'object' ? value.spacePrices : {})
+        .map(([id, gold]) => [id, Math.max(0, Math.floor(Number(gold) || 0))] as [string, number]),
+    ),
   }
 }
 
 /** Today's haggle for a crawler with this merchant (0 if they haven't negotiated today). */
 export function haggleFor(state: MerchantState, actorId: string, today: number) {
   const entry = state.haggles[actorId]
-  return entry && Math.floor(Number(entry.day)) === Math.floor(today) ? clampShift(entry.shift) : 0
+  if (!entry || Math.floor(Number(entry.day)) !== Math.floor(today)) return 0
+  return state.bopca ? bopcaClamp(entry.shift) : clampShift(entry.shift)
 }
 export const negotiatedToday = (state: MerchantState, actorId: string, today: number) => Math.floor(Number(state.haggles[actorId]?.day)) === Math.floor(today) && actorId in state.haggles
+
+/* ------------------------------------------------------------- Bopca Protectors ------------------------------------------------------------- */
+
+/** A Bopca's prices only come down: 10% a success level, at most 25%. */
+export const BOPCA_HAGGLE_CAP = 0.25
+/** Bopca Protectors sell Personal Spaces and their upgrades from this floor. */
+export const BOPCA_SPACE_FLOOR = 4
+
+export const bopcaClamp = (shift: number) => Math.min(BOPCA_HAGGLE_CAP, Math.max(0, Number(shift) || 0))
+/** The discount a Negotiation check earns from a Bopca: never worse than list. */
+export const bopcaShift = (levels: number) => bopcaClamp(Math.max(0, Math.floor(Number(levels) || 0)) * HAGGLE_STEP)
+
+/** What this merchant asks for one unit: a Bopca's list less its discount, anyone else's buyPrice. */
+export function askPrice(state: Pick<MerchantState, 'bopca' | 'kind'>, list: number, shift = 0) {
+  const base = Math.max(0, Math.floor(Number(list) || 0))
+  if (state.bopca) return Math.floor(base * (1 - bopcaClamp(shift)))
+  return buyPrice(base, state.kind, shift)
+}
+
+/** Personal Space entries (spaceUpgrade kinds) a Bopca sells. */
+export const BOPCA_SPACE_KINDS = ['level', 'upgrade', 'attachment', 'tableUpgrade'] as const
+
+export type SpaceEntry = { kind: string; floor: number; spaceLevel: number; price: number }
+export type SpaceRefusal = '' | 'Floor' | 'NeedSpace' | 'HaveSpace' | 'HaveLevel' | 'LevelOrder'
+
+/**
+ * Why a crawler can't buy this Personal Space entry from a Bopca, or ''. `ownLevel` is the Level of the space they own
+ * (0: none). A new space is Level 1; each Level after it is bought in order; anything else needs a space to go in.
+ */
+export function spaceRefusal(entry: SpaceEntry, crawlerFloor: number, ownLevel: number): SpaceRefusal {
+  const floor = Math.floor(Number(crawlerFloor) || 0)
+  if (floor < Math.max(BOPCA_SPACE_FLOOR, Math.floor(Number(entry.floor) || 0))) return 'Floor'
+  const own = Math.max(0, Math.floor(Number(ownLevel) || 0))
+  if (entry.kind === 'level') {
+    const level = Math.max(1, Math.floor(Number(entry.spaceLevel) || 1))
+    if (level === 1) return own ? 'HaveSpace' : ''
+    if (!own) return 'NeedSpace'
+    if (own >= level) return 'HaveLevel'
+    return own === level - 1 ? '' : 'LevelOrder'
+  }
+  return own ? '' : 'NeedSpace'
+}
+
+/** Whether a Personal Space entry belongs on a Bopca's shelf: one of its kinds, with a price. */
+export const bopcaSells = (entry: { kind?: string; price?: number }) =>
+  (BOPCA_SPACE_KINDS as readonly string[]).includes(String(entry.kind)) && Math.floor(Number(entry.price) || 0) > 0
+
+/** A Bopca's food and drink: [name, gold, icon]. Safe room fare, cheap and endless. */
+export const BOPCA_MENU: [string, number, string][] = [
+  ['Value Burger', 5, 'icons/consumables/food/steak-cooked-grilled-brown.webp'],
+  ['Fries', 3, 'icons/consumables/food/bread-toast-tan.webp'],
+  ['Fried Chicken Bucket', 12, 'icons/consumables/food/drumstick-fried-brown.webp'],
+  ['Breakfast Sandwich', 4, 'icons/consumables/food/cooked-potato-boiled-egg-peeled-white.webp'],
+  ['Hot Dog', 3, 'icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp'],
+  ['Bowl of Noodles', 6, 'icons/consumables/food/plate-pasta-noodles-white-red.webp'],
+  ['Bottled Water', 1, 'icons/consumables/drinks/bottle-modern-capped.webp'],
+  ['Soda', 2, 'icons/consumables/drinks/bottle-soda.webp'],
+  ['Coffee', 2, 'icons/consumables/drinks/coffee.webp'],
+  ['Milkshake', 4, 'icons/consumables/drinks/coconut-fruit-milk.webp'],
+]

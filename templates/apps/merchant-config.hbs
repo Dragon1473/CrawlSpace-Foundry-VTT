@@ -1,0 +1,70 @@
+{{!-- Merchant settings (apps/shop.ts MerchantConfig): the body scrolls, the footer's Save stays at the bottom. --}}
+<div class="merchant-config-body scrollable">
+  {{#unless ruleOn}}<p class="notification warning">{{localize "CRAWLSPACE.Shop.RuleOffHint"}}</p>{{/unless}}
+  <div class="form-group">
+    <label>{{localize "CRAWLSPACE.Shop.Config.Enabled"}}</label>
+    <div class="form-fields"><input type="checkbox" name="enabled" {{checked state.enabled}}></div>
+  </div>
+  <fieldset>
+    <legend>{{localize "CRAWLSPACE.Shop.Config.Bopca"}}</legend>
+    <div class="form-group">
+      <label>{{localize "CRAWLSPACE.Shop.Config.BopcaOn"}} <i class="fa-solid fa-circle-info merchant-info" data-tooltip="{{localize 'CRAWLSPACE.Shop.Config.BopcaHint'}}" aria-label="{{localize 'CRAWLSPACE.Shop.Config.BopcaHint'}}" role="img"></i></label>
+      <div class="form-fields"><input type="checkbox" name="bopca" {{checked state.bopca}}></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CRAWLSPACE.Shop.Config.Name"}}</label>
+      <div class="form-fields">
+        <input type="text" name="name" value="{{name}}">
+        <button type="button" class="icon" data-action="rollName" data-tooltip="{{localize 'CRAWLSPACE.Shop.Config.RollName'}}" aria-label="{{localize 'CRAWLSPACE.Shop.Config.RollName'}}"><i class="fa-solid fa-dice"></i></button>
+      </div>
+    </div>
+    {{#unless spacesOn}}<p class="hint">{{localize "CRAWLSPACE.Shop.SpacesOffHint"}}</p>{{/unless}}
+    <div class="form-group">
+      <label>{{localize "CRAWLSPACE.Shop.Config.Restaurant"}}</label>
+      <div class="form-fields">
+        <input type="text" name="restaurant.name" value="{{state.restaurant.name}}">
+        <button type="button" class="icon" data-action="rollRestaurant" data-tooltip="{{localize 'CRAWLSPACE.Shop.Config.RollRestaurant'}}" aria-label="{{localize 'CRAWLSPACE.Shop.Config.RollRestaurant'}}"><i class="fa-solid fa-dice"></i></button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CRAWLSPACE.Shop.Config.Food"}}</label>
+      <div class="form-fields"><input type="text" name="restaurant.food" value="{{state.restaurant.food}}"></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "CRAWLSPACE.Shop.Config.Vibe"}}</label>
+      <div class="form-fields"><input type="text" name="restaurant.vibe" value="{{state.restaurant.vibe}}"></div>
+    </div>
+    <div class="form-group">
+      <button type="button" data-action="stockBopca"><i class="fa-solid fa-boxes-stacked"></i> {{localize "CRAWLSPACE.Shop.Config.StockBopca"}}</button>
+    </div>
+  </fieldset>
+
+  <div class="form-group">
+    <label>{{localize "CRAWLSPACE.Shop.Config.Kind"}}</label>
+    <div class="form-fields"><select name="kind">{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+  </div>
+  <fieldset>
+    <legend>{{localize "CRAWLSPACE.Shop.Config.Categories"}}</legend>
+    <div class="check-grid">{{#each categories}}<label class="checkbox"><input type="checkbox" name="categories.{{key}}" {{checked checked}}> {{label}}</label>{{/each}}</div>
+    <p class="hint">{{localize "CRAWLSPACE.Shop.Config.CategoriesHint"}}</p>
+  </fieldset>
+  <div class="form-group">
+    <label>{{localize "CRAWLSPACE.Shop.Config.Floor"}}</label>
+    <div class="form-fields"><input type="number" name="floor" min="0" value="{{state.floor}}"></div>
+    <p class="hint">{{localize "CRAWLSPACE.Shop.Config.FloorHint"}}</p>
+  </div>
+  <div class="form-group">
+    <label>{{localize "CRAWLSPACE.Shop.Config.PurseMax"}}</label>
+    <div class="form-fields"><input type="number" name="purseMax" min="0" value="{{state.purseMax}}"></div>
+    <p class="hint">{{localize "CRAWLSPACE.Shop.Config.PurseMaxHint"}}</p>
+  </div>
+  <div class="form-group">
+    <label>{{localize "CRAWLSPACE.Shop.Config.Unlimited"}}</label>
+    <div class="form-fields"><input type="checkbox" name="unlimited" {{checked state.unlimited}}></div>
+  </div>
+  <fieldset>
+    <legend>{{localize "CRAWLSPACE.Shop.Config.Services"}}</legend>
+    <div class="check-grid">{{#each services}}<label class="checkbox"><input type="checkbox" name="services.{{key}}" {{checked checked}}> {{label}}</label>{{/each}}</div>
+  </fieldset>
+  <p class="hint">{{localize "CRAWLSPACE.Shop.Config.StockHint"}}</p>
+</div>

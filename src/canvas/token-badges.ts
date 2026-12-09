@@ -24,6 +24,14 @@ function iconEffects(actor: any): any[] {
 
 export function createCrawlToken(Base: any) {
   return class CrawlToken extends Base {
+    /** Anyone may double-click a visible merchant's token to shop, even with no rights to the NPC (apps/shop.ts). */
+    _canView(user: any, event: any) {
+      if (super._canView(user, event)) return true
+      const actor = this.actor
+      const merchant = actor?.type === 'npc' && actor.getFlag('crawlspace', 'merchant')?.enabled
+      return !!merchant && this.layer.active && !this.document.hidden && !this.layer._draggedToken
+    }
+
     /** One badge: the disc, the icon and the circle it's clipped to. */
     async _drawEffect(src: string, tint: any) {
       if (!src) return

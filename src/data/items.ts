@@ -5,6 +5,7 @@ import { rankDie, splitRankDice } from '../rules/core'
 import { damageTypesAtRank, stepsToTiers, tierValue } from '../rules/rank-values.ts'
 import { healingFormulaAtRank, migrateHealingBlock } from '../rules/healing-block.ts'
 import { normalizeCheckType } from '../rules/opposed.ts'
+import { parseAiFavor } from '../rules/ai-favor.ts'
 
 const f = () => foundry.data.fields
 const text = (initial = '') => new (f().StringField)({ required: true, blank: true, initial })
@@ -96,7 +97,22 @@ const rankedSchema = () => {
     }),
     /** Area templates by Rank tier (abilityTemplates.ts); empty uses the published ones for the name. */
     areas: new fields.ObjectField(),
+    /**
+     * AI Favor earned by using it in most of a combat's rounds (rules/ai-favor.ts); `noDamageEffect`: only uses
+     * without a Damage Effect count ("only if no Damage Effect is used").
+     */
+    aiFavor: new fields.SchemaField({
+      value: integer(0, { min: 0 }),
+      noDamageEffect: new fields.BooleanField(),
+    }),
   }
+}
+
+/** Skills and spells from before the AI Favor field read their rating from their text (whole sources only). */
+function migrateAiFavor(source: any) {
+  if (!source || typeof source !== 'object' || 'aiFavor' in source || !('rank' in source) || !('notes' in source)) return
+  const rating = parseAiFavor(source.notes, source.description)
+  if (rating.value) source.aiFavor = rating
 }
 
 /** Effective rank and damage at that rank; the actor's rank bonuses come from ActiveEffects. */
@@ -196,6 +212,7 @@ export class SkillData extends foundry.abstract.TypeDataModel {
     if (steps) effect.condition = { ...effect.condition, value: steps.base, rank5: steps.rank5, rank10: steps.rank10, rank15: steps.rank15 }
     migrateHealingBlock(source)
     migrateCheckType(source)
+    migrateAiFavor(source)
     return super.migrateData(source)
   }
   prepareDerivedData() {
@@ -246,6 +263,7 @@ export class SpellData extends foundry.abstract.TypeDataModel {
   static migrateData(source: any) {
     migrateHealingBlock(source)
     migrateCheckType(source)
+    migrateAiFavor(source)
     return super.migrateData(source)
   }
   prepareActorData() {

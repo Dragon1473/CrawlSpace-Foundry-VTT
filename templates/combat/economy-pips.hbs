@@ -11,6 +11,7 @@
     <a data-action="crawlEconomy" data-op="remove" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.Remove'}}"><i class="fa-solid fa-minus"></i></a>
     <a data-action="crawlEconomy" data-op="add" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.Add'}}"><i class="fa-solid fa-plus"></i></a>
     <a data-action="crawlEconomy" data-op="undo" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.Undo'}}"><i class="fa-solid fa-rotate-left"></i></a>
+    {{#if favorControl}}<a data-action="crawlEconomy" data-op="favor" data-combatant-id="{{combatantId}}" class="economy-favor {{#if economy.favorBought}}used{{/if}}" data-tooltip="{{economy.favorTooltip}}"><i class="fa-solid fa-star"></i></a>{{/if}}
     <a data-action="crawlEconomy" data-op="resetMovement" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.ResetMovement'}}"><i class="fa-solid fa-shoe-prints"></i></a>
   </span>
   {{/if}}

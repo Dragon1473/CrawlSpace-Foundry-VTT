@@ -13,6 +13,8 @@
     <label>{{localize "CRAWLSPACE.Item.Duration"}}<span class="time-input"><input type="text" name="system.duration" value="{{systemSource.duration}}"><a class="time-picker" data-time-picker="effect" data-tooltip="{{localize 'CRAWLSPACE.Time.PickDuration'}}"><i class="fa-solid fa-clock"></i></a></span></label>
     <label>{{localize "CRAWLSPACE.Item.Usage"}}<select name="system.usage">{{selectOptions usageChoices selected=systemSource.usage localize=true}}</select></label>
     {{/if}}
+    <label data-tooltip="{{localize 'CRAWLSPACE.AiFavor.FieldHint'}}">{{localize "CRAWLSPACE.AiFavor.Label"}}<input type="number" name="system.aiFavor.value" value="{{systemSource.aiFavor.value}}" min="0"></label>
+    <label class="check" data-tooltip="{{localize 'CRAWLSPACE.AiFavor.NoDamageEffectHint'}}"><input type="checkbox" name="system.aiFavor.noDamageEffect" {{checked systemSource.aiFavor.noDamageEffect}}> {{localize "CRAWLSPACE.AiFavor.NoDamageEffect"}}</label>
     <label data-tooltip="{{localize 'CRAWLSPACE.Actions.KindHint'}}">{{localize "CRAWLSPACE.Actions.UsedAs"}}<select name="system.actionKind">{{selectOptions actionKindChoices selected=systemSource.actionKind localize=true}}</select></label>
     <label class="check"><input type="checkbox" name="system.isAttack" {{checked systemSource.isAttack}}> {{localize "CRAWLSPACE.Item.IsAttack"}}</label>
     {{#if (eq type "skill")}}<label class="check" data-tooltip="{{localize 'CRAWLSPACE.Item.IsUnarmedHint'}}"><input type="checkbox" name="system.isUnarmed" {{checked systemSource.isUnarmed}}> {{localize "CRAWLSPACE.Item.IsUnarmed"}}</label>{{/if}}

@@ -161,6 +161,7 @@
 
   <footer class="form-footer">
     <span class="builder-count">{{localize "CRAWLSPACE.Builder.StepOf" number=stepNumber count=stepCount}}</span>
+    <button type="button" data-action="randomize" {{disabled (or busy loadError)}}><i class="fa-solid fa-shuffle"></i> {{localize "CRAWLSPACE.Builder.Randomize"}}</button>
     <button type="button" data-action="back" {{disabled (or busy (eq step 0))}}><i class="fa-solid fa-arrow-left"></i> {{localize "CRAWLSPACE.Builder.Back"}}</button>
     <button type="button" data-action="next" {{disabled (or busy loadError)}}>{{#if last}}<i class="fa-solid fa-user-plus"></i> {{localize "CRAWLSPACE.Builder.Create"}}{{else}}{{localize "CRAWLSPACE.Builder.Next"}} <i class="fa-solid fa-arrow-right"></i>{{/if}}</button>
   </footer>

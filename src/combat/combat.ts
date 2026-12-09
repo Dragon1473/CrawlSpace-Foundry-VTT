@@ -17,6 +17,7 @@ import { manaRecoveryHouseRuleOn } from '../settings/mana'
 import { combatRecoveryMana } from '../rules/mana-recovery'
 import { adjustEconomy, recordEconomyUse, settlePhaseSteps, storedEntry } from './economy'
 import { autoDone } from '../rules/phase-done'
+import { recordAiFavorUse } from './ai-favor'
 import type { UsedAction } from '../rules/action-economy'
 
 export type DefenseKind = 'evade' | 'tank' | 'block' | 'clap'
@@ -303,7 +304,7 @@ export class CrawlCombat extends Combat {
       total = result.roll.total
       natural = naturalD20(result.roll)
       await result.roll.toMessage(
-        { speaker: ChatMessage.getSpeaker({ actor }), flavor: await defenseFlavor(game.i18n.format('CRAWLSPACE.Combat.EvadeAgainst', { attack: declaration.attack.name }), result.mode) },
+        { speaker: ChatMessage.getSpeaker({ actor }), flavor: await defenseFlavor(game.i18n.format('CRAWLSPACE.Combat.EvadeAgainst', { attack: declaration.attack.name }), result.mode), flags: defenseFlags(this.id, declarationId, combatantId, kind) },
         { messageMode: game.settings.get('core', 'messageMode') },
       )
     }
@@ -318,7 +319,7 @@ export class CrawlCombat extends Combat {
       if (!result) return
       total = result.roll.total
       natural = naturalD20(result.roll)
-      await result.roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: await defenseFlavor(label, result.mode) }, { messageMode: game.settings.get('core', 'messageMode') })
+      await result.roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: await defenseFlavor(label, result.mode), flags: defenseFlags(this.id, declarationId, combatantId, kind) }, { messageMode: game.settings.get('core', 'messageMode') })
       // A Shield Block that Major or Critically Fails against the attack wears the shield down.
       if (kind === 'block' && toHit !== null) await wearShields(actor, attackOutcome(total ?? 0, toHit, natural))
     }
@@ -347,23 +348,7 @@ export class CrawlCombat extends Combat {
     if (again && !(kind === 'evade' && canEvadeAgain(targetMode(declaration, target), target.response))) return
     const toHit = targetToHit(declaration, target)
     if (kind === 'clap' && (!bladeClapSkill(combatant?.actor) || !bladeClapAllowed(declaration.attack, bladeClapSkill(combatant.actor).system.rank.total))) return
-    if (kind === 'tank' || toHit === null || total === null) {
-      target.response = { kind, hit: true, half: false }
-    } else {
-      const outcome = attackOutcome(total, toHit, natural ?? undefined)
-      const success = SUCCESS_OUTCOMES.includes(outcome)
-      // A Shield Block never avoids the hit: a successful one halves the damage when it is applied.
-      if (kind === 'block')
-        target.response = { kind, total, natural: natural ?? undefined, outcome: outcomeLabel(outcome, true), hit: true, half: false, blocked: success }
-      else target.response = {
-        kind,
-        total,
-        natural: natural ?? undefined,
-        outcome: outcomeLabel(outcome, true),
-        hit: !success || !!declaration.attack.isArea,
-        half: success && !!declaration.attack.isArea,
-      }
-    }
+    target.response = defenseResponse(kind, toHit, total, natural, !!declaration.attack.isArea)
     if (again && target.response) target.response.again = true
     await this.update({ 'flags.crawlspace.declarations': declarations })
     // The defense is an Interrupt: Evade and Shield Block once a round however many attacks they answer, Blade Clap
@@ -383,6 +368,32 @@ export class CrawlCombat extends Combat {
         if (otherMessage) await otherMessage.update({ content: await this.#renderDeclaration(other) })
       }
     await this.syncDone()
+  }
+
+  /**
+   * GM: a defense roll rerolled with AI Favor (combat/ai-favor.ts) scores again. The Action it used stays used, and
+   * damage already rolled for the attack is not taken back.
+   */
+  async rerollDefense(declarationId: string, combatantId: string, total: number, natural: number, context: { userId?: string } = {}) {
+    const declarations = foundry.utils.deepClone(this.crawl.declarations) as Declaration[]
+    const declaration = declarations.find((entry) => entry.id === declarationId)
+    const target = declaration?.targets.find((entry) => entry.combatantId === combatantId)
+    const kind = target?.response?.kind
+    if (!declaration || !target || !kind || kind === 'tank') return
+    const user = game.users.get(context.userId ?? game.user.id)
+    if (!user?.isGM && !this.combatants.get(combatantId)?.actor?.testUserPermission(user, 'OWNER')) return
+    const again = target.response?.again
+    target.response = defenseResponse(kind, targetToHit(declaration, target), Math.floor(Number(total) || 0), Math.floor(Number(natural) || 0), !!declaration.attack.isArea)
+    if (again && target.response) target.response.again = true
+    await this.update({ 'flags.crawlspace.declarations': declarations })
+    const message = game.messages.get(declaration.messageId)
+    if (message) await message.update({ content: await this.#renderDeclaration(declaration) })
+    await this.syncDone()
+  }
+
+  /** GM: a crawler used a skill or spell with an AI Favor rating this round (combat/ai-favor.ts). */
+  async recordAiFavorUse(combatantId: string, use: { key: string; name: string; favor: number }, context: { userId?: string } = {}) {
+    return recordAiFavorUse(this, combatantId, use, context)
   }
 
   /** Has this crawler already spent its Evade Action this round? */
@@ -506,6 +517,26 @@ export class CrawlCombat extends Combat {
       }
     }
     await expireActorEvent('cleanUp', [...this.combatants].map((combatant: any) => combatant.actor).filter(Boolean))
+  }
+}
+
+/** The flags on a crawler's defense roll, so AI Favor can reroll it (combat/ai-favor.ts). */
+const defenseFlags = (combatId: string, declarationId: string, combatantId: string, defense: DefenseKind) => ({ crawlspace: { kind: 'defense', combatId, declarationId, combatantId, defense } })
+
+/** A crawler's answer to a declared attack, from its defense roll against the attack's to-hit. */
+function defenseResponse(kind: DefenseKind, toHit: number | null, total: number | null, natural: number | null, isArea: boolean): any {
+  if (kind === 'tank' || toHit === null || total === null) return { kind, hit: true, half: false }
+  const outcome = attackOutcome(total, toHit, natural ?? undefined)
+  const success = SUCCESS_OUTCOMES.includes(outcome)
+  // A Shield Block never avoids the hit: a successful one halves the damage when it is applied.
+  if (kind === 'block') return { kind, total, natural: natural ?? undefined, outcome: outcomeLabel(outcome, true), hit: true, half: false, blocked: success }
+  return {
+    kind,
+    total,
+    natural: natural ?? undefined,
+    outcome: outcomeLabel(outcome, true),
+    hit: !success || isArea,
+    half: success && isArea,
   }
 }
 

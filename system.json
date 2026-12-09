@@ -124,6 +124,13 @@
       "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     },
     {
+      "name": "safe-room-tables",
+      "label": "Safe Room Tables",
+      "path": "packs/safe-room-tables",
+      "type": "RollTable",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+    },
+    {
       "name": "homebrew-hobby-tables",
       "label": "Hobby Tables",
       "path": "packs/homebrew-hobby-tables",
@@ -140,7 +147,7 @@
     {
       "name": "CrawlSpace Homebrew",
       "color": "#7a2e1d",
-      "packs": ["homebrew-skills", "homebrew-spells", "homebrew-items", "homebrew-personal-space", "homebrew-space-tables", "homebrew-hobby-tables"]
+      "packs": ["homebrew-skills", "homebrew-spells", "homebrew-items", "homebrew-personal-space", "homebrew-space-tables", "homebrew-hobby-tables", "safe-room-tables"]
     }
   ],
   "grid": { "distance": 5, "units": "ft" },

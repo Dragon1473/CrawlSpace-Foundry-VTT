@@ -22,6 +22,10 @@
     "killingBlowFloor": "",
     "isAttack": false,
     "isUnarmed": false,
+    "aiFavor": {
+      "value": 0,
+      "noDamageEffect": false
+    },
     "damage": {
       "formula": "2",
       "types": [],
@@ -80,7 +84,7 @@
   "_stats": {
     "coreVersion": "14.370",
     "systemId": "crawlspace",
-    "systemVersion": "0.9.9.21",
+    "systemVersion": "0.9.9.37",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null,

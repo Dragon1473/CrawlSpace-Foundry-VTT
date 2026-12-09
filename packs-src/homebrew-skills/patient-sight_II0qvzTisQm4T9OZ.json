@@ -49,6 +49,10 @@
       "id": 216,
       "book": "",
       "pages": ""
+    },
+    "aiFavor": {
+      "value": 0,
+      "noDamageEffect": false
     }
   },
   "effects": [],

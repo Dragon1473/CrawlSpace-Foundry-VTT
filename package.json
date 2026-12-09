@@ -14,7 +14,8 @@
     "packs:actions": "node tools/build-action-packs.mjs",
     "packs:space": "node tools/build-personal-space-packs.mjs",
     "packs:hobbies": "node tools/build-hobby-packs.mjs",
-    "packs": "npm run packs:homebrew && npm run packs:actions && npm run packs:space && npm run packs:hobbies && npm run packs:content",
+    "packs:saferooms": "node tools/build-safe-room-packs.mjs",
+    "packs": "npm run packs:homebrew && npm run packs:actions && npm run packs:space && npm run packs:hobbies && npm run packs:saferooms && npm run packs:content",
     "link": "node tools/link-foundry.mjs",
     "release": "node tools/package-release.mjs"
   },

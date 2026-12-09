@@ -60,6 +60,8 @@ const price: RangeGroup = { key: 'price', label: 'Price', gm: true }
 const priceSort: SortKey = { key: 'price', label: 'Price', gm: true }
 const rarity: CheckboxGroup = { key: 'rarity', label: 'Rarity' }
 const damage: CheckboxGroup = { key: 'damage', label: 'DamageType' }
+/** Skills and spells: their AI Favor rating (rules/ai-favor.ts). */
+const aiFavor = { key: 'aiFavor', label: 'AiFavor' }
 /** Everything a crawler carries, on one tab; the Type filter picks weapons, armor, consumables… */
 const ITEM_TYPES = ['weapon', 'equipment', 'consumable', 'ammunition', 'tattoo', 'loot', 'material', 'craftingTable', 'gearSet', 'spaceUpgrade']
 
@@ -71,8 +73,8 @@ export const BROWSER_TABS: TabSpec[] = [
     documentName: 'Item',
     types: ['skill'],
     checkboxes: [{ key: 'stat', label: 'Stat', open: true }, { key: 'check', label: 'Check', open: true }, { key: 'use', label: 'Use' }, damage],
-    ranges: [],
-    sorts: [],
+    ranges: [aiFavor],
+    sorts: [aiFavor],
   },
   {
     id: 'spells',
@@ -80,8 +82,8 @@ export const BROWSER_TABS: TabSpec[] = [
     documentName: 'Item',
     types: ['spell'],
     checkboxes: [{ key: 'stat', label: 'Stat', open: true }, { key: 'check', label: 'Check', open: true }, { key: 'use', label: 'Use' }, damage],
-    ranges: [{ key: 'mana', label: 'Mana' }],
-    sorts: [{ key: 'mana', label: 'Mana' }],
+    ranges: [{ key: 'mana', label: 'Mana' }, aiFavor],
+    sorts: [{ key: 'mana', label: 'Mana' }, aiFavor],
   },
   {
     id: 'items',
@@ -190,7 +192,7 @@ export function tabFor(documentName: string, type: string) {
 /** The index fields the browser reads, per document kind (CompendiumCollection#getIndex({ fields })). */
 export const INDEX_FIELDS: Record<DocumentName, string[]> = {
   Item: [
-    'system.rarity', 'system.tags', 'system.goldValue', 'system.stat', 'system.checkType', 'system.isAttack', 'system.actionKind',
+    'system.rarity', 'system.tags', 'system.goldValue', 'system.stat', 'system.checkType', 'system.isAttack', 'system.actionKind', 'system.aiFavor.value',
     'system.damage.types', 'system.damage.formula', 'system.healing.formula', 'system.mana', 'system.weaponType', 'system.twoHanded', 'system.hands',
     'system.skill', 'system.slot', 'system.isShield', 'system.armorDr', 'system.consumableType', 'system.ammoType', 'system.special',
     'system.tier', 'system.boxType', 'system.category', 'system.categories', 'system.kind', 'system.stage', 'system.species', 'system.origin',
@@ -274,6 +276,7 @@ export function toEntry(raw: RawIndexEntry, documentName: DocumentName, pack: { 
         else if (system.actionKind) use.push(system.actionKind)
         if (system.healing?.formula) use.push('healing')
         fields.use = use
+        numbers.aiFavor = num(system.aiFavor?.value)
         cols.push(fields.stat[0] ?? '', String(system.checkType ?? ''))
         if (type === 'spell') {
           numbers.mana = num(system.mana)

@@ -11,7 +11,7 @@ export const SETTING_GROUPS: readonly { id: string; keys: readonly string[] }[] 
   // The Loot Box Manager button (apps/loot-box-manager.ts); it replaced the Homebrew "reward tables" switch.
   { id: 'loot', keys: ['lootTableBuilder'] },
   // The Homebrew button (settings/homebrew-menu.ts); its settings sit in its own window.
-  { id: 'compendiums', keys: ['homebrewMenu'] },
+  { id: 'compendiums', keys: ['homebrewMenu', 'bestiaryArtMenu'] },
   { id: 'leaderboard', keys: ['leaderboardTools'] },
 ]
 

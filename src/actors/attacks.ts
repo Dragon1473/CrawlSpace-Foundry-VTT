@@ -1,5 +1,6 @@
 import { spellCastChoices } from './cast-options'
 import { useAction } from '../combat/economy'
+import { noteFavorUse } from '../combat/ai-favor'
 import { loadedAmmo, withAmmoDamage } from '../rules/ammunition'
 import { recordUse } from './item-value'
 import { applyCastEffects, itemCardDetails } from '../effects/use-conditions'
@@ -50,7 +51,10 @@ export type AttackDamage = {
   /** Ticked damage effects: the base dice (and Rank dice) multiplied, then the total (rolls.ts rollDamage). */
   diceMultiplier?: number
   totalMultiplier?: number
-  types: string[]; armorPiercing?: boolean; magic?: boolean; area?: boolean; baseFormula?: string; kind?: DamageKind; killingBlowSpell?: string }
+  types: string[]; armorPiercing?: boolean; magic?: boolean; area?: boolean; baseFormula?: string; kind?: DamageKind; killingBlowSpell?: string
+  /** Debuff damage from Clean Up: bypasses DR, and names the condition dealing it (its fatal-damage save). */
+  ignoreDr?: boolean
+  fromDebuff?: string }
 
 /**
  * Add what the actor's effects give an attack: Damage Modifier bonuses (with their damage types) and Armor
@@ -399,6 +403,8 @@ async function attackWithSource(actor: any, row: AttackRow, source: any, options
     // A ticked damage effect skill with a cooldown (Powerful Strike) starts cooling down (before any advancement prompt).
     if (result?.effectItemIds?.length) await startCooldowns(actor, result.effectItemIds.map((id: string) => actor.items.get(id)).filter(Boolean).map(itemCooldown))
     if (result) await markAttackAdvancement(actor, [source, skill], result.effectSkills)
+    // In combat, the skill or spell behind it counts toward the combat's AI Favor (combat/ai-favor.ts).
+    if (result) await noteFavorUse(actor, [source, skill], { damageEffectUsed: !!result.effectSkills?.length })
     // A weapon (or thrown explosive) used: its History counts it.
     if (result && source) await recordUse(source)
     if (result && source?.type === 'spell') await applyCastEffects(source)

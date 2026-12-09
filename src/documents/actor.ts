@@ -1,4 +1,5 @@
 import { endMinion, isRaised } from '../actors/minions'
+import { merchantSheetClass } from '../sheets/merchant-registry'
 import { addStartingKit } from '../actors/starting-kit'
 import { announceImmunity } from '../effects/immunity'
 import { creditKillingBlow, spellKillBonus } from '../effects/killing-blows'
@@ -40,6 +41,19 @@ export type DamageOptions = {
 }
 
 export class CrawlActor extends Actor {
+  /**
+   * A merchant NPC opens on the Merchant sheet (sheets/merchant-sheet.ts) unless a sheet was picked for it by hand.
+   * apps/shop.ts redraws it when the merchant setting changes.
+   */
+  _getSheetClass() {
+    const picked = this.getFlag?.('core', 'sheetClass')
+    if (this.type === 'npc' && !picked && (this.getFlag?.('crawlspace', 'merchant') as any)?.enabled) {
+      const merchant = merchantSheetClass()
+      if (merchant) return merchant
+    }
+    return (super._getSheetClass as any)()
+  }
+
   /** The Create Actor dialog is marked so the "Build a crawler" button can be added to it (crawlspace.ts). */
   static async createDialog(data: any = {}, createOptions: any = {}, options: any = {}, ...rest: any[]) {
     const classes = [...(options.classes ?? []), 'crawl-create-actor']

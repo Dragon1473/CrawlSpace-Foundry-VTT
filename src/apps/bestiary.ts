@@ -9,6 +9,7 @@
  * onto the scene. A module entry becomes a world actor (linked to the entry) the first time it's edited.
  */
 import { TokenMakerApp } from './token-maker'
+import { BESTIARY_TOKEN_ROOT } from '../rules/bestiary-art'
 import { displayFormula } from '../actors/attacks'
 import {
   actorCategory,
@@ -49,6 +50,8 @@ export interface BestiarySource {
 }
 
 const sources = new Map<string, BestiarySource>()
+/** Drag data for a module entry with no world actor yet; the drop imports it, then core places the token. */
+const ENTRY_DROP = 'CrawlspaceBestiaryEntry'
 
 const t = (key: string, data?: Record<string, unknown>) => (data ? game.i18n.format(`CRAWLSPACE.Bestiary.${key}`, data) : game.i18n.localize(`CRAWLSPACE.Bestiary.${key}`))
 const esc = (value: unknown) => foundry.utils.escapeHTML(String(value ?? ''))
@@ -149,6 +152,24 @@ function compendiumSource(actor: any): string | null {
   return typeof uuid === 'string' && uuid.startsWith('Compendium.') ? uuid : null
 }
 
+/**
+ * A module's import puts its portrait on the token too. When the compendium actor it came from has a token the
+ * bestiary art run made (the pop-out token), the imported actor keeps that one: the prototype token changes to set.
+ */
+async function madeTokenOf(actor: any) {
+  const sourceUuid = compendiumSource(actor)
+  const source: any = sourceUuid ? await fromUuid(sourceUuid).catch(() => null) : null
+  const texture = source?.prototypeToken?.texture
+  if (!texture?.src?.startsWith(`${BESTIARY_TOKEN_ROOT}/`) || actor.prototypeToken?.texture?.src === texture.src) return {}
+  return {
+    'prototypeToken.texture.src': texture.src,
+    'prototypeToken.texture.scaleX': texture.scaleX,
+    'prototypeToken.texture.scaleY': texture.scaleY,
+    'prototypeToken.texture.fit': texture.fit,
+    'prototypeToken.ring.enabled': false,
+  }
+}
+
 /** Compendium actors' signatures, by UUID (dropped when that compendium actor changes). */
 const sourceSignatures = new Map<string, string>()
 
@@ -223,6 +244,7 @@ export class BestiaryApp extends ApplicationV2 {
       tokenImage: BestiaryApp.#onTokenImage,
       tokenConfig: BestiaryApp.#onTokenConfig,
       makeToken: BestiaryApp.#onMakeToken,
+      import: BestiaryApp.#onImport,
       usePortrait: BestiaryApp.#onUsePortrait,
       tokenFor: BestiaryApp.#onTokenFor,
       view: BestiaryApp.#onView,
@@ -320,11 +342,13 @@ export class BestiaryApp extends ApplicationV2 {
       await this.refresh()
     })
     const list = root.querySelector<HTMLElement>('.bestiary-entries')!
-    // Dragging an actor's card onto the scene places its token (core's actor drop).
+    // Dragging an actor's card onto the scene places its token (core's actor drop). A module entry with no actor yet
+    // is imported first, on the drop (see registerBestiary's dropCanvasData hook).
     list.addEventListener('dragstart', (event: DragEvent) => {
-      const card = (event.target as HTMLElement).closest<HTMLElement>('[data-uuid]')
+      const card = (event.target as HTMLElement).closest<HTMLElement>('[data-uuid], [data-entry-drag]')
       if (!card || !event.dataTransfer) return
-      event.dataTransfer.setData('text/plain', JSON.stringify({ type: 'Actor', uuid: card.dataset.uuid }))
+      const data = card.dataset.uuid ? { type: 'Actor', uuid: card.dataset.uuid } : { type: ENTRY_DROP, app: this.id, key: card.closest<HTMLElement>('[data-key]')?.dataset.key }
+      event.dataTransfer.setData('text/plain', JSON.stringify(data))
     })
     this.#renderToolbar()
     this.#renderList()
@@ -397,12 +421,23 @@ export class BestiaryApp extends ApplicationV2 {
       if (editable) actions.push(button('portrait', 'fa-solid fa-image-portrait', t('Portrait'), t('PortraitHint')), button('tokenImage', 'fa-solid fa-image', t('TokenImage'), t('TokenImageHint')))
       if (editable && world) actions.push(button('tokenConfig', 'fa-solid fa-user-gear', t('TokenSettings')), button('makeToken', 'fa-solid fa-circle-user', t('MakeToken')))
     } else if (source?.createActor) {
-      actions.push(button('edit', 'fa-solid fa-pen-to-square', t('Edit'), t('EditModuleHint')), button('makeToken', 'fa-solid fa-circle-user', t('MakeToken'), t('MakeTokenModuleHint')))
+      actions.push(
+        button('import', 'fa-solid fa-file-import', t('Import'), t('ImportHint')),
+        button('edit', 'fa-solid fa-pen-to-square', t('Edit'), t('EditModuleHint')),
+        button('makeToken', 'fa-solid fa-circle-user', t('MakeToken'), t('MakeTokenModuleHint')),
+      )
     }
     const hasStats = !!entry.actorUuid || !!source?.statActor
     if (hasStats) actions.push(button('statBlock', 'fa-solid fa-table-list', t('StatBlock')))
     const open = this.open.has(entry.key)
-    const drag = entry.actorUuid && !this.actor ? ` draggable="true" data-uuid="${esc(entry.actorUuid)}" data-tooltip="${esc(t('DragHint'))}" data-tooltip-direction="UP"` : ''
+    const dragTip = ` data-tooltip="${esc(t('DragHint'))}" data-tooltip-direction="UP"`
+    const drag = this.actor
+      ? ''
+      : entry.actorUuid
+        ? ` draggable="true" data-uuid="${esc(entry.actorUuid)}"${dragTip}`
+        : source?.createActor && game.user.isGM
+          ? ` draggable="true" data-entry-drag${dragTip}`
+          : ''
     const origin = [source ? source.label : entry.source === 'pack' ? entry.book : t('View.homebrew'), entry.basedOn ? t('ChangedFrom', { name: entry.basedOn }) : ''].filter(Boolean).join(' · ')
     const sections = (entry.sections ?? [])
       .filter((section) => section.text)
@@ -460,8 +495,14 @@ export class BestiaryApp extends ApplicationV2 {
     const original = this.originals.get(entry.key) ?? entry
     const actor = await source?.createActor?.(original, this.style)
     if (!actor) return null
-    await actor.update({ 'flags.crawlspace.bestiary': { source: entry.source, id: entry.id } })
+    await actor.update({ 'flags.crawlspace.bestiary': { source: entry.source, id: entry.id }, ...(await madeTokenOf(actor)) })
     return actor
+  }
+
+  /** The world actor for an entry by its key, imported (and linked) when it has none: the drop onto the scene uses it. */
+  async actorFor(key: string) {
+    const entry = this.entries.find((candidate) => candidate.key === key)
+    return entry ? this.#worldActor(entry) : null
   }
 
   /** The token maker's picture: the module's layered art while the actor still has the entry's portrait. */
@@ -478,6 +519,13 @@ export class BestiaryApp extends ApplicationV2 {
       const actor = await this.#worldActor(entry)
       actor?.sheet.render({ force: true })
     })
+  }
+
+  /** A module entry becomes a world actor in the Actors directory (linked to the entry), without opening its sheet. */
+  static async #onImport(this: BestiaryApp, _event: Event, target: HTMLElement) {
+    const entry = this.#entry(target)
+    if (!entry) return
+    await this.#busy(target, () => this.#worldActor(entry))
   }
 
   static async #onStatBlock(this: BestiaryApp, _event: Event, target: HTMLElement) {
@@ -599,6 +647,19 @@ export function registerBestiary() {
       if (document.parent.pack) sourceSignatures.delete(document.parent.uuid)
       refreshBestiaries()
     })
+
+  Hooks.on('dropCanvasData', (_canvas: any, data: any, event: DragEvent) => {
+    if (data?.type !== ENTRY_DROP) return
+    void (async () => {
+      const app = foundry.applications.instances.get(data.app) as BestiaryApp | undefined
+      const actor = await app?.actorFor(data.key)
+      if (actor) await canvas.tokens._onDropActorData(event, { type: 'Actor', uuid: actor.uuid, x: data.x, y: data.y })
+    })().catch((error) => {
+      console.error('CrawlSpace | bestiary drop', error)
+      ui.notifications.error(t('Failed'))
+    })
+    return false
+  })
 
   Hooks.on('renderActorDirectory', (_app: any, html: HTMLElement) => {
     if (!game.user.isGM || html.querySelector('.crawlspace-bestiary-open')) return

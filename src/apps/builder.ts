@@ -6,7 +6,7 @@
  * a player's finished crawler is created by the active GM's client, which checks the choices again and checks
  * each rolled stat against that player's latest roll message for it.
  */
-import { buildCrawler, builderBackgroundOptions, builderCombatOptions, builderEntryKey, newBuilderDraft, validateBuilderStep, type BuilderCatalogEntry, type BuilderDraft } from '../crawlspace-shared/shared/characterBuilder'
+import { buildCrawler, builderBackgroundOptions, builderCombatOptions, builderEntryKey, newBuilderDraft, randomBuilderDraft, validateBuilderStep, type BuilderCatalogEntry, type BuilderDraft } from '../crawlspace-shared/shared/characterBuilder'
 import { bookStories, builderStages, builderStoryKeys, type BuilderStage } from '../crawlspace-shared/shared/characterBuilderCatalog'
 import { attributes } from '../crawlspace-shared/shared/characterSheetModel'
 import { getAttributeModifier } from '../crawlspace-shared/shared/characterSheetRules'
@@ -149,6 +149,7 @@ export class CharacterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
       rollBackground: CharacterBuilder.#onRollBackground,
       rollStats: CharacterBuilder.#onRollStats,
       rollStory: CharacterBuilder.#onRollStory,
+      randomize: CharacterBuilder.#onRandomize,
     },
   }
 
@@ -349,6 +350,20 @@ export class CharacterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
     const options = this.storyOptions(key)
     if (!options.length) return
     this.draft.story[key] = pick(options)
+    this.render()
+  }
+
+  /** Randomize everything: fill every step with random, valid choices and go to the recap. */
+  static #onRandomize(this: CharacterBuilder) {
+    if (this.busy) return
+    try {
+      const stories = Object.fromEntries(builderStoryKeys.map((key) => [key, this.storyOptions(key)]))
+      this.draft = { ...this.draft, ...randomBuilderDraft(this.rows, this.draft, { stories }) }
+      this.error = ''
+      this.step = STEPS.length - 1
+    } catch (error: any) {
+      this.error = error.message
+    }
     this.render()
   }
 

@@ -25,6 +25,7 @@ import { opposedStat } from '../rules/opposed'
 import { castOptionAt, choiceLabel, chooseCastOption, spellCastChoices } from '../actors/cast-options'
 import { afterSpellCast } from '../actors/spell-automation'
 import { applyTableUpgrade, tableUpgradeOf } from '../actors/crafting'
+import { noteFavorUse } from '../combat/ai-favor'
 
 /** Targeted tokens, or the user themself when nothing is targeted. */
 const healTargets = (actor: any): string[] => {
@@ -193,6 +194,8 @@ export class CrawlItem extends Item {
           const rankZero = this.type === 'skill' && (Number(this.system.rank?.total) || 0) <= 0
           if (result && (this.type === 'spell' || rankZero || this.system.checkType !== 'Passive')) await markAttackAdvancement(actor, [this], (result as any)?.effectSkills ?? [])
           if (result) await applyCastEffects(this)
+          // In combat, a skill or spell with an AI Favor rating counts toward the combat's award (combat/ai-favor.ts).
+          if (result) await noteFavorUse(actor, [this], { damageEffectUsed: !!(result as any)?.effectSkills?.length })
           // Mana Recovery house rule: a crawler who cast a spell this round gets no Combat Recovery at Clean Up.
           if (result && this.type === 'spell') await recordSpellCast(actor)
           // Spells with canvas automation (Puddle Jumper, Torch) carry on from their cast card.

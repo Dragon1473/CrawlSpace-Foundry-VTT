@@ -158,6 +158,7 @@
       "effects": "Effects",
       "biography": "Biography",
       "stats": "Stat Block",
+      "shop": "Shop",
       "description": "Description",
       "details": "Details",
       "character": "Character",
@@ -174,6 +175,7 @@
       "Crawler": "CrawlSpace Crawler",
       "Mob": "CrawlSpace Mob",
       "Npc": "CrawlSpace NPC",
+      "Merchant": "CrawlSpace Merchant",
       "Item": "CrawlSpace Item",
       "Name": "Name",
       "Navigation": "Character sheet tabs",
@@ -704,6 +706,8 @@
       "ClearStatBlock": "Unlink stat block",
       "Important": "Important",
       "ImportantHint": "An important NPC: a star on the minimap instead of a dot.",
+      "Merchant": "Merchant",
+      "MerchantHint": "This NPC is a merchant: it opens on the Merchant sheet, with its shop first. Its other settings are under the gear on the Shop tab.",
       "ChatStaff": "Dungeon staff",
       "ChatStaffHint": "The AI, a game admin or other dungeon staff: in the Chat Log they can message any crawler without a fist bump, but crawlers can't start a chat with them."
     },
@@ -751,8 +755,37 @@
         "critical": "Critical"
       }
     },
+    "AiFavor": {
+      "Label": "AI Favor",
+      "FieldHint": "AI Favor a crawler earns for using this in more than half of a combat’s rounds (combats of at least 3 rounds; the highest rating earned counts).",
+      "NoDamageEffect": "AI Favor only without a Damage Effect",
+      "NoDamageEffectHint": "Uses with a Damage Effect ticked don’t count toward this AI Favor.",
+      "Rating": "{value}",
+      "RatingNoEffect": "{value} (no Damage Effect)",
+      "HumanLevel": "{name} gains {favor} AI Favor for leveling up as a Human.",
+      "Award": {
+        "Title": "AI Favor earned",
+        "Line": "{name} gains {favor} AI Favor: used {item} in {used} of {rounds} rounds."
+      },
+      "Reroll": {
+        "Menu": "Spend AI Favor to reroll",
+        "Note": "Rerolled with AI Favor (was {from}).",
+        "noD20": "Only a crawler’s d20 roll can be rerolled with AI Favor.",
+        "notYours": "Only the player who rolled it, or the GM, can reroll this.",
+        "natural1": "A Natural 1 can’t be rerolled with AI Favor.",
+        "rerolled": "This roll was already rerolled with AI Favor.",
+        "noFavor": "{name} has no AI Favor to spend."
+      }
+    },
     "ActionEconomy": {
       "Title": "Actions",
+      "Favor": {
+        "Buy": "Spend 1 AI Favor for an extra non-Attack Action this round",
+        "Bought": "An extra Action was bought with AI Favor this round",
+        "Spent": "{name} spends 1 AI Favor for an extra Action this round ({left} left).",
+        "noFavor": "{name} has no AI Favor to spend.",
+        "bought": "{name} already bought an extra Action with AI Favor this round."
+      },
       "Pips": "{used} of {total} Actions used",
       "Left": "Step {step} · Move {move} ft left",
       "StepLeft": "Step {feet}",
@@ -2353,6 +2386,7 @@
         "Use": "Use",
         "DamageType": "Damage Type",
         "Mana": "Mana Cost",
+        "AiFavor": "AI Favor",
         "WeaponType": "Weapon Type",
         "Hands": "Hands",
         "Skill": "Skill",
@@ -2707,6 +2741,7 @@
       "Back": "Back",
       "Next": "Next",
       "Create": "Create crawler",
+      "Randomize": "Randomize everything",
       "Name": "Crawler name",
       "Number": "Crawler number",
       "NumberHint": "The book suggests 500,000–12,900,000. Your GM may assign another number.",
@@ -3190,7 +3225,7 @@
       "Title": "Make token",
       "Open": "Make token",
       "PreviewLabel": "Token preview. Drag or use the arrow keys to position the portrait.",
-      "Hint": "Drag or use the arrow keys to position. Scroll to zoom. The checkerboard shows transparency.",
+      "Hint": "Drag or use the arrow keys to position. Scroll to zoom the artwork; Ctrl + scroll zooms the view (plain scroll too while the lock is on). The checkerboard shows transparency.",
       "Ring": "Ring",
       "Zoom": "Zoom",
       "BorderLabel": "Border",
@@ -3204,7 +3239,7 @@
       "Size": "Ring size",
       "PopOut": "Pop-out effects",
       "PopOutToggle": "Let artwork extend past the ring",
-      "PopOutHint": "Auto-select lifts the creature off its flat background. Use Reveal or Erase to refine the edge; Reveal paints from that same layer. The faint silhouette guides your brush.",
+      "PopOutHint": "Auto-select lets the creature's top half (head, raised hands, weapons) reach past the ring, along with anything hanging down from it outside the ring (arms, claws, wings), and keeps the rest of the bottom half inside it. Use Reveal or Erase to refine the edge; Reveal paints from that same layer. The faint silhouette guides your brush.",
       "AutoSelect": "Auto-select",
       "Clear": "Clear selection",
       "ToolLabel": "Tool",
@@ -3221,7 +3256,18 @@
       "NoUpload": "You can't upload files in this world, so download the PNG instead.",
       "CantRead": "This image can't be read. Images from other websites often block it: choose one from this world's files.",
       "UploadFailed": "Could not save the token.",
-      "Saved": "{name} has a new token."
+      "Saved": "{name} has a new token.",
+      "ViewIn": "Zoom in on the whole token (Ctrl + scroll)",
+      "ViewOut": "Zoom out",
+      "ViewReset": "Show the whole token",
+      "Lock": "Lock the artwork's size and place: scroll and drag then zoom and move the view",
+      "Unlock": "Unlock the artwork, so scroll and drag size and place it again",
+      "LargeView": "Larger view",
+      "SmallView": "Smaller view",
+      "Softness": "Softness",
+      "Undo": "Undo brush (Ctrl+Z)",
+      "Redo": "Redo brush (Ctrl+Shift+Z)",
+      "BrushKeys": "[ and ] change the brush size; hold Alt to switch Reveal and Erase while painting. Ctrl + scroll zooms in to paint fine edges; hold Space or the middle mouse button and drag to look around."
     },
     "Doll": {
       "head": "Head",
@@ -3397,8 +3443,37 @@
       "SpaceOnTable": "On {table}",
       "SpaceOwner": "Owner: {name}"
     },
+    "BestiaryArt": {
+      "Title": "Bestiary portraits and tokens",
+      "MenuName": "Bestiary portraits and tokens",
+      "MenuLabel": "Make portraits and tokens",
+      "MenuHint": "Give the Game Content compendium's mobs the bestiary's portraits and a token made from each by the token maker. It runs by itself the first time the bestiary is active and after updates; mobs that already have their own portrait or token are left alone.",
+      "Intro": "Each Game Content mob the bestiary has a picture of takes its anime portrait, and a token from the token maker: the creature without its background on a light grey ring, its head, hands and weapons popping out over the top, and arms hanging down beside the ring too. Tokens an earlier version made are redone; mobs with their own portrait or token keep it.",
+      "Run": "Make portraits and tokens",
+      "NoSource": "No bestiary module is active, so there are no portraits to use.",
+      "Running": "Making portraits and tokens from {source}…",
+      "Gathering": "Matching {source}'s entries to the Game Content mobs…",
+      "Progress": "{index} of {total}: {name}",
+      "Finishing": "Locking the compendiums again…",
+      "Pause": "Pause",
+      "Skip": "Skip",
+      "Done": "Bestiary art from {source} is done: {made} mobs have portraits and tokens; {kept} already had their own.",
+      "DoneFailures": "Bestiary art from {source} is done: {made} mobs have portraits and tokens; {kept} already had their own; {failed} failed (see the console). Run it again from the CrawlSpace settings to retry them.",
+      "Paused": "Bestiary art paused after {made} mobs. It carries on the next time the world loads, or from the CrawlSpace settings.",
+      "Skipped": "Bestiary art skipped after {made} mobs. Run it from the CrawlSpace settings whenever you like.",
+      "Failed": "Bestiary art from {source} stopped with an error (see the console).",
+      "Status": {
+        "none": "Not run yet",
+        "running": "Interrupted; carries on next load",
+        "paused": "Paused; carries on next load",
+        "skipped": "Skipped",
+        "done": "Done"
+      }
+    },
     "Bestiary": {
       "Title": "Bestiary",
+      "Import": "Import",
+      "ImportHint": "Add this creature to the Actors directory (in the Bestiary folder), linked to this entry. You can also drag its picture onto the scene.",
       "Open": "Bestiary",
       "Search": "Search names or descriptions…",
       "ViewLabel": "Show",
@@ -3810,7 +3885,12 @@
       "Service": {
         "shower": "a shower",
         "meal": "a hot meal",
-        "bed": "a bed"
+        "bed": "a room for the night"
+      },
+      "ServiceLabel": {
+        "shower": "Shower",
+        "meal": "Hot meal",
+        "bed": "Room for the night"
       },
       "LessonDone": "{name} has already had a lesson on this floor.",
       "Lesson": "{actor} took a lesson in {skill}: Rank {rank}, for {gold} gold.",
@@ -3832,7 +3912,8 @@
       },
       "Kind": {
         "specialty": "Specialty shop",
-        "general": "General store"
+        "general": "General store",
+        "bopca": "Bopca Protector"
       },
       "Anything": "sells anything at 3× list, buys at a third",
       "Nothing": "trades in nothing yet",
@@ -3858,7 +3939,19 @@
         "FloorHint": "Its purse is 500 × Floor² gold a day for buying from crawlers. 0 uses the crawler's floor.",
         "Unlimited": "Stock never runs out",
         "Services": "Services",
-        "StockHint": "Its items are its stock: drop items on its Shop window to stock it. Unpriced items get the Item Economy price."
+        "StockHint": "Its items are its stock: drop items on its sheet to stock it, and set quantities and prices on the Shop tab. Unpriced items get the Item Economy price.",
+        "Name": "Name",
+        "RollName": "Roll a Bopca name (Safe Room Tables)",
+        "Bopca": "Bopca Protector",
+        "BopcaOn": "Bopca",
+        "BopcaHint": "A Bopca sells food and drink, rents rooms (the safe room services), and from the fourth floor sells Personal Spaces, their Levels and upgrades. Negotiating with a Bopca only brings its prices down, 10% a success level to 25%, and marks the Negotiation skill. Turning it on sets up its stock.",
+        "Restaurant": "Safe room restaurant",
+        "RollRestaurant": "Roll a restaurant (Safe Room Tables)",
+        "Food": "Food",
+        "Vibe": "Vibe",
+        "StockBopca": "Add the Bopca's stock (skips what it has)",
+        "PurseMax": "Purse per day",
+        "PurseMaxHint": "Gold it can spend buying from crawlers each day. 0 uses 500 × Floor²."
       },
       "ServiceKind": {
         "safeRoom": "Safe room",
@@ -3879,7 +3972,8 @@
       "Tab": {
         "buy": "Buy",
         "sell": "Sell",
-        "services": "Services"
+        "services": "Services",
+        "space": "Personal Space"
       },
       "Buy": "Buy",
       "Sell": "Sell",
@@ -3893,7 +3987,49 @@
       "LessonTaken": "Taken this floor",
       "Steps": "{steps} damage",
       "NothingBroken": "Nothing needs repair.",
-      "NothingToAppraise": "Nothing left to appraise."
+      "NothingToAppraise": "Nothing left to appraise.",
+      "PurseLabel": "Purse",
+      "PurseOf": "Purse {gold} / {max}",
+      "ListPrice": "List price",
+      "ListHint": "List price in gold (the price before markup and haggling).",
+      "EditItem": "Edit item",
+      "RemoveItem": "Remove from stock",
+      "SoldOutShort": "Sold out",
+      "BopcaTrades": "food, drink, rooms and Personal Spaces",
+      "NegotiateBopcaHint": "Once a day: a Negotiation check (a CHA check without the skill), opposed by the Bopca's INT. Each success level takes 10% off its prices, up to {cap}%. A Bopca never raises them.",
+      "HaggleBopca": "{merchant} wouldn't budge for {actor}: prices unchanged.",
+      "BoughtSpace": "{actor} bought {item} for {gold} gold.",
+      "SpacesOff": "Personal Spaces are turned off in this world.",
+      "SpacesOffHint": "Personal Spaces are off in this world (system settings), so its Personal Space stock can't be bought.",
+      "YourSpace": "Your space: {name} (Level {level}).",
+      "NoSpaceYet": "You don't have a Personal Space yet: buy one first.",
+      "FloorN": "Floor {floor}+",
+      "BopcaFood": "Safe room fare, sold by the Bopca.",
+      "BopcaStocked": "{name}: added {food} food and drink; it sells {spaces} Personal Space entries.",
+      "Carried": "On its person: lootable, and shown on its stat block. Click to toggle.",
+      "NotCarried": "Shop stock only (not on its person). Click to carry it.",
+      "NoTable": "The Safe Room Tables compendium isn't available.",
+      "SpaceKind": {
+        "level": "Personal Spaces and Levels",
+        "upgrade": "Upgrades",
+        "attachment": "Crafting attachments",
+        "tableUpgrade": "Crafting table upgrades",
+        "other": "Other"
+      },
+      "SpaceReason": {
+        "Floor": "From floor {floor}",
+        "NeedSpace": "Needs a space",
+        "HaveSpace": "You have one",
+        "HaveLevel": "Already Level {level}+",
+        "LevelOrder": "Buy the Level before"
+      },
+      "SpaceRefuse": {
+        "Floor": "{name} is sold from floor {floor}.",
+        "NeedSpace": "{name} needs a Personal Space to go in: buy one first.",
+        "HaveSpace": "You already have a Personal Space.",
+        "HaveLevel": "Your space is already Level {level} or more.",
+        "LevelOrder": "Buy the Level before {name} first."
+      }
     },
     "Economy": {
       "Suggest": "Suggest price",

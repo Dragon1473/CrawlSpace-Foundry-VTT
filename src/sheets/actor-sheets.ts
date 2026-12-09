@@ -243,6 +243,9 @@ class CrawlActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (multiplier !== null) add('CRAWLSPACE.DamageEffect.Multiplier', `×${multiplier}`)
     else if (damage) add(item.type === 'weapon' ? 'CRAWLSPACE.Item.DamageBonus' : 'CRAWLSPACE.Item.Damage', `${damage} ${(system.damage.types ?? []).join(', ')}`)
     add('CRAWLSPACE.Item.Healing', system.healing?.atRank || system.healing?.formula || '')
+    // Skills and spells with an AI Favor rating (rules/ai-favor.ts).
+    if ((item.type === 'skill' || item.type === 'spell') && system.aiFavor?.value)
+      add('CRAWLSPACE.AiFavor.Label', game.i18n.format(system.aiFavor.noDamageEffect ? 'CRAWLSPACE.AiFavor.RatingNoEffect' : 'CRAWLSPACE.AiFavor.Rating', { value: system.aiFavor.value }))
     if (item.type === 'consumable') add('CRAWLSPACE.Item.ManaRestore', system.manaRestore)
     if (item.type === 'equipment') add('CRAWLSPACE.Item.ArmorDr', system.armorDr || '')
     if (item.type === 'weapon') {
@@ -1582,6 +1585,11 @@ export class NpcSheet extends CrawlActorSheet {
     switch (partId) {
       case 'tabs':
         context.tabList = Object.values(context.tabs ?? {})
+        break
+      case 'header':
+        // The Merchant box: ticking it makes the NPC a merchant (apps/shop.ts), which opens it on the Merchant sheet.
+        context.isMerchant = !!this.actor.getFlag('crawlspace', 'merchant')?.enabled
+        context.isGM = game.user.isGM
         break
       case 'sidebar':
         context.traitSections = TRAIT_SECTIONS.map((key) => ({ key, label: game.i18n.localize(`CRAWLSPACE.Sheet.${key}`), values: [...(system.traits?.[key] ?? [])].sort() }))

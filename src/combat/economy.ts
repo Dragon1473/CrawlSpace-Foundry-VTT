@@ -22,12 +22,16 @@ import { mobActionsPerRound } from '../rules/mob-kinds'
 import { followerActions } from '../rules/pets'
 import { mobCrawlerCount } from '../actors/elite'
 import { combatAction } from '../socket'
+import { extraActionBlock } from '../rules/ai-favor'
 
-export type EconomyEntry = { round: number; used: UsedAction[]; adjust: number }
+/** `favor`: Actions bought with AI Favor this round (one at most, rules/ai-favor.ts). */
+export type EconomyEntry = { round: number; used: UsedAction[]; adjust: number; favor?: number }
 export type Economy = {
   total: number
   used: UsedAction[]
   adjust: number
+  /** Actions bought with AI Favor this round. */
+  favor: number
   pattern: Pattern
   moved: number
   left: { step: number; move: number; over: number }
@@ -79,8 +83,8 @@ export function registerEconomySettings() {
 /** This round's stored entry for a combatant (empty when it belongs to an earlier round). */
 export function storedEntry(combat: any, combatantId: string): EconomyEntry {
   const entry = combat?.flags?.crawlspace?.economy?.[combatantId]
-  if (!entry || entry.round !== combat.round) return { round: combat?.round ?? 0, used: [], adjust: 0 }
-  return { round: entry.round, used: Array.isArray(entry.used) ? entry.used : [], adjust: Number(entry.adjust) || 0 }
+  if (!entry || entry.round !== combat.round) return { round: combat?.round ?? 0, used: [], adjust: 0, favor: 0 }
+  return { round: entry.round, used: Array.isArray(entry.used) ? entry.used : [], adjust: Number(entry.adjust) || 0, favor: Math.floor(Number(entry.favor) || 0) }
 }
 
 /** Feet moved this round: Foundry's movement history for the token, by movement cost (difficult terrain counts). */
@@ -128,7 +132,7 @@ export function economyOf(combat: any, combatant: any, moved?: number): Economy 
   const used = [...(mob ? declaredActions(combat, combatant) : []), ...entry.used]
   const actor = combatant.actor
   const limits = combineLimits(actor.statuses ?? [], { movement: actor.system?.movementLimits ?? [] })
-  const input = { base, adjust: entry.adjust, used, step, move, freeMovement: mob, limits }
+  const input = { base, adjust: entry.adjust + (entry.favor ?? 0), used, step, move, freeMovement: mob, limits }
   // Reaction Phase: until it takes an Interrupt there, a crawler may Step with the one it's about to take.
   const reaction = COMBAT_PHASES[combat.crawl?.phase ?? 0]?.id === 'crawlerReaction'
   const nextStep = reaction && !entry.used.some((use) => use.phase === 'crawlerReaction')
@@ -140,6 +144,7 @@ export function economyOf(combat: any, combatant: any, moved?: number): Economy 
     total: pattern.total,
     used,
     adjust: entry.adjust,
+    favor: entry.favor ?? 0,
     pattern,
     moved: distance,
     left: remaining(roundPattern, distance),
@@ -192,13 +197,13 @@ export async function settlePhaseSteps(combat: any, endingPhase: string) {
     if (!economy || economy.mob) continue
     const stored = storedEntry(combat, combatant.id)
     const used = settleSteps(stored.used, economy.pattern, economy.moved, endingPhase)
-    if (used) updates[`flags.crawlspace.economy.${combatant.id}`] = { round: combat.round, used, adjust: stored.adjust }
+    if (used) updates[`flags.crawlspace.economy.${combatant.id}`] = { round: combat.round, used, adjust: stored.adjust, favor: stored.favor ?? 0 }
   }
   if (Object.keys(updates).length) await combat.update(updates)
 }
 
 async function writeEntry(combat: any, combatantId: string, entry: EconomyEntry) {
-  await combat.update({ [`flags.crawlspace.economy.${combatantId}`]: { round: combat.round, used: entry.used, adjust: entry.adjust } })
+  await combat.update({ [`flags.crawlspace.economy.${combatantId}`]: { round: combat.round, used: entry.used, adjust: entry.adjust, favor: entry.favor ?? 0 } })
 }
 
 /** GM: record a use (CrawlCombat#recordEconomyUse). */
@@ -214,7 +219,10 @@ export async function recordEconomyUse(combat: any, combatantId: string, entry: 
   await writeEntry(combat, combatantId, { ...stored, used })
 }
 
-/** GM: the manual controls. `add`/`remove` change this round's Actions; `undo` drops the last use; `resetMovement`. */
+/**
+ * GM: the manual controls. `add`/`remove` change this round's Actions; `undo` drops the last use; `resetMovement`;
+ * `favor` spends 1 of a crawler's AI Favor on an extra Action, once a round (rules/ai-favor.ts).
+ */
 export async function adjustEconomy(combat: any, combatantId: string, op: string, context: { userId?: string } = {}) {
   const combatant = combat.combatants.get(combatantId)
   if (!combatant || !mayChange(combatant, context.userId)) return
@@ -223,6 +231,23 @@ export async function adjustEconomy(combat: any, combatantId: string, op: string
   if (op === 'remove') return writeEntry(combat, combatantId, { ...stored, adjust: stored.adjust - 1 })
   if (op === 'undo') return writeEntry(combat, combatantId, { ...stored, used: stored.used.slice(0, -1) })
   if (op === 'resetMovement') return combatant.token?.clearMovementHistory?.()
+  if (op === 'favor') {
+    const actor = combatant.actor
+    const favor = Math.floor(Number(actor?.system?.details?.aiFavor) || 0)
+    const block = actor?.type === 'crawler' ? extraActionBlock({ favor, boughtThisRound: stored.favor ?? 0 }) : 'noFavor'
+    if (block) return
+    await actor.update({ 'system.details.aiFavor': favor - 1 })
+    await writeEntry(combat, combatantId, { ...stored, favor: (stored.favor ?? 0) + 1 })
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="crawl-card ai-favor"><p>${foundry.utils.escapeHTML(t('Favor.Spent', { name: combatant.name, left: favor - 1 }))}</p></div>` })
+  }
+}
+
+/** Why this crawler can't buy an extra Action with AI Favor now (a warning), or '' when it can. */
+export function favorActionRefusal(combat: any, combatant: any) {
+  const actor = combatant?.actor
+  const favor = Math.floor(Number(actor?.system?.details?.aiFavor) || 0)
+  const block = actor?.type === 'crawler' ? extraActionBlock({ favor, boughtThisRound: storedEntry(combat, combatant.id).favor ?? 0 }) : 'noFavor'
+  return block ? t(`Favor.${block}`, { name: combatant?.name ?? '' }) : ''
 }
 
 /** After a token's move: each unused Action's Move it went into becomes a Move Action (active GM's client). */
@@ -280,6 +305,8 @@ export function economyView(economy: Economy | null) {
     over: economy.left.over ? t('Over', { over: economy.left.over }) : '',
     standing: economy.pattern.standing ? t('Standing') : '',
     spent: usedCount >= economy.total,
+    favorBought: economy.favor > 0,
+    favorTooltip: t(economy.favor > 0 ? 'Favor.Bought' : 'Favor.Buy'),
   }
 }
 
@@ -295,6 +322,7 @@ export async function renderEconomy(combat: any, combatant: any, options: { comp
     combatantId: combatant.id,
     compact: !!options.compact,
     controls: !options.compact && mayChange(combatant),
+    favorControl: !options.compact && mayChange(combatant) && combatant.actor?.type === 'crawler',
   })
 }
 
@@ -302,5 +330,10 @@ export async function renderEconomy(combat: any, combatant: any, options: { comp
 export async function onEconomyControl(target: HTMLElement) {
   const combat = game.combat
   const { op, combatantId } = target.dataset
-  if (combat && op && combatantId) await combatAction(combat, 'adjustEconomy', combatantId, op)
+  if (!combat || !op || !combatantId) return
+  if (op === 'favor') {
+    const refusal = favorActionRefusal(combat, combat.combatants.get(combatantId))
+    if (refusal) return ui.notifications.warn(refusal)
+  }
+  await combatAction(combat, 'adjustEconomy', combatantId, op)
 }

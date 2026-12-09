@@ -17,6 +17,10 @@
     "marked": false,
     "isAttack": true,
     "isUnarmed": false,
+    "aiFavor": {
+      "value": 1,
+      "noDamageEffect": false
+    },
     "damageEffect": {
       "enabled": false,
       "skills": [],
@@ -109,7 +113,7 @@
   "_stats": {
     "coreVersion": "14.370",
     "systemId": "crawlspace",
-    "systemVersion": "0.9.9.21",
+    "systemVersion": "0.9.9.37",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null,

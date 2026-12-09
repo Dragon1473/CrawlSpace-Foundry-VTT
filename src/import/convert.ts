@@ -15,6 +15,7 @@ import { iconFor } from './icons.ts'
 import { legacySpace } from '../rules/personal-space.ts'
 import { migrateHealingBlock } from '../rules/healing-block.ts'
 import { normalizeCheckType, opposedInsteadOfAttack } from '../rules/opposed.ts'
+import { parseAiFavor } from '../rules/ai-favor.ts'
 
 export type ContentRow = { id: number; content_type: string; name: string; data: Record<string, any> }
 export type Converted = { documentName: 'Item' | 'Actor' | 'JournalEntry' | 'ActiveEffect' | 'RollTable'; pack: string; data: Record<string, any> }
@@ -184,6 +185,8 @@ export function rankedSystem(data: Record<string, any>, kind: 'skill' | 'spell')
     ...(kind === 'spell' ? { killingBlowStacking: !!data.killingBlowStacking, killingBlowStacks: int(data.killingBlowStacks), killingBlowAt: data.killingBlowAt ?? null, killingBlowGameClock: data.killingBlowGameClock ?? null, killingBlowFloor: str(data.killingBlowFloor) } : {}),
     isAttack: !!(kind === 'skill' ? data.isAttackSkill : data.isAttackSpell),
     isUnarmed: !!data.isUnarmed,
+    // "AI Favor: 1 (only if no Damage Effect is used)" in the notes (homebrew: in the details).
+    aiFavor: parseAiFavor(data.notes, data.details),
     ...(kind === 'skill'
       ? {
           damageEffect: {

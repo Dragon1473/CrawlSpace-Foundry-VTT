@@ -13,7 +13,7 @@ import { performShop, shopBroadcast, type ShopRequest } from './apps/shop'
 const CHANNEL = 'system.crawlspace'
 
 const ACTOR_METHODS = new Set(['applyDamage', 'applyHealing', 'restoreHealth', 'addDebuff', 'awardKillingBlow', 'endMinion', 'recordKill'])
-const COMBAT_METHODS = new Set(['markDone', 'respondToDeclaration', 'recordDeclarationDamage', 'recordEconomyUse', 'adjustEconomy'])
+const COMBAT_METHODS = new Set(['markDone', 'respondToDeclaration', 'recordDeclarationDamage', 'recordEconomyUse', 'adjustEconomy', 'rerollDefense', 'recordAiFavorUse'])
 
 type Request =
   | { type: 'upkeep'; uuids: string[]; kind: string; hours: number; userId: string }

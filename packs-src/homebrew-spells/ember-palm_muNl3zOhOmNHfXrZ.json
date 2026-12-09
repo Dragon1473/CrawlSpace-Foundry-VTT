@@ -54,7 +54,11 @@
     "mana": "3",
     "range": "Melee",
     "duration": "",
-    "usage": "learned"
+    "usage": "learned",
+    "aiFavor": {
+      "value": 1,
+      "noDamageEffect": false
+    }
   },
   "effects": [],
   "flags": {

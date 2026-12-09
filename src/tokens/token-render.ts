@@ -3,6 +3,9 @@
  * Canvas drawing for round tokens. The ring is 512 design pixels across and fills the canvas; with pop-out on, the
  * canvas grows by a transparent margin on every side for the art to extend into. Export scales the design.
  */
+import { hangingParts } from './pop-out'
+import { brushStops, stampCenters } from './brush'
+
 export const tokenDesignSize = 512
 /** Transparent space around the ring when pop-out artwork extends past it. */
 export const tokenPopOutMargin = 100
@@ -104,6 +107,48 @@ export function fitArtwork(
   return { scale, offsetX: (width / 2 - cx) * scale, offsetY: (height / 2 - cy) * scale, backdrop }
 }
 
+/** How tall a pop-out creature stands, in ring diameters, and the widest it may be. */
+export const popOutFit = { height: 1.25, width: 1.3 }
+
+/**
+ * The pop-out placement: the creature (the cut-out's opaque pixels) stands 1.25 ring diameters tall, centered, so its
+ * head and raised hands or weapons reach over the top of the ring and its legs are cut off below it, as a token
+ * painted that way looks. Very wide creatures are kept narrower so the popped-out parts stay on the canvas. Without a
+ * cut-out it falls back to `fitArtwork`'s reach.
+ */
+export function fitPopOut(image: TokenImage, cutout: TokenImage | null | undefined): TokenPlacement {
+  if (!cutout) {
+    const { scale, offsetX, offsetY } = fitArtwork(image, fitReach.popOut, cutout)
+    return { scale, offsetX, offsetY }
+  }
+  const { width, height } = size(image)
+  const side = 160
+  const probe = document.createElement('canvas')
+  probe.width = probe.height = side
+  const ctx = probe.getContext('2d', { willReadFrequently: true })!
+  ctx.drawImage(cutout, 0, 0, side, side)
+  const data = ctx.getImageData(0, 0, side, side).data
+  let minX = side, maxX = -1, minY = side, maxY = -1
+  for (let y = 0; y < side; y++)
+    for (let x = 0; x < side; x++)
+      if (data[(y * side + x) * 4 + 3] > 24) {
+        if (x < minX) minX = x
+        if (x > maxX) maxX = x
+        if (y < minY) minY = y
+        if (y > maxY) maxY = y
+      }
+  if (maxX < 0) {
+    const { scale, offsetX, offsetY } = fitArtwork(image, fitReach.popOut, cutout)
+    return { scale, offsetX, offsetY }
+  }
+  // The creature's box in image pixels (to the probe cells' outer edges).
+  const left = (minX * width) / side, right = ((maxX + 1) * width) / side
+  const top = (minY * height) / side, bottom = ((maxY + 1) * height) / side
+  const diameter = 2 * ringRadius
+  const scale = Math.min((popOutFit.height * diameter) / Math.max(1, bottom - top), (popOutFit.width * diameter) / Math.max(1, right - left))
+  return { scale, offsetX: (width / 2 - (left + right) / 2) * scale, offsetY: (height / 2 - (top + bottom) / 2) * scale }
+}
+
 /**
  * The creature alone, for portraits on a flat background: background-colored pixels joined to the image's edge become
  * transparent, so background-colored parts inside the creature stay. Edge pixels fade with their distance from the
@@ -173,6 +218,76 @@ export function blankSelection(image: TokenImage) {
   return layer
 }
 
+/** The longest side of the grid the hanging parts are found on (see `popOutSelection`). */
+const popOutGridSide = 256
+
+/**
+ * The pop-out selection the token maker's Auto-select makes, for the creature where it sits on the token: its top
+ * half, above the token's middle, so the head, raised hands and weapons reach past the ring, plus whatever hangs down
+ * from there outside the ring (an arm, a claw, a wing; see `hangingParts`), while the body and legs below stay inside
+ * it. The middle cut fades over a few design pixels so no hard line shows where something crosses it.
+ */
+export function popOutSelection(
+  image: TokenImage,
+  cutout: TokenImage,
+  placement: TokenPlacement,
+  { zoom = 1, border = 'standard' as TokenBorder, fade = 12 } = {},
+) {
+  const selection = blankSelection(image)
+  const ctx = selection.getContext('2d')!
+  ctx.drawImage(cutout, 0, 0, selection.width, selection.height)
+  // The token's middle, in image pixels: where design y is the canvas center (zoom cancels out).
+  const cut = selection.height / 2 - placement.offsetY / placement.scale
+  const band = Math.max(1, fade / (placement.scale * zoom))
+  const keep = ctx.createLinearGradient(0, cut - band / 2, 0, cut + band / 2)
+  keep.addColorStop(0, '#fff')
+  keep.addColorStop(1, 'rgba(255,255,255,0)')
+  ctx.globalCompositeOperation = 'destination-in'
+  ctx.fillStyle = keep
+  ctx.fillRect(0, 0, selection.width, selection.height)
+  ctx.globalCompositeOperation = 'source-over'
+
+  // What hangs down outside the ring, found on a coarse grid of the cut-out.
+  const { width, height } = selection
+  const shrink = Math.min(1, popOutGridSide / Math.max(width, height))
+  const grid = document.createElement('canvas')
+  grid.width = Math.max(1, Math.round(width * shrink))
+  grid.height = Math.max(1, Math.round(height * shrink))
+  const gridCtx = grid.getContext('2d', { willReadFrequently: true })!
+  gridCtx.drawImage(cutout, 0, 0, grid.width, grid.height)
+  const pixels = gridCtx.getImageData(0, 0, grid.width, grid.height)
+  const opaque = new Uint8Array(grid.width * grid.height)
+  for (let index = 0; index < opaque.length; index++) opaque[index] = pixels.data[index * 4 + 3] > 24 ? 1 : 0
+  const scale = placement.scale * zoom
+  const mask = hangingParts({
+    opaque,
+    width: grid.width,
+    height: grid.height,
+    inner: innerRadius[border],
+    toDesign: (x, y) => ({
+      x: placement.offsetX * zoom + (((x + 0.5) * width) / grid.width - width / 2) * scale,
+      y: placement.offsetY * zoom + (((y + 0.5) * height) / grid.height - height / 2) * scale,
+    }),
+  })
+  if (!mask.some(Boolean)) return selection
+  for (let index = 0; index < mask.length; index++) {
+    const value = mask[index] ? 255 : 0
+    pixels.data[index * 4] = pixels.data[index * 4 + 1] = pixels.data[index * 4 + 2] = 255
+    pixels.data[index * 4 + 3] = value
+  }
+  gridCtx.putImageData(pixels, 0, 0)
+  // Scaled up smoothly to the picture's size, then only where the creature is.
+  const hanging = blankSelection(image)
+  const hangingCtx = hanging.getContext('2d')!
+  hangingCtx.imageSmoothingEnabled = true
+  hangingCtx.imageSmoothingQuality = 'high'
+  hangingCtx.drawImage(grid, 0, 0, width, height)
+  hangingCtx.globalCompositeOperation = 'destination-in'
+  hangingCtx.drawImage(cutout, 0, 0, width, height)
+  ctx.drawImage(hanging, 0, 0)
+  return selection
+}
+
 /** Image-pixel position under a point in design space. */
 export function designToImage(
   image: TokenImage,
@@ -205,6 +320,8 @@ export function brushSelection(
     erase: boolean
     /** The canvas center in design space. */
     center: number
+    /** 1 (the default) is a hard edge; lower fades the outer part of the brush (see `brushStops`). */
+    hardness?: number
   },
 ) {
   const a = designToImage(image, placement, zoom, stroke.from, stroke.center),
@@ -214,15 +331,31 @@ export function brushSelection(
   ctx.save()
   ctx.globalCompositeOperation = stroke.erase ? 'destination-out' : 'source-over'
   ctx.strokeStyle = ctx.fillStyle = '#fff'
-  ctx.lineWidth = diameter
-  ctx.lineCap = 'round'
-  ctx.beginPath()
-  ctx.moveTo(a.x, a.y)
-  ctx.lineTo(b.x, b.y)
-  ctx.stroke()
-  ctx.beginPath()
-  ctx.arc(b.x, b.y, diameter / 2, 0, Math.PI * 2)
-  ctx.fill()
+  if ((stroke.hardness ?? 1) >= 1) {
+    ctx.lineWidth = diameter
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    ctx.moveTo(a.x, a.y)
+    ctx.lineTo(b.x, b.y)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.arc(b.x, b.y, diameter / 2, 0, Math.PI * 2)
+    ctx.fill()
+  } else {
+    // Soft round stamps close together, so the faded edges blend into an even line.
+    const radius = diameter / 2
+    const stops = brushStops(stroke.hardness ?? 1)
+    // Stamps overlap and build up along a stroke; a single click stamps once at full strength.
+    const strength = a.x === b.x && a.y === b.y ? 1 : 0.35
+    for (const point of stampCenters(a, b, Math.max(0.5, diameter * 0.12))) {
+      const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius)
+      for (const [at, opacity] of stops) gradient.addColorStop(at, `rgba(255,255,255,${opacity * strength})`)
+      ctx.fillStyle = gradient
+      ctx.beginPath()
+      ctx.arc(point.x, point.y, radius, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
   if (!stroke.erase) {
     ctx.globalCompositeOperation = 'source-in'
     ctx.drawImage(cutout, 0, 0)

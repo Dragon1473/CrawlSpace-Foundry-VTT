@@ -3639,6 +3639,9 @@
   .crawlspace .crawl-paper-doll .doll-acc-row .doll-slot { position: relative; width: 46px; height: 46px; }
   .crawlspace .crawl-paper-doll .doll-acc-row .empty-accessory { border-style: dashed; }
   /* ---------- Token maker ---------- */
+  /* Auto height isn't limited to the screen, so cap it and let the controls scroll. */
+  .crawlspace.token-maker { max-height: calc(100vh - 16px); }
+  .crawlspace.token-maker .window-content { overflow-y: auto; min-height: 0; }
   .crawlspace.token-maker .token-maker-body { display: flex; flex-direction: column; gap: 6px; }
   .crawlspace.headshot-maker .headshot-maker-body { display: flex; flex-direction: column; gap: 8px; }
   .crawlspace.headshot-maker .headshot-preview {
@@ -3661,13 +3664,45 @@
   .crawlspace.headshot-maker .headshot-current img { width: 40px; height: 40px; border: none; border-radius: 50%; object-fit: cover; }
   .crawlspace.headshot-maker .headshot-current span { flex: 1; }
   .crawlspace.headshot-maker .headshot-error { color: #ff8a80; }
-  .crawlspace.token-maker .token-maker-preview {
-    display: block; width: min(100%, 42vh); height: auto; margin: 4px auto; touch-action: none; cursor: grab;
-    border: 1px solid var(--crawl-border); border-radius: 6px;
+  .crawlspace.token-maker .token-maker-layout { display: flex; flex-direction: column; gap: 6px; }
+  .crawlspace.token-maker .token-maker-controls { display: flex; flex-direction: column; gap: 6px; }
+  .crawlspace.token-maker .token-maker-view { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; }
+  /* The stage is the window onto the token; past 100% the canvas outgrows it and it scrolls. */
+  .crawlspace.token-maker .token-maker-stage {
+    position: relative; align-self: center; width: min(100%, 42vh); aspect-ratio: 1; margin: 4px auto 0; overflow: auto;
+    border: 1px solid var(--crawl-border); border-radius: 6px; overscroll-behavior: contain;
     background: repeating-conic-gradient(#3a5a7a 0 25%, #24405c 0 50%) 0 / 16px 16px;
   }
+  .crawlspace.token-maker .token-maker-preview {
+    display: block; width: calc(100% * var(--view, 1)); height: auto; aspect-ratio: 1; max-width: none;
+    touch-action: none; cursor: grab; outline: none;
+  }
+  .crawlspace.token-maker .token-maker-preview:focus-visible { box-shadow: inset 0 0 0 2px #8cfff6; }
   .crawlspace.token-maker .token-maker-preview:active { cursor: grabbing; }
-  .crawlspace.token-maker .token-maker-preview.brushing { cursor: crosshair; }
+  .crawlspace.token-maker .token-maker-preview.brushing { cursor: none; }
+  .crawlspace.token-maker .token-maker-preview.pan-ready, .crawlspace.token-maker .token-maker-preview.panning { cursor: move; }
+  .crawlspace.token-maker .token-maker-preview.locked:not(.brushing) { cursor: move; }
+  .crawlspace.token-maker .token-maker-viewbar button.active { border-color: #8cfff6; color: #8cfff6; box-shadow: 0 0 6px rgb(140 255 246 / 45%); }
+  /* The brush outline: light with a dark halo so it shows on any artwork; red while erasing. */
+  .crawlspace.token-maker .token-maker-cursor {
+    position: absolute; pointer-events: none; border-radius: 50%; box-sizing: border-box;
+    border: 1px solid #8cfff6; box-shadow: 0 0 0 1px rgb(0 0 0 / 70%), inset 0 0 0 1px rgb(0 0 0 / 70%);
+  }
+  .crawlspace.token-maker .token-maker-cursor.erase { border-color: #ff8a80; border-style: dashed; }
+  .crawlspace.token-maker .token-maker-viewbar { gap: 4px; }
+  .crawlspace.token-maker .token-maker-viewbar button { flex: 0 0 auto; width: auto; }
+  .crawlspace.token-maker button.icon { width: 30px; min-width: 30px; padding: 0; }
+  .crawlspace.token-maker .view-level { min-width: 58px; font-variant-numeric: tabular-nums; }
+  .crawlspace.token-maker .token-maker-row output { min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 400; }
+  .crawlspace.token-maker .token-maker-row button:disabled { opacity: 0.45; }
+  /* Larger view: the token fills the left of the window, the controls run down the right. */
+  .crawlspace.token-maker.large { max-height: none; }
+  .crawlspace.token-maker.large .window-content { overflow: hidden; }
+  .crawlspace.token-maker.large .token-maker-body { height: 100%; }
+  .crawlspace.token-maker.large .token-maker-layout { flex-direction: row; flex: 1; min-height: 0; gap: 12px; }
+  .crawlspace.token-maker.large .token-maker-view { flex: 1; }
+  .crawlspace.token-maker.large .token-maker-stage { width: auto; aspect-ratio: auto; margin: 0 auto; }
+  .crawlspace.token-maker.large .token-maker-controls { flex: 0 0 300px; overflow-y: auto; padding-right: 4px; }
   .crawlspace.token-maker .token-maker-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .crawlspace.token-maker .token-maker-row label { display: flex; flex-direction: row; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
   .crawlspace.token-maker .token-maker-row .grow { flex: 1; }
@@ -5413,3 +5448,39 @@
 .waypoint-label .crawl-economy-label.step { color: #1d1600; background: #f2c230; }
 .waypoint-label .crawl-economy-label.move { color: #04210c; background: #3dbe5a; }
 .waypoint-label .crawl-economy-label.over { color: #fff; background: #e0413a; }
+
+/* AI Favor (combat/ai-favor.ts): the extra Action button once used this round, and a rerolled card's note. */
+.crawl-economy .economy-controls a.economy-favor.used { color: #f2c230; }
+.chat-message .ai-favor-reroll { margin: 0 0 4px; font-size: 0.85em; color: #c9a227; }
+
+/* Merchant sheet (sheets/merchant-sheet.ts): the Shop tab fills the tab area and its list scrolls. */
+.crawlspace.merchant .merchant-shop.active { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.crawlspace.merchant .merchant-shop .crawl-shop-list { flex: 1; min-height: 0; overflow-y: auto; }
+.crawlspace.merchant .merchant-shop .crawl-shop-head .icon { flex: none; width: 28px; }
+.crawlspace.merchant .merchant-shop .merchant-restaurant { opacity: 0.85; }
+.crawlspace.merchant .merchant-shop .crawl-shop-purse input { width: 90px; display: inline-block; }
+.crawlspace.merchant .merchant-shop .crawl-shop-row .gm-field { display: flex; align-items: center; gap: 3px; flex: none; }
+.crawlspace.merchant .merchant-shop .crawl-shop-row .gm-field input { width: 72px; }
+.crawlspace.merchant .merchant-shop .crawl-shop-row input[data-shop-qty] { flex: none; width: 52px; }
+.crawlspace.merchant .merchant-shop .crawl-shop-row a { flex: none; opacity: 0.7; }
+.crawlspace.merchant .merchant-shop .crawl-shop-row .name small { opacity: 0.6; }
+.crawlspace.merchant .merchant-shop .crawl-shop-haggle .hint { flex: 1; min-width: 0; font-size: 0.9em; }
+/* A player who can't observe the merchant sees only the shop, full width. */
+.crawlspace.merchant.merchant-shop-only .window-content { display: flex; flex-direction: column; }
+.crawlspace.merchant.merchant-shop-only .merchant-shop { flex: 1; min-height: 0; }
+.crawlspace.merchant .merchant-shop-title { display: flex; align-items: center; gap: 10px; }
+.crawlspace.merchant .merchant-shop-title img { width: 56px; height: 56px; border: none; object-fit: cover; border-radius: 6px; }
+.crawlspace.merchant .merchant-shop-title h2 { margin: 0; border: none; }
+.crawlspace.merchant .merchant-shop-title p { margin: 2px 0 0; }
+
+/* Merchant settings (apps/shop.ts MerchantConfig): the body scrolls, Save stays pinned at the bottom. */
+.crawl-merchant-config .window-content { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 8px; }
+.crawl-merchant-config .merchant-config-body { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; display: flex; flex-direction: column; gap: 8px; }
+.crawl-merchant-config .form-footer { flex: none; margin-top: 8px; }
+.crawl-merchant-config .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; }
+.crawl-merchant-config .form-fields .icon { flex: none; width: 32px; }
+.crawlspace.merchant .merchant-shop .crawl-shop-shopper { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 180px; }
+.crawlspace.merchant .merchant-shop .crawl-shop-shopper select { flex: 1; }
+.crawl-merchant-config .merchant-info { margin-left: 4px; opacity: 0.7; cursor: help; }
+.merchant-shop .shop-carried { opacity: 0.35; }
+.merchant-shop .shop-carried.active { opacity: 1; color: var(--color-warm-2, #ee9b3a); }

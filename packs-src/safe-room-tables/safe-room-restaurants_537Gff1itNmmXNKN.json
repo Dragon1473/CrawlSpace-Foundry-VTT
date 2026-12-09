@@ -1,0 +1,4778 @@
+{
+  "_id": "537Gff1itNmmXNKN",
+  "name": "Safe Room Restaurants",
+  "img": "icons/environment/settlement/tavern.webp",
+  "description": "<p>Two hundred and fifty fast-food restaurants from around the world, each with its food and a few words of vibe, for the restaurant a safe room copies. A Bopca merchant rolls one in Merchant settings.</p>",
+  "formula": "1d250",
+  "replacement": true,
+  "displayRoll": true,
+  "results": [
+    {
+      "_id": "CMX7BNkDy4jD7VN7",
+      "type": "text",
+      "name": "McDonald's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and fries. Golden arches, sticky tables.",
+      "range": [
+        1,
+        1
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and fries",
+          "vibe": "Golden arches, sticky tables"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.CMX7BNkDy4jD7VN7"
+    },
+    {
+      "_id": "x3anTLcGRp5pdFxA",
+      "type": "text",
+      "name": "Burger King",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Flame-grilled burgers. Smoky crown-wearing rival.",
+      "range": [
+        2,
+        2
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Flame-grilled burgers",
+          "vibe": "Smoky crown-wearing rival"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.x3anTLcGRp5pdFxA"
+    },
+    {
+      "_id": "gkQSLNAwqSZTHpPg",
+      "type": "text",
+      "name": "Wendy's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Square burgers and Frosties. Sassy and fresh-never-frozen.",
+      "range": [
+        3,
+        3
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Square burgers and Frosties",
+          "vibe": "Sassy and fresh-never-frozen"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.gkQSLNAwqSZTHpPg"
+    },
+    {
+      "_id": "RNTsV1RaBTggZPgT",
+      "type": "text",
+      "name": "Taco Bell",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Tex-Mex. Late-night neon cravings.",
+      "range": [
+        4,
+        4
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Tex-Mex",
+          "vibe": "Late-night neon cravings"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.RNTsV1RaBTggZPgT"
+    },
+    {
+      "_id": "A4IX3v8Y6Azz37o6",
+      "type": "text",
+      "name": "KFC",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Bucket on the table.",
+      "range": [
+        5,
+        5
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Bucket on the table"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.A4IX3v8Y6Azz37o6"
+    },
+    {
+      "_id": "vhMxJhbjxBvfhxDl",
+      "type": "text",
+      "name": "Subway",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sub sandwiches. Build-your-own deli line.",
+      "range": [
+        6,
+        6
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sub sandwiches",
+          "vibe": "Build-your-own deli line"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.vhMxJhbjxBvfhxDl"
+    },
+    {
+      "_id": "eOBdZJbd40W1N5UN",
+      "type": "text",
+      "name": "Domino's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Delivery tracker anxiety.",
+      "range": [
+        7,
+        7
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Delivery tracker anxiety"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.eOBdZJbd40W1N5UN"
+    },
+    {
+      "_id": "P5FIrbWRpjAqXNgo",
+      "type": "text",
+      "name": "Pizza Hut",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pan pizza. Red roof birthday party.",
+      "range": [
+        8,
+        8
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pan pizza",
+          "vibe": "Red roof birthday party"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.P5FIrbWRpjAqXNgo"
+    },
+    {
+      "_id": "GiziLjJM6oKG1pKy",
+      "type": "text",
+      "name": "Papa John's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Garlic dip devotion.",
+      "range": [
+        9,
+        9
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Garlic dip devotion"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.GiziLjJM6oKG1pKy"
+    },
+    {
+      "_id": "1P3NF3DszpzD3r8D",
+      "type": "text",
+      "name": "Little Caesars",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Hot-n-ready, no waiting.",
+      "range": [
+        10,
+        10
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Hot-n-ready, no waiting"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.1P3NF3DszpzD3r8D"
+    },
+    {
+      "_id": "vZ0kfkz1ZoaizLcL",
+      "type": "text",
+      "name": "Arby's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Roast beef sandwiches. We have the meats.",
+      "range": [
+        11,
+        11
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Roast beef sandwiches",
+          "vibe": "We have the meats"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.vZ0kfkz1ZoaizLcL"
+    },
+    {
+      "_id": "Asw5tI5mWfYqPvP3",
+      "type": "text",
+      "name": "Sonic Drive-In",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and slushes. Carhops on roller skates.",
+      "range": [
+        12,
+        12
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and slushes",
+          "vibe": "Carhops on roller skates"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Asw5tI5mWfYqPvP3"
+    },
+    {
+      "_id": "Rt7q9YeEbw1IJ521",
+      "type": "text",
+      "name": "Dairy Queen",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Soft serve and burgers. Upside-down Blizzard pride.",
+      "range": [
+        13,
+        13
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Soft serve and burgers",
+          "vibe": "Upside-down Blizzard pride"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Rt7q9YeEbw1IJ521"
+    },
+    {
+      "_id": "gC4AfeaDUbHk9BoH",
+      "type": "text",
+      "name": "Jack in the Box",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and tacos. Ping-pong-ball mascot chaos.",
+      "range": [
+        14,
+        14
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and tacos",
+          "vibe": "Ping-pong-ball mascot chaos"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.gC4AfeaDUbHk9BoH"
+    },
+    {
+      "_id": "trmKTykIFyYZPhuT",
+      "type": "text",
+      "name": "Carl's Jr.",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Charbroiled burgers. Messy, loud, star-shaped.",
+      "range": [
+        15,
+        15
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Charbroiled burgers",
+          "vibe": "Messy, loud, star-shaped"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.trmKTykIFyYZPhuT"
+    },
+    {
+      "_id": "8Eiv52oZM97QFVZ5",
+      "type": "text",
+      "name": "Hardee's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and biscuits. Small-town breakfast stop.",
+      "range": [
+        16,
+        16
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and biscuits",
+          "vibe": "Small-town breakfast stop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.8Eiv52oZM97QFVZ5"
+    },
+    {
+      "_id": "PBtPv0jEjC00TDuG",
+      "type": "text",
+      "name": "Whataburger",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Orange-striped Texas pride.",
+      "range": [
+        17,
+        17
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Orange-striped Texas pride"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.PBtPv0jEjC00TDuG"
+    },
+    {
+      "_id": "eYp0pacrqFiEvVL8",
+      "type": "text",
+      "name": "In-N-Out Burger",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and fries. Secret menu, palm trees.",
+      "range": [
+        18,
+        18
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and fries",
+          "vibe": "Secret menu, palm trees"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.eYp0pacrqFiEvVL8"
+    },
+    {
+      "_id": "zvTLT8BVRSquPrAh",
+      "type": "text",
+      "name": "Five Guys",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and peanuts. Peanut shells, red checks.",
+      "range": [
+        19,
+        19
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and peanuts",
+          "vibe": "Peanut shells, red checks"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.zvTLT8BVRSquPrAh"
+    },
+    {
+      "_id": "EEPf32XtQNtvJhIM",
+      "type": "text",
+      "name": "Shake Shack",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and shakes. Park-stand polish.",
+      "range": [
+        20,
+        20
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and shakes",
+          "vibe": "Park-stand polish"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.EEPf32XtQNtvJhIM"
+    },
+    {
+      "_id": "0CdPXWNPgNUoDBiE",
+      "type": "text",
+      "name": "Culver's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Butterburgers and frozen custard. Midwestern nice.",
+      "range": [
+        21,
+        21
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Butterburgers and frozen custard",
+          "vibe": "Midwestern nice"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.0CdPXWNPgNUoDBiE"
+    },
+    {
+      "_id": "ltg57eXE5ceH1P6f",
+      "type": "text",
+      "name": "Steak 'n Shake",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Steakburgers and shakes. Black-and-white diner.",
+      "range": [
+        22,
+        22
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Steakburgers and shakes",
+          "vibe": "Black-and-white diner"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ltg57eXE5ceH1P6f"
+    },
+    {
+      "_id": "WskKnElhkDBXXrPX",
+      "type": "text",
+      "name": "White Castle",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sliders. Midnight crave case.",
+      "range": [
+        23,
+        23
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sliders",
+          "vibe": "Midnight crave case"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.WskKnElhkDBXXrPX"
+    },
+    {
+      "_id": "HVnjREkHlMYU7z9S",
+      "type": "text",
+      "name": "Checkers",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and seasoned fries. Double-drive-thru hustle.",
+      "range": [
+        24,
+        24
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and seasoned fries",
+          "vibe": "Double-drive-thru hustle"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.HVnjREkHlMYU7z9S"
+    },
+    {
+      "_id": "yuOpbKevWVHe5BSO",
+      "type": "text",
+      "name": "Del Taco",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Tacos and burgers. Crinkle-cut fries, tacos too.",
+      "range": [
+        25,
+        25
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Tacos and burgers",
+          "vibe": "Crinkle-cut fries, tacos too"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.yuOpbKevWVHe5BSO"
+    },
+    {
+      "_id": "jXSFzEoRLo6RX5pN",
+      "type": "text",
+      "name": "El Pollo Loco",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fire-grilled chicken. Citrus-marinated sizzle.",
+      "range": [
+        26,
+        26
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fire-grilled chicken",
+          "vibe": "Citrus-marinated sizzle"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.jXSFzEoRLo6RX5pN"
+    },
+    {
+      "_id": "UWWUXiAUYxZqJDgM",
+      "type": "text",
+      "name": "Chipotle",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burritos and bowls. Assembly-line burrito.",
+      "range": [
+        27,
+        27
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burritos and bowls",
+          "vibe": "Assembly-line burrito"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.UWWUXiAUYxZqJDgM"
+    },
+    {
+      "_id": "FDZAB6ZpLWucPzKn",
+      "type": "text",
+      "name": "Moe's Southwest Grill",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burritos. Shouted welcome at the door.",
+      "range": [
+        28,
+        28
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burritos",
+          "vibe": "Shouted welcome at the door"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.FDZAB6ZpLWucPzKn"
+    },
+    {
+      "_id": "wqAodM3QCTVZ9l2v",
+      "type": "text",
+      "name": "Taco John's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Tacos and Potato Olés. Prairie taco Tuesday.",
+      "range": [
+        29,
+        29
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Tacos and Potato Olés",
+          "vibe": "Prairie taco Tuesday"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.wqAodM3QCTVZ9l2v"
+    },
+    {
+      "_id": "hXEUjIGPhU5PhJYu",
+      "type": "text",
+      "name": "Popeyes",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Louisiana fried chicken. Spicy sandwich wars.",
+      "range": [
+        30,
+        30
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Louisiana fried chicken",
+          "vibe": "Spicy sandwich wars"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.hXEUjIGPhU5PhJYu"
+    },
+    {
+      "_id": "31F5raUxjuCbHzut",
+      "type": "text",
+      "name": "Church's Texas Chicken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken and honey-butter biscuits. Cheap, crunchy, honest.",
+      "range": [
+        31,
+        31
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken and honey-butter biscuits",
+          "vibe": "Cheap, crunchy, honest"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.31F5raUxjuCbHzut"
+    },
+    {
+      "_id": "IOBgzMARGT4ArzgQ",
+      "type": "text",
+      "name": "Bojangles",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken and biscuits. Cajun breakfast all day.",
+      "range": [
+        32,
+        32
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken and biscuits",
+          "vibe": "Cajun breakfast all day"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.IOBgzMARGT4ArzgQ"
+    },
+    {
+      "_id": "Xh80Bee9VUINnpih",
+      "type": "text",
+      "name": "Raising Cane's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken fingers. One thing, done right.",
+      "range": [
+        33,
+        33
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken fingers",
+          "vibe": "One thing, done right"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Xh80Bee9VUINnpih"
+    },
+    {
+      "_id": "m44avwCpg1Viv7wX",
+      "type": "text",
+      "name": "Zaxby's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken fingers and wings. Saucy college town.",
+      "range": [
+        34,
+        34
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken fingers and wings",
+          "vibe": "Saucy college town"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.m44avwCpg1Viv7wX"
+    },
+    {
+      "_id": "1N1v7EsOB63nVFL6",
+      "type": "text",
+      "name": "Chick-fil-A",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken sandwiches. My pleasure, closed Sundays.",
+      "range": [
+        35,
+        35
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken sandwiches",
+          "vibe": "My pleasure, closed Sundays"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.1N1v7EsOB63nVFL6"
+    },
+    {
+      "_id": "GgxFLu1hAZOGhtLu",
+      "type": "text",
+      "name": "Wingstop",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken wings. Aviation-themed wing hangar.",
+      "range": [
+        36,
+        36
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken wings",
+          "vibe": "Aviation-themed wing hangar"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.GgxFLu1hAZOGhtLu"
+    },
+    {
+      "_id": "V3tqLER07W01DL8P",
+      "type": "text",
+      "name": "Long John Silver's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried fish. Nautical hush-puppy hut.",
+      "range": [
+        37,
+        37
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried fish",
+          "vibe": "Nautical hush-puppy hut"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.V3tqLER07W01DL8P"
+    },
+    {
+      "_id": "kMqAZOuNC35B5TxF",
+      "type": "text",
+      "name": "A&W",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Root beer and burgers. Frosty mug nostalgia.",
+      "range": [
+        38,
+        38
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Root beer and burgers",
+          "vibe": "Frosty mug nostalgia"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.kMqAZOuNC35B5TxF"
+    },
+    {
+      "_id": "zfmUXSl6pUpzZPxV",
+      "type": "text",
+      "name": "Wienerschnitzel",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Hot dogs and chili. A-frame hot dog hut.",
+      "range": [
+        39,
+        39
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Hot dogs and chili",
+          "vibe": "A-frame hot dog hut"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.zfmUXSl6pUpzZPxV"
+    },
+    {
+      "_id": "E2j53cEwuJ8unzdt",
+      "type": "text",
+      "name": "Nathan's Famous",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Hot dogs. Coney Island boardwalk.",
+      "range": [
+        40,
+        40
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Hot dogs",
+          "vibe": "Coney Island boardwalk"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.E2j53cEwuJ8unzdt"
+    },
+    {
+      "_id": "wQHPDGuuarZPpD6c",
+      "type": "text",
+      "name": "Portillo's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicago dogs and Italian beef. Chicago roadhouse spectacle.",
+      "range": [
+        41,
+        41
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicago dogs and Italian beef",
+          "vibe": "Chicago roadhouse spectacle"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.wQHPDGuuarZPpD6c"
+    },
+    {
+      "_id": "h7L49wtWfODzTBBP",
+      "type": "text",
+      "name": "Panda Express",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "American Chinese. Orange chicken steam tables.",
+      "range": [
+        42,
+        42
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "American Chinese",
+          "vibe": "Orange chicken steam tables"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.h7L49wtWfODzTBBP"
+    },
+    {
+      "_id": "QoAk7yxaW5awvxts",
+      "type": "text",
+      "name": "Jersey Mike's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sub sandwiches. Mike’s Way, shore vibes.",
+      "range": [
+        43,
+        43
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sub sandwiches",
+          "vibe": "Mike’s Way, shore vibes"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.QoAk7yxaW5awvxts"
+    },
+    {
+      "_id": "BRE9v0usjsYHHvVa",
+      "type": "text",
+      "name": "Jimmy John's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sub sandwiches. Freaky fast delivery.",
+      "range": [
+        44,
+        44
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sub sandwiches",
+          "vibe": "Freaky fast delivery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.BRE9v0usjsYHHvVa"
+    },
+    {
+      "_id": "um3ERAS5e9VILbYJ",
+      "type": "text",
+      "name": "Firehouse Subs",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Hot subs. Firefighter memorabilia.",
+      "range": [
+        45,
+        45
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Hot subs",
+          "vibe": "Firefighter memorabilia"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.um3ERAS5e9VILbYJ"
+    },
+    {
+      "_id": "fP6eFOkgjKDu3fKi",
+      "type": "text",
+      "name": "Quiznos",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Toasted subs. Toasty underdog.",
+      "range": [
+        46,
+        46
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Toasted subs",
+          "vibe": "Toasty underdog"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.fP6eFOkgjKDu3fKi"
+    },
+    {
+      "_id": "O6wJ3G3rQD4kThb9",
+      "type": "text",
+      "name": "Dunkin'",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Donuts and coffee. Runs on caffeine.",
+      "range": [
+        47,
+        47
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Donuts and coffee",
+          "vibe": "Runs on caffeine"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.O6wJ3G3rQD4kThb9"
+    },
+    {
+      "_id": "9nzzXuo95ggAH70M",
+      "type": "text",
+      "name": "Krispy Kreme",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Glazed donuts. Hot Now sign glowing.",
+      "range": [
+        48,
+        48
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Glazed donuts",
+          "vibe": "Hot Now sign glowing"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.9nzzXuo95ggAH70M"
+    },
+    {
+      "_id": "0mkz5O4v03lrphFH",
+      "type": "text",
+      "name": "Auntie Anne's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Soft pretzels. Mall-court butter cloud.",
+      "range": [
+        49,
+        49
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Soft pretzels",
+          "vibe": "Mall-court butter cloud"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.0mkz5O4v03lrphFH"
+    },
+    {
+      "_id": "lTnf52Uq14YTdjlw",
+      "type": "text",
+      "name": "Cinnabon",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Cinnamon rolls. Airport sugar ambush.",
+      "range": [
+        50,
+        50
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Cinnamon rolls",
+          "vibe": "Airport sugar ambush"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.lTnf52Uq14YTdjlw"
+    },
+    {
+      "_id": "x71J38JMTeT6D11q",
+      "type": "text",
+      "name": "Pollo Tropical",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Caribbean grilled chicken. Miami island breeze.",
+      "range": [
+        51,
+        51
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Caribbean grilled chicken",
+          "vibe": "Miami island breeze"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.x71J38JMTeT6D11q"
+    },
+    {
+      "_id": "CQxeVSWb69wL7VXa",
+      "type": "text",
+      "name": "Rubio's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fish tacos. Baja surf shack.",
+      "range": [
+        52,
+        52
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fish tacos",
+          "vibe": "Baja surf shack"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.CQxeVSWb69wL7VXa"
+    },
+    {
+      "_id": "TR8OvOhw5w4pTR9k",
+      "type": "text",
+      "name": "Cook Out",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers, trays and shakes. Forty-shake-flavor chaos.",
+      "range": [
+        53,
+        53
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers, trays and shakes",
+          "vibe": "Forty-shake-flavor chaos"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.TR8OvOhw5w4pTR9k"
+    },
+    {
+      "_id": "ik4jRGcn8h2x3XJ7",
+      "type": "text",
+      "name": "Runza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Runza sandwiches. Nebraska football Saturday.",
+      "range": [
+        54,
+        54
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Runza sandwiches",
+          "vibe": "Nebraska football Saturday"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ik4jRGcn8h2x3XJ7"
+    },
+    {
+      "_id": "zlFUxMMqFO2hVnBQ",
+      "type": "text",
+      "name": "Skyline Chili",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Cincinnati chili. Three-way cheese mountain.",
+      "range": [
+        55,
+        55
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Cincinnati chili",
+          "vibe": "Three-way cheese mountain"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.zlFUxMMqFO2hVnBQ"
+    },
+    {
+      "_id": "E8B4puC1i7DRRpQP",
+      "type": "text",
+      "name": "Waffle House",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Waffles and hash browns. Open through hurricanes.",
+      "range": [
+        56,
+        56
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Waffles and hash browns",
+          "vibe": "Open through hurricanes"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.E8B4puC1i7DRRpQP"
+    },
+    {
+      "_id": "V5MZ5ItSHyDXbbC0",
+      "type": "text",
+      "name": "Sbarro",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza by the slice. Food-court giant slices.",
+      "range": [
+        57,
+        57
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza by the slice",
+          "vibe": "Food-court giant slices"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.V5MZ5ItSHyDXbbC0"
+    },
+    {
+      "_id": "kSJ9n05ZMnrKz19v",
+      "type": "text",
+      "name": "Tim Hortons",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Coffee and Timbits. Double-double hockey morning.",
+      "range": [
+        58,
+        58
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Coffee and Timbits",
+          "vibe": "Double-double hockey morning"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.kSJ9n05ZMnrKz19v"
+    },
+    {
+      "_id": "tlYjFSPrXGNJPtI6",
+      "type": "text",
+      "name": "Harvey's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Grilled burgers. Dress-it-your-way grill.",
+      "range": [
+        59,
+        59
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Grilled burgers",
+          "vibe": "Dress-it-your-way grill"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.tlYjFSPrXGNJPtI6"
+    },
+    {
+      "_id": "84V3VkOK23rbnrRM",
+      "type": "text",
+      "name": "Mary Brown's Chicken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken and taters. Newfoundland kitchen.",
+      "range": [
+        60,
+        60
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken and taters",
+          "vibe": "Newfoundland kitchen"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.84V3VkOK23rbnrRM"
+    },
+    {
+      "_id": "qw3zTWM90dPmj31d",
+      "type": "text",
+      "name": "New York Fries",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fresh-cut fries and poutine. Mall poutine pit stop.",
+      "range": [
+        61,
+        61
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fresh-cut fries and poutine",
+          "vibe": "Mall poutine pit stop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.qw3zTWM90dPmj31d"
+    },
+    {
+      "_id": "bd7fRAXcTWgSLNlH",
+      "type": "text",
+      "name": "St-Hubert",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Rotisserie chicken. Quebec Sunday supper.",
+      "range": [
+        62,
+        62
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Rotisserie chicken",
+          "vibe": "Quebec Sunday supper"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.bd7fRAXcTWgSLNlH"
+    },
+    {
+      "_id": "McAuDakjIzCVXzuM",
+      "type": "text",
+      "name": "Pizza Pizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Jingle-phone-number pizza.",
+      "range": [
+        63,
+        63
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Jingle-phone-number pizza"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.McAuDakjIzCVXzuM"
+    },
+    {
+      "_id": "7FEKr6JTtk0ttD9f",
+      "type": "text",
+      "name": "Mr. Sub",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sub sandwiches. Canadian sub nostalgia.",
+      "range": [
+        64,
+        64
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sub sandwiches",
+          "vibe": "Canadian sub nostalgia"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.7FEKr6JTtk0ttD9f"
+    },
+    {
+      "_id": "sEHZHemy2NgOhl8z",
+      "type": "text",
+      "name": "Booster Juice",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Smoothies. Ski-town juice bar.",
+      "range": [
+        65,
+        65
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Smoothies",
+          "vibe": "Ski-town juice bar"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.sEHZHemy2NgOhl8z"
+    },
+    {
+      "_id": "dvLFbA8IlMvHF9A7",
+      "type": "text",
+      "name": "La Belle Province",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Poutine and steamés. Late-night Montreal casse-croûte.",
+      "range": [
+        66,
+        66
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Poutine and steamés",
+          "vibe": "Late-night Montreal casse-croûte"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.dvLFbA8IlMvHF9A7"
+    },
+    {
+      "_id": "OuPUtkYd05uOZ9gG",
+      "type": "text",
+      "name": "Triple O's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. West Coast ferry stop.",
+      "range": [
+        67,
+        67
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "West Coast ferry stop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.OuPUtkYd05uOZ9gG"
+    },
+    {
+      "_id": "9bS91y8ZVC8fDRew",
+      "type": "text",
+      "name": "Edo Japan",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Teppan grill bowls. Sizzling food-court teppan.",
+      "range": [
+        68,
+        68
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Teppan grill bowls",
+          "vibe": "Sizzling food-court teppan"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.9bS91y8ZVC8fDRew"
+    },
+    {
+      "_id": "uaWPNAkrQLJAHP9z",
+      "type": "text",
+      "name": "Thai Express",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Thai noodles and curries. Quick pad thai counter.",
+      "range": [
+        69,
+        69
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Thai noodles and curries",
+          "vibe": "Quick pad thai counter"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.uaWPNAkrQLJAHP9z"
+    },
+    {
+      "_id": "fDZors9H1WyqpVCE",
+      "type": "text",
+      "name": "Pollo Campero",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Guatemalan homecoming bucket.",
+      "range": [
+        70,
+        70
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Guatemalan homecoming bucket"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.fDZors9H1WyqpVCE"
+    },
+    {
+      "_id": "tLfJfay83cYg3Lfo",
+      "type": "text",
+      "name": "El Corral",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Colombian burger corral.",
+      "range": [
+        71,
+        71
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Colombian burger corral"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.tLfJfay83cYg3Lfo"
+    },
+    {
+      "_id": "8ecdxsqCArRWP9AB",
+      "type": "text",
+      "name": "Frisby",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Colombian chicken classic.",
+      "range": [
+        72,
+        72
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Colombian chicken classic"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.8ecdxsqCArRWP9AB"
+    },
+    {
+      "_id": "NxYyVaPJF8XNjNCa",
+      "type": "text",
+      "name": "Bembos",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Peruvian flavor burgers.",
+      "range": [
+        73,
+        73
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Peruvian flavor burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.NxYyVaPJF8XNjNCa"
+    },
+    {
+      "_id": "cKUY9wq9SbFYbVpT",
+      "type": "text",
+      "name": "Pardos Chicken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pollo a la brasa. Lima rotisserie glow.",
+      "range": [
+        74,
+        74
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pollo a la brasa",
+          "vibe": "Lima rotisserie glow"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.cKUY9wq9SbFYbVpT"
+    },
+    {
+      "_id": "vztTjUH59MkuZvxs",
+      "type": "text",
+      "name": "Bob's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and shakes. Brazilian milkshake stop.",
+      "range": [
+        75,
+        75
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and shakes",
+          "vibe": "Brazilian milkshake stop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.vztTjUH59MkuZvxs"
+    },
+    {
+      "_id": "AMq3Bg5d6LVkTbtw",
+      "type": "text",
+      "name": "Habib's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Esfihas and Middle Eastern snacks. Brazilian esfiha frenzy.",
+      "range": [
+        76,
+        76
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Esfihas and Middle Eastern snacks",
+          "vibe": "Brazilian esfiha frenzy"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.AMq3Bg5d6LVkTbtw"
+    },
+    {
+      "_id": "PfmOtetiBYjMHbOX",
+      "type": "text",
+      "name": "Giraffas",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Grilled plates and burgers. Brazilian lunch plates.",
+      "range": [
+        77,
+        77
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Grilled plates and burgers",
+          "vibe": "Brazilian lunch plates"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.PfmOtetiBYjMHbOX"
+    },
+    {
+      "_id": "eyjiP8kS8PvR7VMw",
+      "type": "text",
+      "name": "Spoleto",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Made-to-order pasta. Pasta assembly line.",
+      "range": [
+        78,
+        78
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Made-to-order pasta",
+          "vibe": "Pasta assembly line"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.eyjiP8kS8PvR7VMw"
+    },
+    {
+      "_id": "xh8tRElHL0ZSFVo9",
+      "type": "text",
+      "name": "China in Box",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chinese takeout boxes. São Paulo takeout boxes.",
+      "range": [
+        79,
+        79
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chinese takeout boxes",
+          "vibe": "São Paulo takeout boxes"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.xh8tRElHL0ZSFVo9"
+    },
+    {
+      "_id": "C04ElurakFkVztBo",
+      "type": "text",
+      "name": "Mostaza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Argentine burger yellow.",
+      "range": [
+        80,
+        80
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Argentine burger yellow"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.C04ElurakFkVztBo"
+    },
+    {
+      "_id": "0yxxRQLyy3ksXbRN",
+      "type": "text",
+      "name": "Doggis",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Completos (Chilean hot dogs). Avocado-heavy hot dogs.",
+      "range": [
+        81,
+        81
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Completos (Chilean hot dogs)",
+          "vibe": "Avocado-heavy hot dogs"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.0yxxRQLyy3ksXbRN"
+    },
+    {
+      "_id": "lf0dDmDObg3ELLYF",
+      "type": "text",
+      "name": "Greggs",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sausage rolls and bakes. Steak bake on the go.",
+      "range": [
+        82,
+        82
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sausage rolls and bakes",
+          "vibe": "Steak bake on the go"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.lf0dDmDObg3ELLYF"
+    },
+    {
+      "_id": "UIq3ZYQpqJ2jL1Ny",
+      "type": "text",
+      "name": "Pret A Manger",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sandwiches and coffee. Commuter grab-and-go.",
+      "range": [
+        83,
+        83
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sandwiches and coffee",
+          "vibe": "Commuter grab-and-go"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.UIq3ZYQpqJ2jL1Ny"
+    },
+    {
+      "_id": "FztizWqpHuks9TpU",
+      "type": "text",
+      "name": "Leon",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Healthy fast food. Naturally fast, bright.",
+      "range": [
+        84,
+        84
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Healthy fast food",
+          "vibe": "Naturally fast, bright"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.FztizWqpHuks9TpU"
+    },
+    {
+      "_id": "2gBOfc64YtO7JLjj",
+      "type": "text",
+      "name": "Wimpy",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and grills. Retro high-street diner.",
+      "range": [
+        85,
+        85
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and grills",
+          "vibe": "Retro high-street diner"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.2gBOfc64YtO7JLjj"
+    },
+    {
+      "_id": "nJFnjw7ONOi9Vns5",
+      "type": "text",
+      "name": "Nando's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Peri-peri chicken. Spice-scale bravado.",
+      "range": [
+        86,
+        86
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Peri-peri chicken",
+          "vibe": "Spice-scale bravado"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.nJFnjw7ONOi9Vns5"
+    },
+    {
+      "_id": "W04ThGQf2rGVvvDq",
+      "type": "text",
+      "name": "Chicken Cottage",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. High-street chicken shop.",
+      "range": [
+        87,
+        87
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "High-street chicken shop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.W04ThGQf2rGVvvDq"
+    },
+    {
+      "_id": "Hh88bSrllyypp9QC",
+      "type": "text",
+      "name": "Morley's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. South London legend.",
+      "range": [
+        88,
+        88
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "South London legend"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Hh88bSrllyypp9QC"
+    },
+    {
+      "_id": "wcUNZYH1gbHQxzIx",
+      "type": "text",
+      "name": "Itsu",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pots, gyoza and sushi. Eat-beautiful minimal.",
+      "range": [
+        89,
+        89
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pots, gyoza and sushi",
+          "vibe": "Eat-beautiful minimal"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.wcUNZYH1gbHQxzIx"
+    },
+    {
+      "_id": "hJY23u20NG2ZBxDj",
+      "type": "text",
+      "name": "YO! Sushi",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Conveyor-belt sushi. Colored-plate conveyor.",
+      "range": [
+        90,
+        90
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Conveyor-belt sushi",
+          "vibe": "Colored-plate conveyor"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.hJY23u20NG2ZBxDj"
+    },
+    {
+      "_id": "3nZdne6pVgfs9n8Y",
+      "type": "text",
+      "name": "Harry Ramsden's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fish and chips. Seaside chippy grandeur.",
+      "range": [
+        91,
+        91
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fish and chips",
+          "vibe": "Seaside chippy grandeur"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.3nZdne6pVgfs9n8Y"
+    },
+    {
+      "_id": "IAVEtuAjcL6bnFte",
+      "type": "text",
+      "name": "German Doner Kebab",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Doner kebabs. Kebabs gone glossy.",
+      "range": [
+        92,
+        92
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Doner kebabs",
+          "vibe": "Kebabs gone glossy"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.IAVEtuAjcL6bnFte"
+    },
+    {
+      "_id": "ZBgzFEV8pqY7ZVdd",
+      "type": "text",
+      "name": "Supermac's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and chips. Irish roadside staple.",
+      "range": [
+        93,
+        93
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and chips",
+          "vibe": "Irish roadside staple"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ZBgzFEV8pqY7ZVdd"
+    },
+    {
+      "_id": "oUcJlIDBWh6JBtuF",
+      "type": "text",
+      "name": "Abrakebabra",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Kebabs and wraps. Dublin night-out finale.",
+      "range": [
+        94,
+        94
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Kebabs and wraps",
+          "vibe": "Dublin night-out finale"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.oUcJlIDBWh6JBtuF"
+    },
+    {
+      "_id": "19LTrMXGvKVlhR0H",
+      "type": "text",
+      "name": "Apache Pizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Irish pizza delivery.",
+      "range": [
+        95,
+        95
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Irish pizza delivery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.19LTrMXGvKVlhR0H"
+    },
+    {
+      "_id": "GSHoRAsoqvkKNVc9",
+      "type": "text",
+      "name": "Eddie Rockets",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and shakes. Irish chrome diner.",
+      "range": [
+        96,
+        96
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and shakes",
+          "vibe": "Irish chrome diner"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.GSHoRAsoqvkKNVc9"
+    },
+    {
+      "_id": "XTSYfkIrzg5SRd9N",
+      "type": "text",
+      "name": "Quick",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Belgian-French burger rival.",
+      "range": [
+        97,
+        97
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Belgian-French burger rival"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.XTSYfkIrzg5SRd9N"
+    },
+    {
+      "_id": "mqO9zqAzm72xXDIf",
+      "type": "text",
+      "name": "Brioche Dorée",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Viennoiseries and sandwiches. Station-side French bakery.",
+      "range": [
+        98,
+        98
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Viennoiseries and sandwiches",
+          "vibe": "Station-side French bakery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.mqO9zqAzm72xXDIf"
+    },
+    {
+      "_id": "zR63DS7zfwEf55Rg",
+      "type": "text",
+      "name": "Paul",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Bread and pastries. Rustic French bakery.",
+      "range": [
+        99,
+        99
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Bread and pastries",
+          "vibe": "Rustic French bakery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.zR63DS7zfwEf55Rg"
+    },
+    {
+      "_id": "Eo3dlmqkIR5wxToi",
+      "type": "text",
+      "name": "O'Tacos",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "French tacos. Fries-inside-the-wrap excess.",
+      "range": [
+        100,
+        100
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "French tacos",
+          "vibe": "Fries-inside-the-wrap excess"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Eo3dlmqkIR5wxToi"
+    },
+    {
+      "_id": "H9cdH5ZYPXAqHxTu",
+      "type": "text",
+      "name": "FEBO",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Croquettes from wall automats. Amsterdam coin-slot wall.",
+      "range": [
+        101,
+        101
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Croquettes from wall automats",
+          "vibe": "Amsterdam coin-slot wall"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.H9cdH5ZYPXAqHxTu"
+    },
+    {
+      "_id": "WSYx37dE4Kcuflub",
+      "type": "text",
+      "name": "Smullers",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Croquettes and snacks. Dutch station snack wall.",
+      "range": [
+        102,
+        102
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Croquettes and snacks",
+          "vibe": "Dutch station snack wall"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.WSYx37dE4Kcuflub"
+    },
+    {
+      "_id": "lTVizB7khPrijnlE",
+      "type": "text",
+      "name": "Nordsee",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fish sandwiches. German North Sea counter.",
+      "range": [
+        103,
+        103
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fish sandwiches",
+          "vibe": "German North Sea counter"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.lTVizB7khPrijnlE"
+    },
+    {
+      "_id": "0qRIF5ldEuS6rpKx",
+      "type": "text",
+      "name": "Kochlöffel",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken and burgers. German retro grill.",
+      "range": [
+        104,
+        104
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken and burgers",
+          "vibe": "German retro grill"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.0qRIF5ldEuS6rpKx"
+    },
+    {
+      "_id": "FrO3fVYNR7Fvd7W3",
+      "type": "text",
+      "name": "Wienerwald",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Roast chicken. Half-chicken nostalgia.",
+      "range": [
+        105,
+        105
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Roast chicken",
+          "vibe": "Half-chicken nostalgia"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.FrO3fVYNR7Fvd7W3"
+    },
+    {
+      "_id": "UAKOBzPia8rXZ3ei",
+      "type": "text",
+      "name": "Ditsch",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pretzels. Platform pretzel smell.",
+      "range": [
+        106,
+        106
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pretzels",
+          "vibe": "Platform pretzel smell"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.UAKOBzPia8rXZ3ei"
+    },
+    {
+      "_id": "jBG8tXqGLPqO57sa",
+      "type": "text",
+      "name": "BackWerk",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Self-service bakery. Tongs and paper bags.",
+      "range": [
+        107,
+        107
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Self-service bakery",
+          "vibe": "Tongs and paper bags"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.jBG8tXqGLPqO57sa"
+    },
+    {
+      "_id": "yUDT3Fqae2FHZHbg",
+      "type": "text",
+      "name": "Holy Cow! Gourmet Burger Company",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Swiss burgers. Swiss gourmet burgers.",
+      "range": [
+        108,
+        108
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Swiss burgers",
+          "vibe": "Swiss gourmet burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.yUDT3Fqae2FHZHbg"
+    },
+    {
+      "_id": "Dn92bphQX9RYb7h5",
+      "type": "text",
+      "name": "Max Burgers",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Swedish climate-conscious burgers.",
+      "range": [
+        109,
+        109
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Swedish climate-conscious burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Dn92bphQX9RYb7h5"
+    },
+    {
+      "_id": "S66NFXocw8gCpzqk",
+      "type": "text",
+      "name": "Sibylla",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Hot dogs and mash. Swedish kiosk comfort.",
+      "range": [
+        110,
+        110
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Hot dogs and mash",
+          "vibe": "Swedish kiosk comfort"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.S66NFXocw8gCpzqk"
+    },
+    {
+      "_id": "EK0x7pNIAYjhnDhr",
+      "type": "text",
+      "name": "Hesburger",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Finnish roadside burgers.",
+      "range": [
+        111,
+        111
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Finnish roadside burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.EK0x7pNIAYjhnDhr"
+    },
+    {
+      "_id": "zx3MPPCHf5fMhVgh",
+      "type": "text",
+      "name": "Bastard Burgers",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Swedish rock-and-roll grill.",
+      "range": [
+        112,
+        112
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Swedish rock-and-roll grill"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.zx3MPPCHf5fMhVgh"
+    },
+    {
+      "_id": "ke72dLQDM0PxbJlX",
+      "type": "text",
+      "name": "Peppes Pizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Norwegian family pizza.",
+      "range": [
+        113,
+        113
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Norwegian family pizza"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ke72dLQDM0PxbJlX"
+    },
+    {
+      "_id": "VLBhxFDGVPWqptQ7",
+      "type": "text",
+      "name": "Kotipizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Finnish neighborhood pizza.",
+      "range": [
+        114,
+        114
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Finnish neighborhood pizza"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.VLBhxFDGVPWqptQ7"
+    },
+    {
+      "_id": "CcmWpzovWu1jb7bu",
+      "type": "text",
+      "name": "Joe & The Juice",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Juices and sandwiches. Loud music juice bar.",
+      "range": [
+        115,
+        115
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Juices and sandwiches",
+          "vibe": "Loud music juice bar"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.CcmWpzovWu1jb7bu"
+    },
+    {
+      "_id": "xJpCrLF6nDKshH3B",
+      "type": "text",
+      "name": "Telepizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Spanish delivery pizza.",
+      "range": [
+        116,
+        116
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Spanish delivery pizza"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.xJpCrLF6nDKshH3B"
+    },
+    {
+      "_id": "i0tsl762ICxxZD4e",
+      "type": "text",
+      "name": "100 Montaditos",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Tiny sandwiches. One hundred little sandwiches.",
+      "range": [
+        117,
+        117
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Tiny sandwiches",
+          "vibe": "One hundred little sandwiches"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.i0tsl762ICxxZD4e"
+    },
+    {
+      "_id": "TdwHV1LxlRG8pNIj",
+      "type": "text",
+      "name": "Goiko",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Madrid burger swagger.",
+      "range": [
+        118,
+        118
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Madrid burger swagger"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.TdwHV1LxlRG8pNIj"
+    },
+    {
+      "_id": "AgXXPd2BO4KBdZ3i",
+      "type": "text",
+      "name": "Rodilla",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sandwiches. Madrid sandwich institution.",
+      "range": [
+        119,
+        119
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sandwiches",
+          "vibe": "Madrid sandwich institution"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.AgXXPd2BO4KBdZ3i"
+    },
+    {
+      "_id": "vNbDRtVa3tjNrhxP",
+      "type": "text",
+      "name": "Autogrill",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Panini and espresso. Motorway pit stop.",
+      "range": [
+        120,
+        120
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Panini and espresso",
+          "vibe": "Motorway pit stop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.vNbDRtVa3tjNrhxP"
+    },
+    {
+      "_id": "9BNbrLfIZvbbRbM8",
+      "type": "text",
+      "name": "Goody's Burger House",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Greek burger pride.",
+      "range": [
+        121,
+        121
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Greek burger pride"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.9BNbrLfIZvbbRbM8"
+    },
+    {
+      "_id": "OYJBn9xSmKqJ7FJy",
+      "type": "text",
+      "name": "Everest",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pies and sandwiches. Athens all-night bakery.",
+      "range": [
+        122,
+        122
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pies and sandwiches",
+          "vibe": "Athens all-night bakery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.OYJBn9xSmKqJ7FJy"
+    },
+    {
+      "_id": "frUW1pZaPP1EVDCM",
+      "type": "text",
+      "name": "Pasibus",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Polish food-truck turned shop.",
+      "range": [
+        123,
+        123
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Polish food-truck turned shop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.frUW1pZaPP1EVDCM"
+    },
+    {
+      "_id": "uARqxBi9EcZJHxys",
+      "type": "text",
+      "name": "North Fish",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fish and chips. Polish seaside fish.",
+      "range": [
+        124,
+        124
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fish and chips",
+          "vibe": "Polish seaside fish"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.uARqxBi9EcZJHxys"
+    },
+    {
+      "_id": "7t91vVXqBvWHL3ec",
+      "type": "text",
+      "name": "Bafra Kebab",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Kebabs. Polish kebab staple.",
+      "range": [
+        125,
+        125
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Kebabs",
+          "vibe": "Polish kebab staple"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.7t91vVXqBvWHL3ec"
+    },
+    {
+      "_id": "MC5M9RlM0IFV3D3K",
+      "type": "text",
+      "name": "Teremok",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Blini (crepes). Russian blini booth.",
+      "range": [
+        126,
+        126
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Blini (crepes)",
+          "vibe": "Russian blini booth"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.MC5M9RlM0IFV3D3K"
+    },
+    {
+      "_id": "dZGwdzWZT9ghxz0I",
+      "type": "text",
+      "name": "Kroshka Kartoshka",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Stuffed baked potatoes. Potato-shaped mascot.",
+      "range": [
+        127,
+        127
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Stuffed baked potatoes",
+          "vibe": "Potato-shaped mascot"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.dZGwdzWZT9ghxz0I"
+    },
+    {
+      "_id": "ssCG3zVYQWONNNnO",
+      "type": "text",
+      "name": "Vkusno i tochka",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and fries. Familiar arches, renamed.",
+      "range": [
+        128,
+        128
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and fries",
+          "vibe": "Familiar arches, renamed"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ssCG3zVYQWONNNnO"
+    },
+    {
+      "_id": "DXqCHp97Lbq6ZJLY",
+      "type": "text",
+      "name": "Puzata Hata",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Ukrainian cafeteria. Folk-art tray line.",
+      "range": [
+        129,
+        129
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Ukrainian cafeteria",
+          "vibe": "Folk-art tray line"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.DXqCHp97Lbq6ZJLY"
+    },
+    {
+      "_id": "SummZ9O8ywlzzj1Y",
+      "type": "text",
+      "name": "Lviv Croissants",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Filled croissants. Cozy Lviv bakery.",
+      "range": [
+        130,
+        130
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Filled croissants",
+          "vibe": "Cozy Lviv bakery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.SummZ9O8ywlzzj1Y"
+    },
+    {
+      "_id": "6ylJlBU0Q8tgNVFh",
+      "type": "text",
+      "name": "Simit Sarayı",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Simit and pastries. Sesame ring palace.",
+      "range": [
+        131,
+        131
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Simit and pastries",
+          "vibe": "Sesame ring palace"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.6ylJlBU0Q8tgNVFh"
+    },
+    {
+      "_id": "rfpyRx2ktD7ThnYY",
+      "type": "text",
+      "name": "Tavuk Dünyası",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken dishes. Turkish chicken world.",
+      "range": [
+        132,
+        132
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken dishes",
+          "vibe": "Turkish chicken world"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.rfpyRx2ktD7ThnYY"
+    },
+    {
+      "_id": "aeeEx5hsc6qBlrtA",
+      "type": "text",
+      "name": "Komagene",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Çiğ köfte wraps. Spicy wrap counter.",
+      "range": [
+        133,
+        133
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Çiğ köfte wraps",
+          "vibe": "Spicy wrap counter"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.aeeEx5hsc6qBlrtA"
+    },
+    {
+      "_id": "LLhtXz95Bn4Gvtq8",
+      "type": "text",
+      "name": "Baydöner",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Döner kebab. Turkish döner chain.",
+      "range": [
+        134,
+        134
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Döner kebab",
+          "vibe": "Turkish döner chain"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.LLhtXz95Bn4Gvtq8"
+    },
+    {
+      "_id": "8Kz9HHPC2wxpd121",
+      "type": "text",
+      "name": "HD İskender",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "İskender kebab. Buttery kebab plates.",
+      "range": [
+        135,
+        135
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "İskender kebab",
+          "vibe": "Buttery kebab plates"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.8Kz9HHPC2wxpd121"
+    },
+    {
+      "_id": "t13oZh48jFutZVZq",
+      "type": "text",
+      "name": "Spartan",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Gyros and souvlaki. Romanian gyros warriors.",
+      "range": [
+        136,
+        136
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Gyros and souvlaki",
+          "vibe": "Romanian gyros warriors"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.t13oZh48jFutZVZq"
+    },
+    {
+      "_id": "c0s3p1SHsUJvPH6d",
+      "type": "text",
+      "name": "Walter",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Ćevapi. Belgrade ćevapi grill.",
+      "range": [
+        137,
+        137
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Ćevapi",
+          "vibe": "Belgrade ćevapi grill"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.c0s3p1SHsUJvPH6d"
+    },
+    {
+      "_id": "NdwTRlHal7hPVVdX",
+      "type": "text",
+      "name": "Al Baik",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken and shrimp. Saudi chicken obsession.",
+      "range": [
+        138,
+        138
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken and shrimp",
+          "vibe": "Saudi chicken obsession"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.NdwTRlHal7hPVVdX"
+    },
+    {
+      "_id": "AcEiB3fYmYby1ZpD",
+      "type": "text",
+      "name": "Kudu",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and sandwiches. Saudi homegrown burgers.",
+      "range": [
+        139,
+        139
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and sandwiches",
+          "vibe": "Saudi homegrown burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.AcEiB3fYmYby1ZpD"
+    },
+    {
+      "_id": "vJHOd7XKTJ5LhPYv",
+      "type": "text",
+      "name": "Herfy",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Saudi family burger.",
+      "range": [
+        140,
+        140
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Saudi family burger"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.vJHOd7XKTJ5LhPYv"
+    },
+    {
+      "_id": "7P23fHvFtTM5dpef",
+      "type": "text",
+      "name": "Shawarmer",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Shawarma. Saudi shawarma speed.",
+      "range": [
+        141,
+        141
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Shawarma",
+          "vibe": "Saudi shawarma speed"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.7P23fHvFtTM5dpef"
+    },
+    {
+      "_id": "MmzdBL3uG425l3QX",
+      "type": "text",
+      "name": "Maestro Pizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Saudi pizza value.",
+      "range": [
+        142,
+        142
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Saudi pizza value"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.MmzdBL3uG425l3QX"
+    },
+    {
+      "_id": "bnvOhxuOXlHhzz7b",
+      "type": "text",
+      "name": "Al Tazaj",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Grilled chicken. Saudi charcoal chicken.",
+      "range": [
+        143,
+        143
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Grilled chicken",
+          "vibe": "Saudi charcoal chicken"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.bnvOhxuOXlHhzz7b"
+    },
+    {
+      "_id": "q6sixhSJigUw3FIG",
+      "type": "text",
+      "name": "Zaatar w Zeit",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Manakish and wraps. Beirut late-night bakery.",
+      "range": [
+        144,
+        144
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Manakish and wraps",
+          "vibe": "Beirut late-night bakery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.q6sixhSJigUw3FIG"
+    },
+    {
+      "_id": "9lHsf3xwvpNVlZLp",
+      "type": "text",
+      "name": "Malak al Tawouk",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken tawook. Garlic-sauce kingdom.",
+      "range": [
+        145,
+        145
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken tawook",
+          "vibe": "Garlic-sauce kingdom"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.9lHsf3xwvpNVlZLp"
+    },
+    {
+      "_id": "O4DDv78TagLmpvgy",
+      "type": "text",
+      "name": "Barbar",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Shawarma and everything. Beirut never-closes.",
+      "range": [
+        146,
+        146
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Shawarma and everything",
+          "vibe": "Beirut never-closes"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.O4DDv78TagLmpvgy"
+    },
+    {
+      "_id": "d59xJfTGpPKKvtPH",
+      "type": "text",
+      "name": "Crepaway",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Crêpes and burgers. Lebanese crêpe diner.",
+      "range": [
+        147,
+        147
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Crêpes and burgers",
+          "vibe": "Lebanese crêpe diner"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.d59xJfTGpPKKvtPH"
+    },
+    {
+      "_id": "sO6IDzfMoWnsRfaW",
+      "type": "text",
+      "name": "Operation Falafel",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Falafel and wraps. Gulf street-food revival.",
+      "range": [
+        148,
+        148
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Falafel and wraps",
+          "vibe": "Gulf street-food revival"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.sO6IDzfMoWnsRfaW"
+    },
+    {
+      "_id": "BlVddbBZPzFnZflN",
+      "type": "text",
+      "name": "Burgeranch",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Grilled burgers. Israeli charcoal burgers.",
+      "range": [
+        149,
+        149
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Grilled burgers",
+          "vibe": "Israeli charcoal burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.BlVddbBZPzFnZflN"
+    },
+    {
+      "_id": "Q8REdrMyocw6JhSo",
+      "type": "text",
+      "name": "Aroma Espresso Bar",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Coffee and sandwiches. Tel Aviv café rush.",
+      "range": [
+        150,
+        150
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Coffee and sandwiches",
+          "vibe": "Tel Aviv café rush"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Q8REdrMyocw6JhSo"
+    },
+    {
+      "_id": "4aQM77ThoWfSN3KR",
+      "type": "text",
+      "name": "Mo'men",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sandwiches and burgers. Cairo sandwich stop.",
+      "range": [
+        151,
+        151
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sandwiches and burgers",
+          "vibe": "Cairo sandwich stop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.4aQM77ThoWfSN3KR"
+    },
+    {
+      "_id": "pHU293YZB5RV1tJA",
+      "type": "text",
+      "name": "Cook Door",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sandwiches and fries. Egyptian sandwich door.",
+      "range": [
+        152,
+        152
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sandwiches and fries",
+          "vibe": "Egyptian sandwich door"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.pHU293YZB5RV1tJA"
+    },
+    {
+      "_id": "auXSt5rX46T3zPFs",
+      "type": "text",
+      "name": "Gad",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Ful, taameya and sandwiches. Egyptian breakfast rush.",
+      "range": [
+        153,
+        153
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Ful, taameya and sandwiches",
+          "vibe": "Egyptian breakfast rush"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.auXSt5rX46T3zPFs"
+    },
+    {
+      "_id": "Lbb7xHefNZO1nJIs",
+      "type": "text",
+      "name": "Abou Tarek",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Koshari. Cairo koshari temple.",
+      "range": [
+        154,
+        154
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Koshari",
+          "vibe": "Cairo koshari temple"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Lbb7xHefNZO1nJIs"
+    },
+    {
+      "_id": "6IenbbDaeoo5tP1n",
+      "type": "text",
+      "name": "Hashem",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Falafel and hummus. Amman open-air institution.",
+      "range": [
+        155,
+        155
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Falafel and hummus",
+          "vibe": "Amman open-air institution"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.6IenbbDaeoo5tP1n"
+    },
+    {
+      "_id": "rviCBNNZBdbuflt6",
+      "type": "text",
+      "name": "Chicken Licken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Soul-food Soweto pride.",
+      "range": [
+        156,
+        156
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Soul-food Soweto pride"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.rviCBNNZBdbuflt6"
+    },
+    {
+      "_id": "ccmshFa86ADeZfZo",
+      "type": "text",
+      "name": "Steers",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Flame-grilled burgers. South African braai burgers.",
+      "range": [
+        157,
+        157
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Flame-grilled burgers",
+          "vibe": "South African braai burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ccmshFa86ADeZfZo"
+    },
+    {
+      "_id": "NFpIHNbm93UoZdSi",
+      "type": "text",
+      "name": "Debonairs Pizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. South African pizza party.",
+      "range": [
+        158,
+        158
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "South African pizza party"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.NFpIHNbm93UoZdSi"
+    },
+    {
+      "_id": "8wtxbj01msQADFJq",
+      "type": "text",
+      "name": "Galito’s",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Flame-grilled peri-peri chicken. Mozambican-style flame.",
+      "range": [
+        159,
+        159
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Flame-grilled peri-peri chicken",
+          "vibe": "Mozambican-style flame"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.8wtxbj01msQADFJq"
+    },
+    {
+      "_id": "tdwdHLdQNR6PxtgT",
+      "type": "text",
+      "name": "Fishaways",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fish and chips. South African seaside.",
+      "range": [
+        160,
+        160
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fish and chips",
+          "vibe": "South African seaside"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.tdwdHLdQNR6PxtgT"
+    },
+    {
+      "_id": "B7OfZtpbd5oV3Vse",
+      "type": "text",
+      "name": "RocoMamas",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Smash burgers. Graffiti rock-and-roll.",
+      "range": [
+        161,
+        161
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Smash burgers",
+          "vibe": "Graffiti rock-and-roll"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.B7OfZtpbd5oV3Vse"
+    },
+    {
+      "_id": "QQKzz14160qAT5ru",
+      "type": "text",
+      "name": "Hungry Lion",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Value chicken roar.",
+      "range": [
+        162,
+        162
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Value chicken roar"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.QQKzz14160qAT5ru"
+    },
+    {
+      "_id": "hnVaBBiMb3vt7b9P",
+      "type": "text",
+      "name": "Chicken Inn",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Zimbabwean chicken classic.",
+      "range": [
+        163,
+        163
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Zimbabwean chicken classic"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.hnVaBBiMb3vt7b9P"
+    },
+    {
+      "_id": "w6RuPZQro0QmjtDJ",
+      "type": "text",
+      "name": "Pizza Inn",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Harare pizza night.",
+      "range": [
+        164,
+        164
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Harare pizza night"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.w6RuPZQro0QmjtDJ"
+    },
+    {
+      "_id": "DPcEnVieXLkr99Ju",
+      "type": "text",
+      "name": "Java House",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Coffee and Kenyan breakfasts. Nairobi coffee culture.",
+      "range": [
+        165,
+        165
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Coffee and Kenyan breakfasts",
+          "vibe": "Nairobi coffee culture"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.DPcEnVieXLkr99Ju"
+    },
+    {
+      "_id": "SmZpzNBQ0m9KvbPk",
+      "type": "text",
+      "name": "Mr Bigg's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Meat pies and rice. Nigerian nostalgia.",
+      "range": [
+        166,
+        166
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Meat pies and rice",
+          "vibe": "Nigerian nostalgia"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.SmZpzNBQ0m9KvbPk"
+    },
+    {
+      "_id": "j5j95ZIJDFCBnlI5",
+      "type": "text",
+      "name": "Chicken Republic",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken and jollof. Lagos chicken republic.",
+      "range": [
+        167,
+        167
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken and jollof",
+          "vibe": "Lagos chicken republic"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.j5j95ZIJDFCBnlI5"
+    },
+    {
+      "_id": "yOgUTZws4UodlDqz",
+      "type": "text",
+      "name": "Papaye",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken and jollof. Accra crowd-pleaser.",
+      "range": [
+        168,
+        168
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken and jollof",
+          "vibe": "Accra crowd-pleaser"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.yOgUTZws4UodlDqz"
+    },
+    {
+      "_id": "7lv49BLxV7ZWVLGm",
+      "type": "text",
+      "name": "Haldiram's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Indian sweets and snacks. Namkeen and mithai.",
+      "range": [
+        169,
+        169
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Indian sweets and snacks",
+          "vibe": "Namkeen and mithai"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.7lv49BLxV7ZWVLGm"
+    },
+    {
+      "_id": "M4sOtJBL2GIpPLhv",
+      "type": "text",
+      "name": "Bikanervala",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Indian sweets and chaat. Delhi sweet shop.",
+      "range": [
+        170,
+        170
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Indian sweets and chaat",
+          "vibe": "Delhi sweet shop"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.M4sOtJBL2GIpPLhv"
+    },
+    {
+      "_id": "8Imzhby9msqdTrtG",
+      "type": "text",
+      "name": "Wow! Momo",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Momos. Dumpling frenzy.",
+      "range": [
+        171,
+        171
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Momos",
+          "vibe": "Dumpling frenzy"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.8Imzhby9msqdTrtG"
+    },
+    {
+      "_id": "tvpO55Zm9fvHjP6R",
+      "type": "text",
+      "name": "Goli Vada Pav",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Vada pav. Mumbai street-snack chain.",
+      "range": [
+        172,
+        172
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Vada pav",
+          "vibe": "Mumbai street-snack chain"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.tvpO55Zm9fvHjP6R"
+    },
+    {
+      "_id": "cufdLvjnUAcHLjab",
+      "type": "text",
+      "name": "Jumboking",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Vada pav. Mumbai station snack.",
+      "range": [
+        173,
+        173
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Vada pav",
+          "vibe": "Mumbai station snack"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.cufdLvjnUAcHLjab"
+    },
+    {
+      "_id": "NbiJ1bianRHI7hMH",
+      "type": "text",
+      "name": "Saravana Bhavan",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "South Indian vegetarian. Dosa and filter coffee.",
+      "range": [
+        174,
+        174
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "South Indian vegetarian",
+          "vibe": "Dosa and filter coffee"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.NbiJ1bianRHI7hMH"
+    },
+    {
+      "_id": "6wX9xxG0QYmQvfh3",
+      "type": "text",
+      "name": "Café Coffee Day",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Coffee and snacks. A lot can happen.",
+      "range": [
+        175,
+        175
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Coffee and snacks",
+          "vibe": "A lot can happen"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.6wX9xxG0QYmQvfh3"
+    },
+    {
+      "_id": "rdbpdtJ7pd9YVfXK",
+      "type": "text",
+      "name": "Chaayos",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chai and snacks. Customized chai.",
+      "range": [
+        176,
+        176
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chai and snacks",
+          "vibe": "Customized chai"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.rdbpdtJ7pd9YVfXK"
+    },
+    {
+      "_id": "acQ49P8aocZSZRkw",
+      "type": "text",
+      "name": "Burger Singh",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Desi burgers. Punjabi burger swagger.",
+      "range": [
+        177,
+        177
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Desi burgers",
+          "vibe": "Punjabi burger swagger"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.acQ49P8aocZSZRkw"
+    },
+    {
+      "_id": "LJUj9ZvSrHSFpDXG",
+      "type": "text",
+      "name": "Student Biryani",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Biryani. Karachi biryani rush.",
+      "range": [
+        178,
+        178
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Biryani",
+          "vibe": "Karachi biryani rush"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.LJUj9ZvSrHSFpDXG"
+    },
+    {
+      "_id": "CsE8fJwPSQy7pps8",
+      "type": "text",
+      "name": "Savour Foods",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pulao kebab. Rawalpindi pulao queue.",
+      "range": [
+        179,
+        179
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pulao kebab",
+          "vibe": "Rawalpindi pulao queue"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.CsE8fJwPSQy7pps8"
+    },
+    {
+      "_id": "xZIopt6JbFNiJzXy",
+      "type": "text",
+      "name": "Broadway Pizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Pakistani pizza fever.",
+      "range": [
+        180,
+        180
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Pakistani pizza fever"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.xZIopt6JbFNiJzXy"
+    },
+    {
+      "_id": "Bxi9Jl2bztRsZXZr",
+      "type": "text",
+      "name": "MOS Burger",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Rice burgers and teriyaki burgers. Made-to-order Tokyo calm.",
+      "range": [
+        181,
+        181
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Rice burgers and teriyaki burgers",
+          "vibe": "Made-to-order Tokyo calm"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Bxi9Jl2bztRsZXZr"
+    },
+    {
+      "_id": "QKekRx3MAipHLd0b",
+      "type": "text",
+      "name": "Lotteria",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and shrimp burgers. K-pop mall burgers.",
+      "range": [
+        182,
+        182
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and shrimp burgers",
+          "vibe": "K-pop mall burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.QKekRx3MAipHLd0b"
+    },
+    {
+      "_id": "fLbU9DE09RaQbnPM",
+      "type": "text",
+      "name": "Freshness Burger",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Wooden café burgers.",
+      "range": [
+        183,
+        183
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Wooden café burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.fLbU9DE09RaQbnPM"
+    },
+    {
+      "_id": "ueXp5BNxoIX0bXI3",
+      "type": "text",
+      "name": "First Kitchen",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers and pasta. Japanese flavored fries.",
+      "range": [
+        184,
+        184
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers and pasta",
+          "vibe": "Japanese flavored fries"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ueXp5BNxoIX0bXI3"
+    },
+    {
+      "_id": "9fUaz3LMJFTrdFe4",
+      "type": "text",
+      "name": "Yoshinoya",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Gyudon beef bowls. Fast, cheap, tasty.",
+      "range": [
+        185,
+        185
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Gyudon beef bowls",
+          "vibe": "Fast, cheap, tasty"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.9fUaz3LMJFTrdFe4"
+    },
+    {
+      "_id": "OyQu93BDGCW2THSp",
+      "type": "text",
+      "name": "Sukiya",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Gyudon beef bowls. Twenty-four-hour beef bowls.",
+      "range": [
+        186,
+        186
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Gyudon beef bowls",
+          "vibe": "Twenty-four-hour beef bowls"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.OyQu93BDGCW2THSp"
+    },
+    {
+      "_id": "dzMfHBUXPFEAFzYd",
+      "type": "text",
+      "name": "Matsuya",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Gyudon and set meals. Ticket-machine breakfast.",
+      "range": [
+        187,
+        187
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Gyudon and set meals",
+          "vibe": "Ticket-machine breakfast"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.dzMfHBUXPFEAFzYd"
+    },
+    {
+      "_id": "sMJF97d9UK95lzkq",
+      "type": "text",
+      "name": "CoCo Ichibanya",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Japanese curry. Pick-your-spice curry.",
+      "range": [
+        188,
+        188
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Japanese curry",
+          "vibe": "Pick-your-spice curry"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.sMJF97d9UK95lzkq"
+    },
+    {
+      "_id": "FNA0HXwMFvpvp3AC",
+      "type": "text",
+      "name": "Tenya",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Tempura rice bowls. Crunchy tendon bowls.",
+      "range": [
+        189,
+        189
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Tempura rice bowls",
+          "vibe": "Crunchy tendon bowls"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.FNA0HXwMFvpvp3AC"
+    },
+    {
+      "_id": "Ug7K1reZGE5SDXKy",
+      "type": "text",
+      "name": "Ichiran",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Tonkotsu ramen. Solo ramen booths.",
+      "range": [
+        190,
+        190
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Tonkotsu ramen",
+          "vibe": "Solo ramen booths"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Ug7K1reZGE5SDXKy"
+    },
+    {
+      "_id": "8k6r5rs54CjenbCq",
+      "type": "text",
+      "name": "Marugame Seimen",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Udon noodles. Handmade udon theater.",
+      "range": [
+        191,
+        191
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Udon noodles",
+          "vibe": "Handmade udon theater"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.8k6r5rs54CjenbCq"
+    },
+    {
+      "_id": "tR9XJX9IZ9sZnnCZ",
+      "type": "text",
+      "name": "Hanamaru Udon",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Udon and tempura. Cheap udon cafeteria.",
+      "range": [
+        192,
+        192
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Udon and tempura",
+          "vibe": "Cheap udon cafeteria"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.tR9XJX9IZ9sZnnCZ"
+    },
+    {
+      "_id": "e8DC7hUhAm00pxfH",
+      "type": "text",
+      "name": "Kura Sushi",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Conveyor-belt sushi. Sushi trains and prizes.",
+      "range": [
+        193,
+        193
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Conveyor-belt sushi",
+          "vibe": "Sushi trains and prizes"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.e8DC7hUhAm00pxfH"
+    },
+    {
+      "_id": "PlHchd1mPtK19zHE",
+      "type": "text",
+      "name": "Sushiro",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Conveyor-belt sushi. Plate-stacking sushi belt.",
+      "range": [
+        194,
+        194
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Conveyor-belt sushi",
+          "vibe": "Plate-stacking sushi belt"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.PlHchd1mPtK19zHE"
+    },
+    {
+      "_id": "66shxZzFUQgmJ3RG",
+      "type": "text",
+      "name": "Hokka Hokka Tei",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Bento boxes. Hot takeaway bento.",
+      "range": [
+        195,
+        195
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Bento boxes",
+          "vibe": "Hot takeaway bento"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.66shxZzFUQgmJ3RG"
+    },
+    {
+      "_id": "rnvMlXDgZn2BbFvK",
+      "type": "text",
+      "name": "Mister Donut",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Donuts. Pon de Ring chewiness.",
+      "range": [
+        196,
+        196
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Donuts",
+          "vibe": "Pon de Ring chewiness"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.rnvMlXDgZn2BbFvK"
+    },
+    {
+      "_id": "cQzmN1hFYwG6t1Im",
+      "type": "text",
+      "name": "Pepper Lunch",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sizzling iron-plate rice. DIY sizzle plates.",
+      "range": [
+        197,
+        197
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sizzling iron-plate rice",
+          "vibe": "DIY sizzle plates"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.cQzmN1hFYwG6t1Im"
+    },
+    {
+      "_id": "N72SfrrLBFnCnpIw",
+      "type": "text",
+      "name": "Gindaco",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Takoyaki. Crispy octopus balls.",
+      "range": [
+        198,
+        198
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Takoyaki",
+          "vibe": "Crispy octopus balls"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.N72SfrrLBFnCnpIw"
+    },
+    {
+      "_id": "COYHxFzb4auOPB9T",
+      "type": "text",
+      "name": "Mom's Touch",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken burgers. Korean thigh burgers.",
+      "range": [
+        199,
+        199
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken burgers",
+          "vibe": "Korean thigh burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.COYHxFzb4auOPB9T"
+    },
+    {
+      "_id": "x5cwRdXQzTURhVJq",
+      "type": "text",
+      "name": "Kyochon Chicken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Korean fried chicken. Soy-garlic glaze.",
+      "range": [
+        200,
+        200
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Korean fried chicken",
+          "vibe": "Soy-garlic glaze"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.x5cwRdXQzTURhVJq"
+    },
+    {
+      "_id": "syRSF7Gq8qaH1REt",
+      "type": "text",
+      "name": "BBQ Chicken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Korean fried chicken. Olive-oil chicken.",
+      "range": [
+        201,
+        201
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Korean fried chicken",
+          "vibe": "Olive-oil chicken"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.syRSF7Gq8qaH1REt"
+    },
+    {
+      "_id": "dbVsR15xzD0p7BJJ",
+      "type": "text",
+      "name": "Paris Baguette",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Bakery and cakes. Korean-French bakery.",
+      "range": [
+        202,
+        202
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Bakery and cakes",
+          "vibe": "Korean-French bakery"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.dbVsR15xzD0p7BJJ"
+    },
+    {
+      "_id": "OaY713ce2i4ZxDZc",
+      "type": "text",
+      "name": "Isaac Toast",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Breakfast toast sandwiches. Seoul morning toast.",
+      "range": [
+        203,
+        203
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Breakfast toast sandwiches",
+          "vibe": "Seoul morning toast"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.OaY713ce2i4ZxDZc"
+    },
+    {
+      "_id": "9HcnPPMBFPZudviG",
+      "type": "text",
+      "name": "Kimbap Cheonguk",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Kimbap and Korean comfort food. Cheap and cheerful.",
+      "range": [
+        204,
+        204
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Kimbap and Korean comfort food",
+          "vibe": "Cheap and cheerful"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.9HcnPPMBFPZudviG"
+    },
+    {
+      "_id": "qcDc15WDaIwA7HQB",
+      "type": "text",
+      "name": "Dicos",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chicken burgers. Chinese fried chicken.",
+      "range": [
+        205,
+        205
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chicken burgers",
+          "vibe": "Chinese fried chicken"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.qcDc15WDaIwA7HQB"
+    },
+    {
+      "_id": "bJGItFF1D1QjnnWw",
+      "type": "text",
+      "name": "Mixue",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Ice cream and fruit tea. Snow-king jingle.",
+      "range": [
+        206,
+        206
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Ice cream and fruit tea",
+          "vibe": "Snow-king jingle"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.bJGItFF1D1QjnnWw"
+    },
+    {
+      "_id": "MIKXN97iwafxrlcb",
+      "type": "text",
+      "name": "Heytea",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Cheese-foam tea. Trendy tea queue.",
+      "range": [
+        207,
+        207
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Cheese-foam tea",
+          "vibe": "Trendy tea queue"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.MIKXN97iwafxrlcb"
+    },
+    {
+      "_id": "7zODpXU39tdsFVXh",
+      "type": "text",
+      "name": "Yonghe King",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Soy milk and youtiao. Chinese breakfast staple.",
+      "range": [
+        208,
+        208
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Soy milk and youtiao",
+          "vibe": "Chinese breakfast staple"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.7zODpXU39tdsFVXh"
+    },
+    {
+      "_id": "wKu3L3J3Q4h8VjmB",
+      "type": "text",
+      "name": "Real Kungfu",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Steamed Chinese meals. Martial-arts mascot.",
+      "range": [
+        209,
+        209
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Steamed Chinese meals",
+          "vibe": "Martial-arts mascot"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.wKu3L3J3Q4h8VjmB"
+    },
+    {
+      "_id": "hxxSvX5wBFAyBRT7",
+      "type": "text",
+      "name": "Café de Coral",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Hong Kong café meals. HK canteen hustle.",
+      "range": [
+        210,
+        210
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Hong Kong café meals",
+          "vibe": "HK canteen hustle"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.hxxSvX5wBFAyBRT7"
+    },
+    {
+      "_id": "vn38BXWFdTOdB71m",
+      "type": "text",
+      "name": "Fairwood",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Hong Kong fast food. Rice-plate rush hour.",
+      "range": [
+        211,
+        211
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Hong Kong fast food",
+          "vibe": "Rice-plate rush hour"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.vn38BXWFdTOdB71m"
+    },
+    {
+      "_id": "A60T9LjEoE91zZb0",
+      "type": "text",
+      "name": "Tsui Wah",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Cha chaan teng classics. HK diner bustle.",
+      "range": [
+        212,
+        212
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Cha chaan teng classics",
+          "vibe": "HK diner bustle"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.A60T9LjEoE91zZb0"
+    },
+    {
+      "_id": "PTw3Tf0r7py4br53",
+      "type": "text",
+      "name": "Chun Shui Tang",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Bubble tea. Taiwanese tea house.",
+      "range": [
+        213,
+        213
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Bubble tea",
+          "vibe": "Taiwanese tea house"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.PTw3Tf0r7py4br53"
+    },
+    {
+      "_id": "emsNh9ZSamUZPj1B",
+      "type": "text",
+      "name": "Hot-Star Large Fried Chicken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Giant fried chicken cutlets. Night-market crunch.",
+      "range": [
+        214,
+        214
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Giant fried chicken cutlets",
+          "vibe": "Night-market crunch"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.emsNh9ZSamUZPj1B"
+    },
+    {
+      "_id": "t5piHJyvn3NjRVwc",
+      "type": "text",
+      "name": "Gong Cha",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Bubble tea. Customized boba.",
+      "range": [
+        215,
+        215
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Bubble tea",
+          "vibe": "Customized boba"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.t5piHJyvn3NjRVwc"
+    },
+    {
+      "_id": "8SlIXTkA4uY2ZfIH",
+      "type": "text",
+      "name": "Jollibee",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chickenjoy and sweet spaghetti. Filipino joy.",
+      "range": [
+        216,
+        216
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chickenjoy and sweet spaghetti",
+          "vibe": "Filipino joy"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.8SlIXTkA4uY2ZfIH"
+    },
+    {
+      "_id": "NlidhnHCDBNlpTUL",
+      "type": "text",
+      "name": "Chowking",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Chinese-Filipino meals. Halo-halo comfort.",
+      "range": [
+        217,
+        217
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Chinese-Filipino meals",
+          "vibe": "Halo-halo comfort"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.NlidhnHCDBNlpTUL"
+    },
+    {
+      "_id": "c4exh9MHIO0R3juC",
+      "type": "text",
+      "name": "Greenwich",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza and pasta. Barkada pizza.",
+      "range": [
+        218,
+        218
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza and pasta",
+          "vibe": "Barkada pizza"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.c4exh9MHIO0R3juC"
+    },
+    {
+      "_id": "z9WjXLwFR7p6vBzr",
+      "type": "text",
+      "name": "Mang Inasal",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Grilled chicken. Unlimited rice paradise.",
+      "range": [
+        219,
+        219
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Grilled chicken",
+          "vibe": "Unlimited rice paradise"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.z9WjXLwFR7p6vBzr"
+    },
+    {
+      "_id": "ESS33zQBKarO1hTO",
+      "type": "text",
+      "name": "Red Ribbon",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Cakes and pastries. Filipino birthday cakes.",
+      "range": [
+        220,
+        220
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Cakes and pastries",
+          "vibe": "Filipino birthday cakes"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ESS33zQBKarO1hTO"
+    },
+    {
+      "_id": "ysfENl2ZAAFmPBWv",
+      "type": "text",
+      "name": "Potato Corner",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Flavored fries. Mall fry cart.",
+      "range": [
+        221,
+        221
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Flavored fries",
+          "vibe": "Mall fry cart"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.ysfENl2ZAAFmPBWv"
+    },
+    {
+      "_id": "jZjuxdGClH36p7Gs",
+      "type": "text",
+      "name": "Shakey's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza and chicken. Mojos and pizza.",
+      "range": [
+        222,
+        222
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza and chicken",
+          "vibe": "Mojos and pizza"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.jZjuxdGClH36p7Gs"
+    },
+    {
+      "_id": "SGYZVxt0g0WqhvZi",
+      "type": "text",
+      "name": "Andok’s",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Roast chicken. Filipino litson manok.",
+      "range": [
+        223,
+        223
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Roast chicken",
+          "vibe": "Filipino litson manok"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.SGYZVxt0g0WqhvZi"
+    },
+    {
+      "_id": "DtczHjYaTHrAlPOW",
+      "type": "text",
+      "name": "Marrybrown",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Malaysian chicken classic.",
+      "range": [
+        224,
+        224
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Malaysian chicken classic"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.DtczHjYaTHrAlPOW"
+    },
+    {
+      "_id": "0ate3byJ8AtoFJqJ",
+      "type": "text",
+      "name": "OldTown White Coffee",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Kopi and Malaysian dishes. Ipoh kopitiam.",
+      "range": [
+        225,
+        225
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Kopi and Malaysian dishes",
+          "vibe": "Ipoh kopitiam"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.0ate3byJ8AtoFJqJ"
+    },
+    {
+      "_id": "lHxKHDwnfnEYjdur",
+      "type": "text",
+      "name": "Ya Kun Kaya Toast",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Kaya toast and kopi. Singapore breakfast ritual.",
+      "range": [
+        226,
+        226
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Kaya toast and kopi",
+          "vibe": "Singapore breakfast ritual"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.lHxKHDwnfnEYjdur"
+    },
+    {
+      "_id": "Uumkp3eKGO5cHRHS",
+      "type": "text",
+      "name": "Old Chang Kee",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Curry puffs. Snack-shop curry puffs.",
+      "range": [
+        227,
+        227
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Curry puffs",
+          "vibe": "Snack-shop curry puffs"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.Uumkp3eKGO5cHRHS"
+    },
+    {
+      "_id": "FbqPpTZXH9ATPdX8",
+      "type": "text",
+      "name": "Toast Box",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Kaya toast and noodles. Retro kopitiam.",
+      "range": [
+        228,
+        228
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Kaya toast and noodles",
+          "vibe": "Retro kopitiam"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.FbqPpTZXH9ATPdX8"
+    },
+    {
+      "_id": "uWDdVF7OGU11JPtp",
+      "type": "text",
+      "name": "4Fingers Crispy Chicken",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Korean-style fried chicken. Street-art crunch.",
+      "range": [
+        229,
+        229
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Korean-style fried chicken",
+          "vibe": "Street-art crunch"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.uWDdVF7OGU11JPtp"
+    },
+    {
+      "_id": "fDGJhJAiHn8wPVSM",
+      "type": "text",
+      "name": "Es Teler 77",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Indonesian dishes and fruit ice. Jakarta fruit cocktail.",
+      "range": [
+        230,
+        230
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Indonesian dishes and fruit ice",
+          "vibe": "Jakarta fruit cocktail"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.fDGJhJAiHn8wPVSM"
+    },
+    {
+      "_id": "1lHAhnDCBHIgNn3f",
+      "type": "text",
+      "name": "Hoka Hoka Bento",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Japanese-style bento. Indonesian bento.",
+      "range": [
+        231,
+        231
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Japanese-style bento",
+          "vibe": "Indonesian bento"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.1lHAhnDCBHIgNn3f"
+    },
+    {
+      "_id": "G4EVxdmA6O3gbHsT",
+      "type": "text",
+      "name": "J.CO Donuts",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Donuts and coffee. Flashy donut display.",
+      "range": [
+        232,
+        232
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Donuts and coffee",
+          "vibe": "Flashy donut display"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.G4EVxdmA6O3gbHsT"
+    },
+    {
+      "_id": "X5OFZXQDBRKy9zKc",
+      "type": "text",
+      "name": "CFC",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Fried chicken. Indonesian fried chicken.",
+      "range": [
+        233,
+        233
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Fried chicken",
+          "vibe": "Indonesian fried chicken"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.X5OFZXQDBRKy9zKc"
+    },
+    {
+      "_id": "mOLaXVgfSWEAF13B",
+      "type": "text",
+      "name": "Chester's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Grilled chicken. Thai grilled chicken.",
+      "range": [
+        234,
+        234
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Grilled chicken",
+          "vibe": "Thai grilled chicken"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.mOLaXVgfSWEAF13B"
+    },
+    {
+      "_id": "z33kPVzfR1YF1BVJ",
+      "type": "text",
+      "name": "Highlands Coffee",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Vietnamese coffee. Saigon iced coffee.",
+      "range": [
+        235,
+        235
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Vietnamese coffee",
+          "vibe": "Saigon iced coffee"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.z33kPVzfR1YF1BVJ"
+    },
+    {
+      "_id": "EMz4fTSXikZp3ZQ7",
+      "type": "text",
+      "name": "Phở 24",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Phở. Quick phở bowls.",
+      "range": [
+        236,
+        236
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Phở",
+          "vibe": "Quick phở bowls"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.EMz4fTSXikZp3ZQ7"
+    },
+    {
+      "_id": "VNApzHL5TLdvXJ8T",
+      "type": "text",
+      "name": "Hungry Jack's",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Flame-grilled burgers. Aussie Whopper twin.",
+      "range": [
+        237,
+        237
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Flame-grilled burgers",
+          "vibe": "Aussie Whopper twin"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.VNApzHL5TLdvXJ8T"
+    },
+    {
+      "_id": "kk6PfDDNgQczltBe",
+      "type": "text",
+      "name": "Red Rooster",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Roast chicken. Aussie roast chook.",
+      "range": [
+        238,
+        238
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Roast chicken",
+          "vibe": "Aussie roast chook"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.kk6PfDDNgQczltBe"
+    },
+    {
+      "_id": "xPpZldwjpfOiNhrL",
+      "type": "text",
+      "name": "Oporto",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Portuguese-style chicken. Bondi chilli sauce.",
+      "range": [
+        239,
+        239
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Portuguese-style chicken",
+          "vibe": "Bondi chilli sauce"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.xPpZldwjpfOiNhrL"
+    },
+    {
+      "_id": "CiluZFIQauN7nfzc",
+      "type": "text",
+      "name": "Guzman y Gomez",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Mexican burritos. Sydney Mexican street.",
+      "range": [
+        240,
+        240
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Mexican burritos",
+          "vibe": "Sydney Mexican street"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.CiluZFIQauN7nfzc"
+    },
+    {
+      "_id": "weKmdFAXIGGNDzYP",
+      "type": "text",
+      "name": "Zambrero",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Mexican burritos. Plate-for-plate burritos.",
+      "range": [
+        241,
+        241
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Mexican burritos",
+          "vibe": "Plate-for-plate burritos"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.weKmdFAXIGGNDzYP"
+    },
+    {
+      "_id": "hLOSddr9TxsM7NsQ",
+      "type": "text",
+      "name": "Pie Face",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Meat pies. Smiley-faced pies.",
+      "range": [
+        242,
+        242
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Meat pies",
+          "vibe": "Smiley-faced pies"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.hLOSddr9TxsM7NsQ"
+    },
+    {
+      "_id": "SKRhNBDPK0CQ9vEW",
+      "type": "text",
+      "name": "Schnitz",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Schnitzel wraps. Crumbed and loud.",
+      "range": [
+        243,
+        243
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Schnitzel wraps",
+          "vibe": "Crumbed and loud"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.SKRhNBDPK0CQ9vEW"
+    },
+    {
+      "_id": "D1VNJzTrZjEHdhih",
+      "type": "text",
+      "name": "El Jannah",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Charcoal chicken and garlic sauce. Western Sydney garlic.",
+      "range": [
+        244,
+        244
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Charcoal chicken and garlic sauce",
+          "vibe": "Western Sydney garlic"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.D1VNJzTrZjEHdhih"
+    },
+    {
+      "_id": "y0ZcjDfqWa99LVCX",
+      "type": "text",
+      "name": "Roll’d",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Vietnamese rolls and bánh mì. Fresh Vietnamese rolls.",
+      "range": [
+        245,
+        245
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Vietnamese rolls and bánh mì",
+          "vibe": "Fresh Vietnamese rolls"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.y0ZcjDfqWa99LVCX"
+    },
+    {
+      "_id": "jhcI3dMDpRtOT5UR",
+      "type": "text",
+      "name": "Lord of the Fries",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Vegan fries and burgers. Melbourne vegan chips.",
+      "range": [
+        246,
+        246
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Vegan fries and burgers",
+          "vibe": "Melbourne vegan chips"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.jhcI3dMDpRtOT5UR"
+    },
+    {
+      "_id": "UggXJvmsAaP0jxbg",
+      "type": "text",
+      "name": "Boost Juice",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Juices and smoothies. Neon juice bar.",
+      "range": [
+        247,
+        247
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Juices and smoothies",
+          "vibe": "Neon juice bar"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.UggXJvmsAaP0jxbg"
+    },
+    {
+      "_id": "FJjwpdSvvDnLDPaa",
+      "type": "text",
+      "name": "BurgerFuel",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Burgers. Kiwi hot-rod burgers.",
+      "range": [
+        248,
+        248
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Burgers",
+          "vibe": "Kiwi hot-rod burgers"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.FJjwpdSvvDnLDPaa"
+    },
+    {
+      "_id": "s4sdZziXqqMbzve5",
+      "type": "text",
+      "name": "Hell Pizza",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Pizza. Cheeky devilish pizza.",
+      "range": [
+        249,
+        249
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Pizza",
+          "vibe": "Cheeky devilish pizza"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.s4sdZziXqqMbzve5"
+    },
+    {
+      "_id": "dhv3Xx74fVLlF77k",
+      "type": "text",
+      "name": "St Pierre's Sushi",
+      "img": "icons/environment/settlement/tavern.webp",
+      "description": "Sushi. Kiwi sushi counter.",
+      "range": [
+        250,
+        250
+      ],
+      "weight": 1,
+      "flags": {
+        "crawlspace": {
+          "food": "Sushi",
+          "vibe": "Kiwi sushi counter"
+        }
+      },
+      "_key": "!tables.results!537Gff1itNmmXNKN.dhv3Xx74fVLlF77k"
+    }
+  ],
+  "flags": {
+    "crawlspace": {
+      "safeRoom": "restaurants"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.37",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!tables!537Gff1itNmmXNKN"
+}

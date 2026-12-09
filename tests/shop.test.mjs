@@ -81,3 +81,78 @@ test('merchant state reads its flag safely; one negotiation a day', () => {
   assert.equal(negotiatedToday(state, 'a2', 5), false)
   assert.equal(merchantState(null).kind, 'general')
 })
+
+import { askPrice, bopcaShift, bopcaSells, BOPCA_MENU, spaceRefusal } from '../src/rules/shop.ts'
+import { BOPCA_NAMES, SAFE_ROOM_RESTAURANTS } from '../src/rules/safe-room-lists.ts'
+
+test('a Bopca only haggles down: 10% a success level, at most 25%, never worse than list', () => {
+  assert.equal(bopcaShift(SUCCESS_LEVELS['Success']), 0.1)
+  assert.equal(bopcaShift(SUCCESS_LEVELS['Amazing Success']), 0.2)
+  assert.equal(bopcaShift(SUCCESS_LEVELS['Critical Success']), 0.25)
+  assert.equal(bopcaShift(SUCCESS_LEVELS['Critical Fail']), 0)
+  const bopca = { bopca: true, kind: 'specialty' }
+  assert.equal(askPrice(bopca, 50000, 0.25), 37500)
+  assert.equal(askPrice(bopca, 99, 0.1), 89) // rounded down
+  assert.equal(askPrice(bopca, 100, -0.3), 100)
+  assert.equal(askPrice({ bopca: false, kind: 'general' }, 100, 0), 300)
+})
+
+test("a Bopca's haggle is read back uncapped by the ±30% rounding", () => {
+  const state = merchantState({ enabled: true, bopca: true, haggles: { a: { shift: 0.25, day: 3 } } })
+  assert.equal(haggleFor(state, 'a', 3), 0.25)
+  assert.equal(haggleFor(merchantState({ bopca: true, haggles: { a: { shift: -0.2, day: 3 } } }), 'a', 3), 0)
+})
+
+test('the merchant purse can be a fixed amount a day', () => {
+  assert.equal(merchantPurse(3), 4500)
+  assert.equal(merchantPurse(3, 1000), 1000)
+  assert.equal(purseLeft({ day: 2, spent: 400 }, 2, 3, 1000), 600)
+  assert.equal(merchantState({ purseMax: 250.9 }).purseMax, 250)
+})
+
+test('Personal Spaces from a Bopca: floor 4 on, a space first, Levels in order', () => {
+  const space = { kind: 'level', floor: 4, spaceLevel: 1, price: 50000 }
+  const level3 = { kind: 'level', floor: 4, spaceLevel: 3, price: 250000 }
+  const upgrade = { kind: 'upgrade', floor: 6, spaceLevel: 0, price: 350000 }
+  assert.equal(spaceRefusal(space, 3, 0), 'Floor')
+  assert.equal(spaceRefusal(space, 4, 0), '')
+  assert.equal(spaceRefusal(space, 4, 1), 'HaveSpace')
+  assert.equal(spaceRefusal(level3, 5, 0), 'NeedSpace')
+  assert.equal(spaceRefusal(level3, 5, 1), 'LevelOrder')
+  assert.equal(spaceRefusal(level3, 5, 2), '')
+  assert.equal(spaceRefusal(level3, 5, 3), 'HaveLevel')
+  assert.equal(spaceRefusal(upgrade, 5, 2), 'Floor')
+  assert.equal(spaceRefusal(upgrade, 6, 0), 'NeedSpace')
+  assert.equal(spaceRefusal(upgrade, 6, 1), '')
+  assert.equal(bopcaSells({ kind: 'guild', price: 500000 }), false)
+  assert.equal(bopcaSells({ kind: 'coupon', price: 0 }), false)
+  assert.equal(bopcaSells({ kind: 'attachment', price: 50000 }), true)
+  assert.ok(BOPCA_MENU.every(([name, gold]) => name && gold > 0))
+})
+
+test('safe room tables: 250 Bopca names (125 each) and 250 restaurants with food and a short vibe', () => {
+  assert.equal(BOPCA_NAMES.length, 250)
+  assert.equal(BOPCA_NAMES.filter(([, gender]) => gender === 'male').length, 125)
+  assert.equal(new Set(BOPCA_NAMES.map(([name]) => name)).size, 250)
+  assert.equal(SAFE_ROOM_RESTAURANTS.length, 250)
+  assert.equal(new Set(SAFE_ROOM_RESTAURANTS.map(([name]) => name)).size, 250)
+  for (const [name, food, vibe] of SAFE_ROOM_RESTAURANTS) {
+    assert.ok(name && food, name)
+    const words = vibe.split(/\s+/).filter(Boolean).length
+    assert.ok(words >= 1 && words <= 5, `${name}: ${vibe}`)
+  }
+})
+
+import { BOPCA_MENUS, menuKind } from '../src/rules/bopca-menus.ts'
+
+test('Bopca menus follow the restaurant food', () => {
+  assert.equal(menuKind('Conveyor-belt sushi'), 'sushi')
+  assert.equal(menuKind('Gyudon beef bowls'), 'japanese')
+  assert.equal(menuKind('Korean fried chicken'), 'korean')
+  assert.equal(menuKind('Flame-grilled burgers'), 'burgers')
+  assert.equal(menuKind('Phở'), 'noodles')
+  assert.equal(menuKind(''), 'burgers')
+  for (const menu of Object.values(BOPCA_MENUS)) assert.ok(menu.length >= 6 && menu.every(([name, gold, img]) => name && gold > 0 && img.startsWith('icons/')))
+  const unmatched = SAFE_ROOM_RESTAURANTS.filter(([, food]) => menuKind(food) === 'plates')
+  assert.ok(unmatched.length <= 5, unmatched.map(([name]) => name).join(', '))
+})

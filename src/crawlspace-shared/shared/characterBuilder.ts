@@ -9,6 +9,8 @@ import {
   type BuilderStage,
   type BuilderBackground,
   type BuilderCombat,
+  bookStories,
+  builderStoryKeys,
 } from './characterBuilderCatalog'
 
 export type BuilderCatalogEntry = DatabaseContent & { source: 'game' | 'homebrew' }
@@ -357,4 +359,118 @@ export function buildCrawler(draft: BuilderDraft, entries: BuilderCatalogEntry[]
     if (combat.kind === 'unarmed') addItem('Bronze Weapon Box')
   }
   return sheet
+}
+const RANDOM_NAMES = ['Alex', 'Sam', 'Jordan', 'Riley', 'Morgan', 'Casey', 'Quinn', 'Avery', 'Rowan', 'Harper', 'Jesse', 'Drew', 'Skyler', 'Parker', 'Reese', 'Emery']
+const RANDOM_ANIMALS = ['Cat', 'Dog', 'Raccoon', 'Ferret', 'Rabbit', 'Opossum', 'Rat', 'Fox']
+/** The book's suggested crawler numbers. */
+const CRAWLER_NUMBER_MIN = 500_000
+const CRAWLER_NUMBER_MAX = 12_900_000
+function shuffled<T>(items: readonly T[], random: () => number): T[] {
+  const copy = [...items]
+  for (let index = copy.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1))
+    ;[copy[index], copy[other]] = [copy[other], copy[index]]
+  }
+  return copy
+}
+const pickOne = <T>(items: readonly T[], random: () => number) => items[Math.floor(random() * items.length)]
+/**
+ * Randomize everything: a draft with every step filled with random, valid choices. Keeps the species, a typed name,
+ * a valid crawler number, animal details and typed gear. Rolled stats are kept when a full roll is already in place
+ * (they are tied to chat roll messages); otherwise the standard array is shuffled. A starting attack spell always ends
+ * with INT 4 or higher: the array puts a 4, 5 or 6 there, and rolled stats below INT 4 never get a spell.
+ * Throws when this game's content has no valid crawler (for example, too few backgrounds for the species).
+ */
+export function randomBuilderDraft(
+  entries: BuilderCatalogEntry[],
+  base: BuilderDraft = newBuilderDraft(),
+  options: {
+    random?: () => number
+    stories?: Partial<Record<(typeof builderStoryKeys)[number], string[]>>
+  } = {},
+): BuilderDraft {
+  const random = options.random ?? Math.random
+  const stories = options.stories ?? bookStories
+  const draft: BuilderDraft = {
+    ...base,
+    backgrounds: newBuilderDraft().backgrounds,
+    story: { ...base.story },
+    stats: [...base.stats],
+    rolledStats: base.rolledStats ? [...base.rolledStats] : null,
+  }
+  if (!/^\d+$/.test(draft.crawlerNumber) || !Number.isSafeInteger(Number(draft.crawlerNumber)) || Number(draft.crawlerNumber) < 1)
+    draft.crawlerNumber = String(CRAWLER_NUMBER_MIN + Math.floor(random() * (CRAWLER_NUMBER_MAX - CRAWLER_NUMBER_MIN + 1)))
+  if (!draft.name.trim()) draft.name = pickOne(RANDOM_NAMES, random)
+  if (draft.species === 'animal') {
+    if (!draft.animal.trim()) draft.animal = pickOne(RANDOM_ANIMALS, random)
+    draft.size = pickOne(['2', '3', '4'], random)
+  } else draft.size = '4'
+
+  // Backgrounds: one per stage and two skills from each, never repeating a skill (or the base attack).
+  const stageOptions = builderStages.map((stage) => shuffled(builderBackgroundOptions(entries, draft.species, stage), random))
+  const chosen: { name: string; skills: string[] }[] = []
+  let budget = 5000
+  const assign = (index: number, seen: Set<string>): boolean => {
+    if (index === builderStages.length) return true
+    for (const option of stageOptions[index]) {
+      const free = [...new Set(option.skills)].filter((name) => !seen.has(normalizeSkillName(name)))
+      const pairs: [string, string][] = []
+      for (let a = 0; a < free.length; a++)
+        for (let b = a + 1; b < free.length; b++)
+          if (normalizeSkillName(free[a]) !== normalizeSkillName(free[b])) pairs.push([free[a], free[b]])
+      for (const pair of shuffled(pairs, random)) {
+        if (--budget < 0) return false
+        chosen[index] = { name: option.name, skills: shuffled(pair, random) }
+        const next = new Set(seen)
+        pair.forEach((name) => next.add(normalizeSkillName(name)))
+        if (assign(index + 1, next)) return true
+      }
+    }
+    return false
+  }
+  const baseAttack = normalizeSkillName(draft.species === 'human' ? 'Unarmed Combat' : 'Slice Attack')
+  if (!assign(0, new Set([baseAttack]))) throw new Error('This game has no backgrounds that make a valid crawler. Choose them by hand.')
+  builderStages.forEach((stage, index) => (draft.backgrounds[stage] = chosen[index]))
+
+  // Stats: keep a complete roll; otherwise the standard array, shuffled.
+  const keepRoll =
+    draft.statMode === 'roll' &&
+    !!draft.rolledStats &&
+    draft.rolledStats.length === 5 &&
+    draft.rolledStats.every((value) => /^[2-6]$/.test(value)) &&
+    draft.stats.every((value, index) => value === draft.rolledStats![index])
+  if (!keepRoll) {
+    draft.statMode = 'array'
+    draft.stats = shuffled(['2', '3', '4', '5', '6'], random)
+  }
+
+  // Combat: any choice the wizard accepts; a spell only when INT can be 4 or higher.
+  const spellOk = draft.statMode === 'array' || Number(draft.stats[1]) >= 4
+  const combats = builderCombatOptions(entries).filter(
+    (item) => (item.kind !== 'spell' || spellOk) && !validateBuilderStep({ ...draft, combat: item.name }, entries, 1),
+  )
+  if (!combats.length) throw new Error('This game has no starting combat choice that fits. Choose one by hand.')
+  const combat = pickOne(combats, random)
+  draft.combat = combat.name
+  if (combat.kind === 'spell' && Number(draft.stats[1]) < 4) {
+    // Swap INT with a stat holding 4 or more (the array always has three).
+    const high = draft.stats.map((value, index) => ({ value, index })).filter((item) => Number(item.value) >= 4)
+    const swap = pickOne(high, random).index
+    ;[draft.stats[1], draft.stats[swap]] = [draft.stats[swap], draft.stats[1]]
+  }
+
+  // Story: a random pick for each part that has options.
+  draft.storyLater = false
+  for (const key of builderStoryKeys) {
+    const list = stories[key] ?? []
+    if (list.length) draft.story[key] = pickOne(list, random)
+  }
+  // Gear: filled in now, so the starting weapon is added; typed items stay.
+  draft.gearLater = false
+
+  for (const step of [0, 1, 2]) {
+    const error = validateBuilderStep(draft, entries, step)
+    if (error) throw new Error(error)
+  }
+  return draft
 }

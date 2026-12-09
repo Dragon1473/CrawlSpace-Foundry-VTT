@@ -54,7 +54,11 @@
     "mana": "4",
     "range": "50 feet",
     "duration": "",
-    "usage": "learned"
+    "usage": "learned",
+    "aiFavor": {
+      "value": 1,
+      "noDamageEffect": false
+    }
   },
   "effects": [],
   "flags": {
