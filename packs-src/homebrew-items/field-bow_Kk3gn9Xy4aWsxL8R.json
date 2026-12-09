@@ -1,0 +1,132 @@
+{
+  "_id": "Kk3gn9Xy4aWsxL8R",
+  "name": "Field Bow",
+  "type": "weapon",
+  "img": "icons/weapons/bows/shortbow-recurve-red.webp",
+  "system": {
+    "description": "<p>A practical weapon designed for ranged use. Requires two hands.</p>",
+    "notes": "",
+    "quantity": 1,
+    "equipped": false,
+    "tags": [],
+    "weaponType": "ranged",
+    "hands": "",
+    "twoHanded": true,
+    "skill": "Field Bow Training",
+    "ammunition": "",
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "armorDr": 0,
+    "source": {
+      "database": "homebrew",
+      "id": 153,
+      "book": "",
+      "pages": ""
+    },
+    "goldValue": 25
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-153",
+      "contentType": "weapon",
+      "data": {
+        "name": "Field Bow",
+        "notes": "",
+        "equipped": false,
+        "expanded": false,
+        "quantity": "1",
+        "properties": {
+          "tattoo": {
+            "location": ""
+          },
+          "weapon": {
+            "type": "ranged",
+            "twoHanded": true
+          },
+          "armorDr": "",
+          "details": "A practical weapon designed for ranged use. Requires two hands.",
+          "effects": [],
+          "itemType": "weapon",
+          "equipment": {
+            "slot": "Hands"
+          },
+          "isHealing": false,
+          "consumable": {
+            "type": ""
+          },
+          "healingUnit": "slots",
+          "manaBonuses": [
+            {
+              "value": ""
+            }
+          ],
+          "moveBonuses": [
+            {
+              "value": ""
+            }
+          ],
+          "statBonuses": [
+            {
+              "stat": "",
+              "value": ""
+            }
+          ],
+          "stepBonuses": [
+            {
+              "value": ""
+            }
+          ],
+          "skillBonuses": [
+            {
+              "skill": "",
+              "value": ""
+            }
+          ],
+          "spellBonuses": [
+            {
+              "spell": "",
+              "value": ""
+            }
+          ],
+          "healthBonuses": [
+            {
+              "slots": [],
+              "value": ""
+            }
+          ],
+          "healingFormula": "",
+          "rank5HealingFormula": "",
+          "rank10HealingFormula": "",
+          "rank15HealingFormula": ""
+        },
+        "builderSeed": "weapon:Field Bow",
+        "builderCombat": {
+          "kind": "weapon",
+          "name": "Field Bow",
+          "skill": "Field Bow Training",
+          "homebrew": true
+        },
+        "sharedWithCelestial": false
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Kk3gn9Xy4aWsxL8R",
+  "folder": "oqIYXkDXiDsm9Hso"
+}

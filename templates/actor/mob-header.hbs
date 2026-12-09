@@ -1,0 +1,91 @@
+<header class="pf-actor-header">
+  <div class="pf-actor-title">
+    <input class="pf-name" type="text" name="name" value="{{document.name}}">
+    <div class="pf-level-badge">{{localize "CRAWLSPACE.Crawler.Level"}} {{#if isDeity}}<input type="number" value="{{system.level}}" disabled aria-label="{{localize 'CRAWLSPACE.Crawler.Level'}}" data-tooltip="{{localize 'CRAWLSPACE.Mob.DeityLevelHint'}}">{{else}}<input type="number" name="system.level" value="{{systemSource.level}}" min="0" aria-label="{{localize 'CRAWLSPACE.Crawler.Level'}}">{{/if}}</div>
+    {{#if actionsPerRound}}<div class="pf-level-badge mob-actions" data-tooltip="{{localize 'CRAWLSPACE.Mob.ActionsHint'}}"><i class="fa-solid fa-bolt"></i> {{localize "CRAWLSPACE.Mob.Actions" count=actionsPerRound}}</div>{{/if}}
+  </div>
+  {{#if follower}}
+  <div class="minion-banner {{#unless follower.raised}}companion-banner{{/unless}}">
+    <i class="fa-solid fa-{{follower.icon}}"></i>
+    {{#if follower.master}}
+    <a data-action="openMaster">{{#if follower.raised}}{{localize "CRAWLSPACE.Minion.Of" caster=follower.master}}{{else}}{{localize "CRAWLSPACE.Companion.Of" name=follower.master}}{{/if}}</a>
+    {{else}}
+    <span>{{#if follower.raised}}{{localize "CRAWLSPACE.Minion.Of" caster=(localize "CRAWLSPACE.Minion.NoCaster")}}{{else}}{{localize "CRAWLSPACE.Companion.NoMaster"}}{{/if}}</span>
+    {{/if}}
+    {{#if follower.condition}}<span>· {{follower.condition}}</span>{{/if}}
+    {{#if follower.canEnd}}<button type="button" data-action="endMinion">{{localize "CRAWLSPACE.Minion.End"}}</button>
+    {{else if (and follower.master editable)}}<button type="button" data-action="clearMaster">{{localize "CRAWLSPACE.Companion.Unlink"}}</button>{{/if}}
+  </div>
+  {{/if}}
+  {{#if petHeader}}
+  <div class="vehicle-actions pet-actions">
+    {{#if petHeader.pet}}
+    <label class="pet-attitude" data-tooltip="{{localize 'CRAWLSPACE.Pet.AttitudeHint'}}"><span>{{localize "CRAWLSPACE.Pet.AttitudeLabel"}}</span><select name="system.pet.attitude" {{#unless editable}}disabled{{/unless}}>{{selectOptions petHeader.attitudeChoices selected=systemSource.pet.attitude localize=true}}</select></label>
+    <button type="button" data-action="commandFollower" data-tooltip="{{localize 'CRAWLSPACE.Pet.GuideHint'}}"><i class="fa-solid fa-bullhorn"></i> {{localize "CRAWLSPACE.Pet.Guide"}}</button>
+    {{#unless (eq systemSource.pet.attitude "bonded")}}<button type="button" data-action="tameFollower" data-tooltip="{{localize 'CRAWLSPACE.Pet.TameHint'}}"><i class="fa-solid fa-hand-holding-heart"></i> {{localize "CRAWLSPACE.Pet.Tame"}}</button>{{/unless}}
+    {{#if petHeader.pendingStats}}<button type="button" data-action="assignPetStats"><i class="fa-solid fa-arrow-up"></i> {{localize "CRAWLSPACE.Pet.AssignStats" points=petHeader.pendingStats}}</button>{{/if}}
+    {{#if petHeader.canRegenerate}}<button type="button" data-action="regeneratePet"><i class="fa-solid fa-heart-pulse"></i> {{localize "CRAWLSPACE.Pet.Regenerate"}}</button>{{/if}}
+    {{/if}}
+    {{#if followerFloor}}<span class="pf-tag" data-tooltip="{{localize 'CRAWLSPACE.Pet.FloorHint'}}">{{localize "CRAWLSPACE.Crawler.Floor"}} {{followerFloor}}</span>{{/if}}
+  </div>
+  {{/if}}
+  {{#if minionCommand}}
+  <div class="vehicle-actions pet-actions">
+    <button type="button" data-action="commandFollower"><i class="fa-solid fa-bullhorn"></i> {{localize "CRAWLSPACE.Pet.Command"}}</button>
+    <span class="minion-command">{{#if minionCommand.command}}<b>{{localize "CRAWLSPACE.Pet.CommandLabel"}}:</b> {{minionCommand.command}}{{else}}<i>{{localize "CRAWLSPACE.Pet.NoCommand"}}</i>{{/if}}</span>
+    {{#if minionCommand.bereft}}<span class="pf-tag" data-tooltip="{{localize 'CRAWLSPACE.Pet.BereftHint'}}">{{localize "CRAWLSPACE.Pet.BereftTag"}}</span>{{/if}}
+    <span class="pf-tag" data-tooltip="{{localize 'CRAWLSPACE.Pet.FloorHint'}}">{{localize "CRAWLSPACE.Crawler.Floor"}} {{followerFloor}}</span>
+  </div>
+  {{/if}}
+  {{#if companion.isVehicle}}
+  <div class="vehicle-actions">
+    <button type="button" data-action="ramVehicle" data-tooltip="{{localize 'CRAWLSPACE.Vehicle.RamHint'}}"><i class="fa-solid fa-car-burst"></i> {{localize "CRAWLSPACE.Vehicle.Ram"}}</button>
+    {{#if editable}}<button type="button" data-action="sampleVehicle"><i class="fa-solid fa-car-side"></i> {{localize "CRAWLSPACE.Vehicle.Samples"}}</button>{{/if}}
+  </div>
+  {{/if}}
+  {{#if tagList.length}}<div class="pf-tags">{{#each tagList}}<span class="pf-tag">{{this}}</span>{{/each}}</div>{{/if}}
+  <div class="pf-actor-fields">
+    <label><span>{{localize "CRAWLSPACE.Mob.Kind"}}</span>
+      <span class="pf-kind">
+        <select name="system.kind">{{selectOptions kindChoices selected=systemSource.kind localize=true}}</select>
+        {{#if bossLike}}<select name="system.bossTier" aria-label="{{localize 'CRAWLSPACE.Mob.BossTier'}}" data-tooltip="{{localize 'CRAWLSPACE.Mob.BossTier'}}">{{selectOptions bossTierChoices selected=systemSource.bossTier}}</select>{{/if}}
+      </span>
+    </label>
+    {{#unless companion}}
+    <label data-tooltip="{{localize 'CRAWLSPACE.Mob.EliteHint'}}"><span>{{localize "CRAWLSPACE.Mob.Elite"}}</span><span class="pf-kind"><input type="checkbox" name="system.elite" {{checked systemSource.elite}}></span></label>
+    <label data-tooltip="{{localize 'CRAWLSPACE.Mob.OutsiderHint'}}"><span>{{localize "CRAWLSPACE.Mob.Outsider"}}</span><span class="pf-kind"><input type="checkbox" name="system.outsider" {{checked systemSource.outsider}}></span></label>
+    {{/unless}}
+    {{#if crawlerParty}}
+    <label><span>{{localize "CRAWLSPACE.Mob.Crawler"}}</span>
+      <span class="pf-kind">
+        <input type="checkbox" name="system.crawler" {{checked crawlerParty.on}} data-tooltip="{{localize 'CRAWLSPACE.Mob.CrawlerHint'}}">
+        {{#if crawlerParty.on}}<select data-crawl-party aria-label="{{localize 'CRAWLSPACE.Party.Party'}}">{{#each crawlerParty.choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>{{/if}}
+      </span>
+    </label>
+    {{/if}}
+    {{#if companion}}
+    {{#if companion.vehicle}}<label><span>{{localize "CRAWLSPACE.Companion.Occupants"}}</span><input type="text" name="system.companion.occupants" value="{{systemSource.companion.occupants}}"></label>
+    {{else if petHeader.roleChoices.length}}<label data-tooltip="{{localize 'CRAWLSPACE.Pet.RoleHint'}}"><span>{{localize "CRAWLSPACE.Pet.RoleLabel"}}</span><select data-pet-role {{#unless editable}}disabled{{/unless}}><option value="">{{localize "CRAWLSPACE.Pet.RoleNone"}}</option>{{#each petHeader.roleChoices}}<option value="{{this}}" {{#if (eq this ../petHeader.role)}}selected{{/if}}>{{this}}</option>{{/each}}</select></label>
+    {{else}}<span></span>{{/if}}
+    {{else}}
+    <label><span>{{localize "CRAWLSPACE.Crawler.Floor"}}</span><input type="number" name="system.floor" value="{{systemSource.floor}}" min="0"></label>
+    {{/if}}
+    <label><span>{{localize "CRAWLSPACE.Crawler.Size"}}</span><select name="system.size">{{selectOptions sizeChoices selected=systemSource.size blank=""}}</select></label>
+    <label><span>{{localize "CRAWLSPACE.Mob.Type"}}</span><input type="text" name="system.type" value="{{systemSource.type}}" list="crawl-creature-types-{{document.id}}"></label>
+    <datalist id="crawl-creature-types-{{document.id}}">{{#each creatureTypes}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <label data-tooltip="{{localize 'CRAWLSPACE.Form.MobRaceHint'}}"><span>{{localize "CRAWLSPACE.Form.Race"}}</span><input type="text" name="system.race" value="{{systemSource.race}}" list="crawl-races-{{document.id}}" data-crawl-race></label>
+    <datalist id="crawl-races-{{document.id}}" data-crawl-races></datalist>
+    <label class="span-2"><span>{{localize "CRAWLSPACE.Mob.Tags"}}</span><input type="text" name="system.tags" value="{{systemSource.tags}}"></label>
+  </div>
+  <div class="pf-stat-strip">
+    {{#each stats as |stat|}}
+    <span class="pf-strip-stat">
+      <a class="rollable code" data-action="rollStat" data-stat="{{stat.key}}" data-tooltip="{{stat.label}}">{{stat.code}}</a>
+      <input type="number" name="system.attributes.{{stat.key}}.value" value="{{crawlNumberOrBlank stat.source.value}}" aria-label="{{stat.label}}">
+      <span class="slash">/</span>
+      <a class="rollable mod" data-action="rollStat" data-stat="{{stat.key}}">{{crawlSigned stat.mod}}</a>
+    </span>
+    {{/each}}
+    {{#unless isCompanion}}{{#if statBudget}}<small class="pf-strip-budget {{#if statBudget.over}}over-budget{{/if}}" data-tooltip="{{localize 'CRAWLSPACE.Mob.StatBudgetHint'}}">{{localize "CRAWLSPACE.Mob.StatBudget" assigned=statBudget.assigned total=statBudget.total remaining=statBudget.remaining}}</small>{{else}}<small class="pf-strip-budget">{{localize "CRAWLSPACE.Mob.StatPoints" value=system.statPoints}}</small>{{/if}}{{/unless}}
+  </div>
+</header>

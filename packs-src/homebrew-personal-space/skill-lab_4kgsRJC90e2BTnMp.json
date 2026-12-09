@@ -1,0 +1,66 @@
+{
+  "_id": "4kgsRJC90e2BTnMp",
+  "name": "Skill Lab",
+  "type": "spaceUpgrade",
+  "img": "icons/skills/melee/weapons-crossed-swords-yellow.webp",
+  "system": {
+    "description": "<p>One 1-hour session a day counts as two grinding hours for one non-combat skill. The player describes how the lab simulates it.</p><p class=\"crawl-credit\"><em>Personal Space system and tables by TallJustin (Crawler #7641; Discord: justinthegiant2).</em></p>",
+    "notes": "",
+    "kind": "upgrade",
+    "category": "Training",
+    "tier": 2,
+    "floor": 6,
+    "price": 600000,
+    "status": "homebrew",
+    "footprint": "Large room (8 units)",
+    "spaceLevel": 0,
+    "owner": "",
+    "installed": true,
+    "attachedTo": "",
+    "summary": "Once a day, one hour counts as 2 grinding hours toward a non-combat skill.",
+    "rest": {
+      "longRestHours": null,
+      "goodSleepHours": 0,
+      "shortRestSlots": 0
+    },
+    "training": {
+      "hours": 2,
+      "skills": "noncombat",
+      "maxRank": 0,
+      "slots": 1,
+      "names": ""
+    },
+    "use": {
+      "kind": "",
+      "statBonus": 0,
+      "restSlots": 0,
+      "hours": 0,
+      "advantage": ""
+    },
+    "craft": {
+      "speed": 0,
+      "batchHalf": false,
+      "tierBoost": 0,
+      "reroll": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "catalogRef": "HB-107"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.8.46",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!4kgsRJC90e2BTnMp",
+  "folder": "DN4Kb1fctxbBlpic"
+}

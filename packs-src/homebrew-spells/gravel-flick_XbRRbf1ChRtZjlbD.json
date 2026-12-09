@@ -1,0 +1,121 @@
+{
+  "_id": "XbRRbf1ChRtZjlbD",
+  "name": "Gravel Flick",
+  "type": "spell",
+  "img": "icons/magic/earth/projectile-boulder-dust.webp",
+  "system": {
+    "description": "<p>Spell attack against Evade. AI Favor 2. Must be in your hotlist to cast in combat.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add 2d2 base damage. Damage 3d2 + INT.</li><li><strong>Rank 10:</strong> Add 1d2 base damage. The target gains Woozy. Damage 4d2 + INT.</li><li><strong>Rank 15:</strong> Add 1d2 base damage. Also add one Rank damage die. Damage 5d2 + Rank die + INT.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Attack",
+    "cooldown": "",
+    "marked": false,
+    "killingBlowStacking": false,
+    "killingBlowStacks": 0,
+    "killingBlowAt": null,
+    "killingBlowGameClock": null,
+    "killingBlowFloor": "",
+    "isAttack": false,
+    "isUnarmed": false,
+    "damage": {
+      "formula": "1d2+INT",
+      "types": [
+        "Bludgeoning"
+      ],
+      "armorPiercing": false,
+      "magic": true,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add 2d2 base damage.",
+      "rank10": "Add 1d2 base damage. The target gains Woozy.",
+      "rank15": "Add 1d2 base damage. Also add one Rank damage die.",
+      "rank5Damage": "3d2+INT",
+      "rank10Damage": "4d2+INT",
+      "rank15Damage": "5d2+RANK_DIE+INT"
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 178,
+      "book": "",
+      "pages": ""
+    },
+    "mana": "1",
+    "range": "100 feet",
+    "duration": "",
+    "usage": "learned"
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-178",
+      "contentType": "spell",
+      "data": {
+        "mod": "",
+        "mana": "1",
+        "name": "Gravel Flick",
+        "stat": "INT",
+        "notes": "",
+        "range": "100 feet",
+        "rank5": "Add 2d2 base damage.",
+        "rank10": "Add 1d2 base damage. The target gains Woozy.",
+        "rank15": "Add 1d2 base damage. Also add one Rank damage die.",
+        "details": "Spell attack against Evade. AI Favor 2. Must be in your hotlist to cast in combat.",
+        "checkType": "Attack",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "combat:Gravel Flick",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "builderCombat": {
+          "kind": "spell",
+          "name": "Gravel Flick",
+          "skill": "Gravel Flick",
+          "homebrew": true
+        },
+        "combatRelated": false,
+        "damageFormula": "1d2+INT",
+        "isAttackSpell": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "3d2+INT",
+        "rank10DamageFormula": "4d2+INT",
+        "rank15DamageFormula": "5d2+RANK_DIE+INT",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!XbRRbf1ChRtZjlbD"
+}

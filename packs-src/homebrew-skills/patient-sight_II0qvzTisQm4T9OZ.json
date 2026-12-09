@@ -1,0 +1,107 @@
+{
+  "_id": "II0qvzTisQm4T9OZ",
+  "name": "Patient Sight",
+  "type": "skill",
+  "img": "icons/magic/perception/eye-ringed-green.webp",
+  "system": {
+    "description": "<p>You wait for the smallest opening and make a difficult shot count.</p><p>When making a ranged attack with Disadvantage, add this skill Rank to the check and +1d4 damage on a hit.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add another 1d4 damage.</li><li><strong>Rank 10:</strong> Add another 1d4 base damage when using this skill.</li><li><strong>Rank 15:</strong> Add another 1d4 base damage when using this skill.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Passive",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add another 1d4 damage.",
+      "rank10": "Add another 1d4 base damage when using this skill.",
+      "rank15": "Add another 1d4 base damage when using this skill.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 216,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-216",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Patient Sight",
+        "stat": "",
+        "notes": "",
+        "rank5": "Add another 1d4 damage.",
+        "rank10": "Add another 1d4 base damage when using this skill.",
+        "rank15": "Add another 1d4 base damage when using this skill.",
+        "details": "You wait for the smallest opening and make a difficult shot count.\n\nWhen making a ranged attack with Disadvantage, add this skill Rank to the check and +1d4 damage on a hit.",
+        "effects": [],
+        "checkType": "Passive",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Patient Sight",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!II0qvzTisQm4T9OZ"
+}

@@ -1,0 +1,107 @@
+{
+  "_id": "4KRappctsM7ZXzL0",
+  "name": "Price Haggler",
+  "type": "skill",
+  "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
+  "system": {
+    "description": "<p>You know when to press a deal and when to let a merchant do the talking.</p><p>Opposed by INT. Negotiate five minutes for a 10% price change; Disadvantage with non-merchants. Cannot bypass minimum prices or bargain with your own party.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> The party also receives the negotiated price.</li><li><strong>Rank 10:</strong> Improve the negotiated price by another 10% in your favor (20% total).</li><li><strong>Rank 15:</strong> Improve the negotiated price by another 15% in your favor (35% total).</li></ul>",
+    "notes": "",
+    "stat": "CHA",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Int-Opposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "The party also receives the negotiated price.",
+      "rank10": "Improve the negotiated price by another 10% in your favor (20% total).",
+      "rank15": "Improve the negotiated price by another 15% in your favor (35% total).",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 205,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-205",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Price Haggler",
+        "stat": "CHA",
+        "notes": "",
+        "rank5": "The party also receives the negotiated price.",
+        "rank10": "Improve the negotiated price by another 10% in your favor (20% total).",
+        "rank15": "Improve the negotiated price by another 15% in your favor (35% total).",
+        "details": "You know when to press a deal and when to let a merchant do the talking.\n\nOpposed by INT. Negotiate five minutes for a 10% price change; Disadvantage with non-merchants. Cannot bypass minimum prices or bargain with your own party.",
+        "effects": [],
+        "checkType": "Int-Opposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Price Haggler",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!4KRappctsM7ZXzL0"
+}

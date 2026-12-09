@@ -1,0 +1,193 @@
+{
+  "_id": "3z3Vb1f3DPjxf3m1",
+  "name": "Burst Runner",
+  "type": "skill",
+  "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+  "system": {
+    "description": "<p>You find another burst of speed just when the distance matters most.</p><p>Check every minute; add +1 per 10 feet of Move. For short bursts rather than prolonged Lasting Grit.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Check every two minutes; gain 5 feet of Move.</li><li><strong>Rank 10:</strong> Gain another permanent +10 feet of Move; check every 4 minutes.</li><li><strong>Rank 15:</strong> Gain another permanent +15 feet of Move; check every 6 minutes.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Check every two minutes; gain 5 feet of Move.",
+      "rank10": "Gain another permanent +10 feet of Move; check every 4 minutes.",
+      "rank15": "Gain another permanent +15 feet of Move; check every 6 minutes.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 217,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "LnYOx0cObc5ntVrt",
+      "name": "Burst Runner (Rank 5)",
+      "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.move.bonus",
+            "type": "add",
+            "value": 5,
+            "phase": "initial"
+          }
+        ],
+        "requiredRank": 5
+      },
+      "_key": "!items.effects!3z3Vb1f3DPjxf3m1.LnYOx0cObc5ntVrt"
+    },
+    {
+      "_id": "2ozCzDhiAu0qvfTh",
+      "name": "Burst Runner (Rank 10)",
+      "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.move.bonus",
+            "type": "add",
+            "value": 10,
+            "phase": "initial"
+          }
+        ],
+        "requiredRank": 10
+      },
+      "_key": "!items.effects!3z3Vb1f3DPjxf3m1.2ozCzDhiAu0qvfTh"
+    },
+    {
+      "_id": "Kika7dXvsMsRfxlA",
+      "name": "Burst Runner (Rank 15)",
+      "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.move.bonus",
+            "type": "add",
+            "value": 15,
+            "phase": "initial"
+          }
+        ],
+        "requiredRank": 15
+      },
+      "_key": "!items.effects!3z3Vb1f3DPjxf3m1.Kika7dXvsMsRfxlA"
+    }
+  ],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-217",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Burst Runner",
+        "stat": "DEX",
+        "notes": "",
+        "rank5": "Check every two minutes; gain 5 feet of Move.",
+        "rank10": "Gain another permanent +10 feet of Move; check every 4 minutes.",
+        "rank15": "Gain another permanent +15 feet of Move; check every 6 minutes.",
+        "details": "You find another burst of speed just when the distance matters most.\n\nCheck every minute; add +1 per 10 feet of Move. For short bursts rather than prolonged Lasting Grit.",
+        "effects": [
+          {
+            "id": "starter-running-5",
+            "type": "moveModifier",
+            "slots": [],
+            "value": "5",
+            "target": "",
+            "requiredRank": "5"
+          },
+          {
+            "id": "builder-upgrade-running-move-10",
+            "type": "moveModifier",
+            "slots": [],
+            "value": "10",
+            "target": "",
+            "requiredRank": "10"
+          },
+          {
+            "id": "builder-upgrade-running-move-15",
+            "type": "moveModifier",
+            "slots": [],
+            "value": "15",
+            "target": "",
+            "requiredRank": "15"
+          }
+        ],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Burst Runner",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": true,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!3z3Vb1f3DPjxf3m1"
+}

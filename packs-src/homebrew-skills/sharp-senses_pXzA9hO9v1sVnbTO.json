@@ -1,0 +1,107 @@
+{
+  "_id": "pXzA9hO9v1sVnbTO",
+  "name": "Sharp Senses",
+  "type": "skill",
+  "img": "icons/magic/perception/eye-ringed-green.webp",
+  "system": {
+    "description": "<p>A shifted shadow or an unfamiliar sound rarely escapes your attention.</p><p>Notice details and use Look for Clues.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Halve penalties from clutter.</li><li><strong>Rank 10:</strong> Halve penalties caused by a brief opportunity to notice something.</li><li><strong>Rank 15:</strong> Halve penalties caused by distance.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Halve penalties from clutter.",
+      "rank10": "Halve penalties caused by a brief opportunity to notice something.",
+      "rank15": "Halve penalties caused by distance.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 187,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-187",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Sharp Senses",
+        "stat": "INT",
+        "notes": "",
+        "rank5": "Halve penalties from clutter.",
+        "rank10": "Halve penalties caused by a brief opportunity to notice something.",
+        "rank15": "Halve penalties caused by distance.",
+        "details": "A shifted shadow or an unfamiliar sound rarely escapes your attention.\n\nNotice details and use Look for Clues.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Sharp Senses",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!pXzA9hO9v1sVnbTO"
+}

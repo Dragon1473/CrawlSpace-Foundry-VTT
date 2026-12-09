@@ -1,0 +1,107 @@
+{
+  "_id": "qoNEBXcQOe1grfwx",
+  "name": "Winning Introduction",
+  "type": "skill",
+  "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
+  "system": {
+    "description": "<p>You find the friendly opening before a stranger finds a reason to distrust you.</p><p>Opposed by INT; affects one non-hostile NPC or Mob, excluding crawlers, bosses and elites.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Lower-level Mobs will not attack your party unless provoked.</li><li><strong>Rank 10:</strong> A Mob up to twice your level will not attack your party unless you or an ally attacks it, or your party obstructs its objective.</li><li><strong>Rank 15:</strong> May affect a group of the same Mob type, each up to twice your level, under the same non-aggression conditions.</li></ul>",
+    "notes": "",
+    "stat": "CHA",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Int-Opposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Lower-level Mobs will not attack your party unless provoked.",
+      "rank10": "A Mob up to twice your level will not attack your party unless you or an ally attacks it, or your party obstructs its objective.",
+      "rank15": "May affect a group of the same Mob type, each up to twice your level, under the same non-aggression conditions.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 195,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-195",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Winning Introduction",
+        "stat": "CHA",
+        "notes": "",
+        "rank5": "Lower-level Mobs will not attack your party unless provoked.",
+        "rank10": "A Mob up to twice your level will not attack your party unless you or an ally attacks it, or your party obstructs its objective.",
+        "rank15": "May affect a group of the same Mob type, each up to twice your level, under the same non-aggression conditions.",
+        "details": "You find the friendly opening before a stranger finds a reason to distrust you.\n\nOpposed by INT; affects one non-hostile NPC or Mob, excluding crawlers, bosses and elites.",
+        "effects": [],
+        "checkType": "Int-Opposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Winning Introduction",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": true,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!qoNEBXcQOe1grfwx"
+}

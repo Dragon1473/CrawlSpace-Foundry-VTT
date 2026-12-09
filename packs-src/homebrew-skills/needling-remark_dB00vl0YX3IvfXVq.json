@@ -1,0 +1,107 @@
+{
+  "_id": "dB00vl0YX3IvfXVq",
+  "name": "Needling Remark",
+  "type": "skill",
+  "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+  "system": {
+    "description": "<p>One perfectly irritating remark can make an enemy forget its original target.</p><p>Interrupt within 30 feet, opposed by INT, to redirect an attack to yourself; higher success tiers redirect more attacks.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Gain a free Evade against each redirected attack.</li><li><strong>Rank 10:</strong> May affect Mobs within 60 feet.</li><li><strong>Rank 15:</strong> Make the free Evade checks against redirected attacks with Advantage.</li></ul>",
+    "notes": "",
+    "stat": "CHA",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Int-Opposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Gain a free Evade against each redirected attack.",
+      "rank10": "May affect Mobs within 60 feet.",
+      "rank15": "Make the free Evade checks against redirected attacks with Advantage.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 224,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-224",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Needling Remark",
+        "stat": "CHA",
+        "notes": "",
+        "rank5": "Gain a free Evade against each redirected attack.",
+        "rank10": "May affect Mobs within 60 feet.",
+        "rank15": "Make the free Evade checks against redirected attacks with Advantage.",
+        "details": "One perfectly irritating remark can make an enemy forget its original target.\n\nInterrupt within 30 feet, opposed by INT, to redirect an attack to yourself; higher success tiers redirect more attacks.",
+        "effects": [],
+        "checkType": "Int-Opposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Needling Remark",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!dB00vl0YX3IvfXVq"
+}

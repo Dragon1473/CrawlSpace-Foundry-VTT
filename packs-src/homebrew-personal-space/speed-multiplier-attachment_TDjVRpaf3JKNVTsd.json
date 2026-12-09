@@ -1,0 +1,66 @@
+{
+  "_id": "TDjVRpaf3JKNVTsd",
+  "name": "Speed Multiplier Attachment",
+  "type": "spaceUpgrade",
+  "img": "icons/tools/smithing/anvil.webp",
+  "system": {
+    "description": "<p>Attach it to a table. Work done there takes 25% less time, rounded down to the half hour, but never below 30 minutes unless the project was already shorter.</p><p class=\"crawl-credit\"><em>Personal Space system and tables by TallJustin (Crawler #7641; Discord: justinthegiant2).</em></p>",
+    "notes": "",
+    "kind": "attachment",
+    "category": "Crafting Attachment",
+    "tier": 2,
+    "floor": 6,
+    "price": 600000,
+    "status": "homebrew",
+    "footprint": "Module (2 units)",
+    "spaceLevel": 0,
+    "owner": "",
+    "installed": true,
+    "attachedTo": "",
+    "summary": "Projects at this table take a quarter less time.",
+    "rest": {
+      "longRestHours": null,
+      "goodSleepHours": 0,
+      "shortRestSlots": 0
+    },
+    "training": {
+      "hours": 0,
+      "skills": "any",
+      "maxRank": 0,
+      "slots": 1,
+      "names": ""
+    },
+    "use": {
+      "kind": "",
+      "statBonus": 0,
+      "restSlots": 0,
+      "hours": 0,
+      "advantage": ""
+    },
+    "craft": {
+      "speed": 25,
+      "batchHalf": false,
+      "tierBoost": 0,
+      "reroll": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "catalogRef": "HB-113"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.8.46",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!TDjVRpaf3JKNVTsd",
+  "folder": "gClMjGykKB3HVtHa"
+}

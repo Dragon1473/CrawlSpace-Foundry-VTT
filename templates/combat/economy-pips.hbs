@@ -1,0 +1,18 @@
+{{#if economy}}
+<div class="crawl-economy {{#if economy.spent}}spent{{/if}} {{#if compact}}compact{{/if}}" data-economy-combatant="{{combatantId}}">
+  <span class="economy-pips" data-tooltip="{{economy.summary}}" aria-label="{{economy.summary}}">
+    {{#each economy.pips}}<span class="economy-pip {{state}} {{#if over}}over{{/if}}" data-tooltip="{{tooltip}}"></span>{{/each}}
+  </span>
+  <span class="economy-left" data-tooltip="{{economy.over}}{{#if economy.standing}} {{economy.standing}}{{/if}}">
+    <span class="economy-step">{{economy.stepLeft}}</span><span class="economy-move">{{economy.moveLeft}}</span>{{#if economy.over}}<i class="fa-solid fa-triangle-exclamation economy-over"></i>{{/if}}
+  </span>
+  {{#if controls}}
+  <span class="economy-controls">
+    <a data-action="crawlEconomy" data-op="remove" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.Remove'}}"><i class="fa-solid fa-minus"></i></a>
+    <a data-action="crawlEconomy" data-op="add" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.Add'}}"><i class="fa-solid fa-plus"></i></a>
+    <a data-action="crawlEconomy" data-op="undo" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.Undo'}}"><i class="fa-solid fa-rotate-left"></i></a>
+    <a data-action="crawlEconomy" data-op="resetMovement" data-combatant-id="{{combatantId}}" data-tooltip="{{localize 'CRAWLSPACE.ActionEconomy.ResetMovement'}}"><i class="fa-solid fa-shoe-prints"></i></a>
+  </span>
+  {{/if}}
+</div>
+{{/if}}

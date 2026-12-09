@@ -1,0 +1,151 @@
+{
+  "_id": "OqzXfzEUIECpdP0g",
+  "name": "Survey Spear Training",
+  "type": "skill",
+  "img": "icons/weapons/polearms/javelin-flared.webp",
+  "system": {
+    "description": "<p>Attack against Evade.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add 1d8 base damage. Damage 2d8 + STR.</li><li><strong>Rank 10:</strong> Add 1d8 base damage. This attack ignores DR (armor piercing). Damage 3d8 + STR.</li><li><strong>Rank 15:</strong> Add 1d8 base damage. Increase range by your STR score in feet. Damage 4d8 + STR.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Attack",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": true,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "1d8+STR",
+      "types": [
+        "Piercing"
+      ],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add 1d8 base damage.",
+      "rank10": "Add 1d8 base damage. This attack ignores DR (armor piercing).",
+      "rank15": "Add 1d8 base damage. Increase range by your STR score in feet.",
+      "rank5Damage": "2d8+STR",
+      "rank10Damage": "3d8+STR",
+      "rank15Damage": "4d8+STR",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 160,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "9deOBxkfpnXbJ3kK",
+      "name": "Survey Spear Training (Rank 10)",
+      "img": "icons/weapons/polearms/javelin-flared.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "armorPiercing",
+            "type": "crawlspace.special",
+            "value": "{\"target\":\"\",\"value\":\"1\",\"damageTypes\":[],\"damageScope\":\"\",\"armorPiercing\":false}",
+            "phase": "initial"
+          }
+        ],
+        "requiredRank": 10
+      },
+      "_key": "!items.effects!OqzXfzEUIECpdP0g.9deOBxkfpnXbJ3kK"
+    }
+  ],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-160",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Survey Spear Training",
+        "stat": "DEX",
+        "notes": "",
+        "range": "40 feet",
+        "rank5": "Add 1d8 base damage.",
+        "rank10": "Add 1d8 base damage. This attack ignores DR (armor piercing).",
+        "rank15": "Add 1d8 base damage. Increase range by your STR score in feet.",
+        "details": "Attack against Evade.",
+        "effects": [
+          {
+            "id": "builder-upgrade-spear-piercing-10",
+            "type": "armorPiercing",
+            "slots": [],
+            "value": "1",
+            "target": "",
+            "requiredRank": "10"
+          }
+        ],
+        "checkType": "Attack",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "combat:Survey Spear Training",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "builderCombat": {
+          "kind": "weapon",
+          "name": "Survey Spear",
+          "skill": "Survey Spear Training",
+          "homebrew": true
+        },
+        "combatRelated": false,
+        "damageFormula": "1d8+STR",
+        "isAttackSkill": true,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "2d8+STR",
+        "rank10DamageFormula": "3d8+STR",
+        "rank15DamageFormula": "4d8+STR",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!OqzXfzEUIECpdP0g"
+}

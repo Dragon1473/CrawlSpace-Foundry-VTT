@@ -1,0 +1,13 @@
+<header class="pf-actor-header">
+  <div class="pf-actor-title">
+    <input class="pf-name" type="text" name="name" value="{{document.name}}">
+    <div class="pf-level-badge">{{localize "TYPES.Actor.npc"}}</div>
+  </div>
+  <div class="pf-actor-fields">
+    <label><span>{{localize "CRAWLSPACE.Npc.Job"}}</span><input type="text" name="system.job" value="{{systemSource.job}}"></label>
+    <label><span>{{localize "CRAWLSPACE.Crawler.Race"}}</span><input type="text" name="system.race" value="{{systemSource.race}}"></label>
+    <label><span>{{localize "CRAWLSPACE.Crawler.Floor"}}</span><input type="number" name="system.floor" value="{{systemSource.floor}}"></label>
+    <label data-tooltip="{{localize 'CRAWLSPACE.Npc.ImportantHint'}}"><span>{{localize "CRAWLSPACE.Npc.Important"}}</span><span class="pf-kind"><input type="checkbox" name="system.important" {{checked systemSource.important}}></span></label>
+    <label data-tooltip="{{localize 'CRAWLSPACE.Npc.ChatStaffHint'}}"><span>{{localize "CRAWLSPACE.Npc.ChatStaff"}}</span><span class="pf-kind"><input type="checkbox" name="system.chatStaff" {{checked systemSource.chatStaff}}></span></label>
+  </div>
+</header>

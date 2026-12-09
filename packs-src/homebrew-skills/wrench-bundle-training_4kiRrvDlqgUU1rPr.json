@@ -1,0 +1,121 @@
+{
+  "_id": "4kiRrvDlqgUU1rPr",
+  "name": "Wrench Bundle Training",
+  "type": "skill",
+  "img": "icons/tools/hand/wrench-adjustable-toothed.webp",
+  "system": {
+    "description": "<p>Attack against Evade. Use an object weighing 1 lb to your STR in pounds. AI Favor 1.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add 1d4 base damage. May also throw it Rank × 5 feet. Damage 2d4 + STR.</li><li><strong>Rank 10:</strong> Add 1d4 base damage. Make your first attack of each combat with Advantage. Damage 3d4 + STR.</li><li><strong>Rank 15:</strong> Add 1d4 base damage. Damage 4d4 + STR.</li></ul>",
+    "notes": "",
+    "stat": "STR",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Attack",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": true,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "1d4+STR",
+      "types": [
+        "Bludgeoning"
+      ],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add 1d4 base damage. May also throw it Rank × 5 feet.",
+      "rank10": "Add 1d4 base damage. Make your first attack of each combat with Advantage.",
+      "rank15": "Add 1d4 base damage.",
+      "rank5Damage": "2d4+STR",
+      "rank10Damage": "3d4+STR",
+      "rank15Damage": "4d4+STR",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 142,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-142",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Wrench Bundle Training",
+        "stat": "STR",
+        "notes": "",
+        "range": "Melee",
+        "rank5": "Add 1d4 base damage. May also throw it Rank × 5 feet.",
+        "rank10": "Add 1d4 base damage. Make your first attack of each combat with Advantage.",
+        "rank15": "Add 1d4 base damage.",
+        "details": "Attack against Evade. Use an object weighing 1 lb to your STR in pounds. AI Favor 1.",
+        "effects": [],
+        "checkType": "Attack",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "combat:Wrench Bundle Training",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "builderCombat": {
+          "kind": "weapon",
+          "name": "Wrench Bundle",
+          "skill": "Wrench Bundle Training",
+          "homebrew": true
+        },
+        "combatRelated": false,
+        "damageFormula": "1d4+STR",
+        "isAttackSkill": true,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "2d4+STR",
+        "rank10DamageFormula": "3d4+STR",
+        "rank15DamageFormula": "4d4+STR",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": true,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!4kiRrvDlqgUU1rPr"
+}

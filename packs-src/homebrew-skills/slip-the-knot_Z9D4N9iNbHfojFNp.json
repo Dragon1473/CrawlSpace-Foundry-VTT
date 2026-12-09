@@ -1,0 +1,107 @@
+{
+  "_id": "Z9D4N9iNbHfojFNp",
+  "name": "Slip the Knot",
+  "type": "skill",
+  "img": "icons/skills/melee/unarmed-punch-fist.webp",
+  "system": {
+    "description": "<p>A little slack and a well-timed twist can turn captivity into opportunity.</p><p>Escape bonds. Escaping Held instead uses STR opposed by the holding skill.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Escape unnoticed; may Step after escaping Held.</li><li><strong>Rank 10:</strong> Other party crawlers using this skill untrained no longer suffer Disadvantage.</li><li><strong>Rank 15:</strong> After escaping, may immediately take an Action with Advantage.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Escape unnoticed; may Step after escaping Held.",
+      "rank10": "Other party crawlers using this skill untrained no longer suffer Disadvantage.",
+      "rank15": "After escaping, may immediately take an Action with Advantage.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 190,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-190",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Slip the Knot",
+        "stat": "DEX",
+        "notes": "",
+        "rank5": "Escape unnoticed; may Step after escaping Held.",
+        "rank10": "Other party crawlers using this skill untrained no longer suffer Disadvantage.",
+        "rank15": "After escaping, may immediately take an Action with Advantage.",
+        "details": "A little slack and a well-timed twist can turn captivity into opportunity.\n\nEscape bonds. Escaping Held instead uses STR opposed by the holding skill.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Slip the Knot",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Z9D4N9iNbHfojFNp"
+}

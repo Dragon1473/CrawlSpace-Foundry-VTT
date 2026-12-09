@@ -1,0 +1,99 @@
+<section class="tab actions {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  {{!-- The hotlist: square buttons like Foundry's hotbar (click to use, drag to move, right-click for more). --}}
+  <section class="crawl-table hotlist-table" data-hotlist>
+    <div class="table-head plain-head">
+      <span class="head-name">{{localize "CRAWLSPACE.Section.Hotlist"}} <small>({{hotbar.filled}}/{{hotbar.capacity}})</small></span>
+      <span class="head-controls">
+        <a data-action="popOutHotlist" data-tooltip="{{localize 'CRAWLSPACE.Hotlist.PopOutHint'}}"><i class="fa-solid fa-arrow-up-right-from-square"></i> {{localize "CRAWLSPACE.Hotlist.PopOut"}}</a>
+        {{#if editable}}<a data-action="configureHotlist" data-tooltip="{{localize 'CRAWLSPACE.Hotlist.ConfigureHint'}}"><i class="fa-solid fa-gear"></i> {{localize "CRAWLSPACE.Hotlist.Configure"}}</a>{{/if}}
+      </span>
+    </div>
+    {{> "systems/crawlspace/templates/apps/hotlist-bar.hbs" hotbar=hotbar}}
+  </section>
+
+  <section class="crawl-table attack-table" data-attack-drop>
+    <div class="table-head plain-head">
+      <span class="head-name">{{localize "CRAWLSPACE.Section.Attacks"}}</span>
+      <span class="head-controls">{{#if editable}}<a data-action="addAttack" data-tooltip="{{localize 'CRAWLSPACE.Attack.Add'}}"><i class="fa-solid fa-plus"></i> {{localize "CRAWLSPACE.Attack.Add"}}</a>{{/if}}</span>
+    </div>
+    <ol class="table-rows">
+      {{#each attacks as |attack|}}
+      <li class="pf-strike draggable {{#if attack.expanded}}expanded{{/if}}" data-attack-id="{{attack.id}}" data-expand-key="{{attack.expandKey}}">
+        <div class="strike-main">
+          <img class="row-img" src="{{attack.img}}" alt="" data-action="attackRoll" data-tooltip="{{localize 'CRAWLSPACE.Attack.Roll'}}">
+          <div class="strike-body">
+            <div class="strike-title">
+              <a class="row-name" data-action="toggleExpand">{{attack.name}}{{> "systems/crawlspace/templates/actor/cooldown-badge.hbs" cooldown=attack.cooldown}}</a>
+              {{#if attack.tags.length}}<span class="pf-tags">{{#each attack.tags}}<span class="pf-tag">{{this}}</span>{{/each}}</span>{{/if}}
+            </div>
+            <div class="strike-buttons">
+              <button type="button" class="strike-attack" data-action="attackRoll" data-tooltip="{{attack.modifiers}}">{{localize "CRAWLSPACE.Attack.Attack"}} {{attack.toHit}}</button>
+              <button type="button" data-action="attackDamage" data-tier="normal" data-tooltip="{{attack.types}}"><i class="fa-solid fa-burst"></i> {{#if attack.damage}}{{attack.damage}}{{else}}{{localize "CRAWLSPACE.Attack.Damage"}}{{/if}}</button>
+              <button type="button" data-action="attackDamage" data-tier="critical"><i class="fa-solid fa-star"></i> {{localize "CRAWLSPACE.Attack.Critical"}}</button>
+              {{#if attack.handle}}<button type="button" class="strike-handle" data-action="handleExplosive" data-tooltip="{{attack.handle.hint}}"><i class="fa-solid fa-hand-holding"></i> {{localize "CRAWLSPACE.Explosive.Handle"}}</button>{{/if}}
+            </div>
+            {{#if attack.ammo}}
+            <div class="ammo-picker">
+              <button type="button" class="ammo-loaded {{#unless attack.ammo.loaded}}empty{{/unless}}" data-action="toggleAmmo" data-tooltip="{{localize 'CRAWLSPACE.Ammo.Choose'}}" {{#unless @root.editable}}disabled{{/unless}}>
+                {{#with attack.ammo.loaded}}
+                <img src="{{img}}" alt=""><span class="ammo-name">{{name}}</span>{{#if special}}<i class="fa-solid fa-star ammo-special" data-tooltip="{{localize 'CRAWLSPACE.Ammo.Special'}}"></i>{{/if}}{{#if infinite}}<span class="ammo-count infinite" data-tooltip="{{localize 'CRAWLSPACE.Ammo.Infinite'}}"><i class="fa-solid fa-bars-staggered"></i> ∞</span>{{else}}<span class="ammo-count {{#unless quantity}}none{{/unless}}"><i class="fa-solid fa-bars-staggered"></i> {{quantity}}</span>{{/if}}
+                {{else}}
+                <i class="fa-solid fa-triangle-exclamation"></i><span class="ammo-name">{{localize "CRAWLSPACE.Ammo.None" type=attack.ammo.takes}}</span>
+                {{/with}}
+                <i class="fa-solid fa-caret-down"></i>
+              </button>
+              <ul class="ammo-menu">
+                {{#each attack.ammo.choices}}
+                <li><button type="button" class="{{#if loaded}}loaded{{/if}}" data-action="loadAmmo" data-ammo-id="{{id}}">
+                  <i class="fa-regular {{#if loaded}}fa-square-check{{else}}fa-square{{/if}}"></i><img src="{{img}}" alt=""><span class="ammo-name">{{name}}</span>{{#if special}}<span class="pf-tag">{{localize "CRAWLSPACE.Ammo.Special"}}</span>{{/if}}<span class="ammo-count">{{#if infinite}}∞{{else}}×{{quantity}}{{/if}}</span>
+                </button></li>
+                {{else}}
+                <li class="hint">{{localize "CRAWLSPACE.Ammo.NoneHint" type=attack.ammo.takes}}</li>
+                {{/each}}
+              </ul>
+            </div>
+            {{/if}}
+          </div>
+          <span class="row-controls">
+            <a data-action="attackToChat" data-tooltip="{{localize 'CRAWLSPACE.Item.ToChat'}}"><i class="fa-solid fa-comment"></i></a>
+            {{#if @root.editable}}
+            {{#if attack.saved}}<a data-action="deleteAttack" data-tooltip="{{localize 'CRAWLSPACE.Attack.Delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+            {{/if}}
+          </span>
+        </div>
+        <div class="row-details"><div class="row-description">{{{attack.notes}}}</div></div>
+      </li>
+      {{/each}}
+    </ol>
+  </section>
+
+  {{#each actionGroups as |group|}}
+  <section class="crawl-table action-table" data-action-drop="{{group.kind}}">
+    <div class="table-head plain-head">
+      <span class="head-name">{{group.label}}</span>
+      <span class="head-controls">{{#if @root.editable}}<a data-action="configureActions" data-tooltip="{{localize 'CRAWLSPACE.Actions.ConfigureHint'}}"><i class="fa-solid fa-gear"></i> {{localize "CRAWLSPACE.Hotlist.Configure"}}</a>
+        <a class="crawl-browse" data-browse="abilities" data-browse-filter="type:action;kind:{{group.kind}}" data-tooltip="{{localize 'CRAWLSPACE.Actions.Browse'}}"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a data-action="addAction" data-kind="{{group.kind}}" data-tooltip="{{localize 'CRAWLSPACE.Actions.Add'}}"><i class="fa-solid fa-plus"></i> {{localize "CRAWLSPACE.Actions.Add"}}</a>{{/if}}</span>
+    </div>
+    <ol class="table-rows">
+      {{#each group.rows as |action|}}
+      <li class="crawl-row draggable {{#if action.expanded}}expanded{{/if}}" data-action-row="{{action.id}}" {{#unless action.auto}}data-action-index="{{action.index}}"{{/unless}} data-expand-key="{{action.expandKey}}">
+        <div class="row-main">
+          <img class="row-img" src="{{action.img}}" alt="" data-action="useAction" data-tooltip="{{localize 'CRAWLSPACE.Item.Use'}}">
+          <a class="row-name" data-action="toggleExpand">{{action.name}}{{#if action.sourceName}} <small>({{action.sourceName}})</small>{{/if}}{{#if action.cooldown.running}}{{> "systems/crawlspace/templates/actor/cooldown-badge.hbs" cooldown=action.cooldown}}{{else if action.cooldown}} <small class="action-cooldown"><i class="fa-solid fa-hourglass-half"></i> {{action.cooldown.text}}</small>{{/if}}{{#if (and action.auto (not action.gear))}} <small class="row-auto">{{localize "CRAWLSPACE.Actions.FromHotlist"}}</small>{{/if}}</a>
+          <span class="col">{{action.formula}}</span>
+          <span class="row-controls">
+            <a data-action="actionToChat" data-tooltip="{{localize 'CRAWLSPACE.Item.ToChat'}}"><i class="fa-solid fa-comment"></i></a>
+ {{#if (and @root.editable (not action.auto))}}
+            <a data-action="editAction" data-tooltip="{{localize 'CRAWLSPACE.Item.Edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a data-action="deleteAction" data-tooltip="{{localize 'CRAWLSPACE.Item.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </span>
+        </div>
+        <div class="row-details"><div class="row-description">{{{action.notesHtml}}}</div></div>
+      </li>
+      {{else}}<li class="empty">—</li>{{/each}}
+    </ol>
+  </section>
+  {{/each}}
+</section>

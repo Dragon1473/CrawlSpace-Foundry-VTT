@@ -1,0 +1,137 @@
+{
+  "_id": "3p5z51LtRxZnVdm8",
+  "name": "Gap Leaper",
+  "type": "skill",
+  "img": "icons/skills/movement/arrow-upward-yellow.webp",
+  "system": {
+    "description": "<p>You size up a gap, plant your feet, and commit to the landing.</p><p>With a 10-foot running start, jump Rank + STR modifier feet horizontally or 1 foot vertically.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add DEX modifier to vertical height.</li><li><strong>Rank 10:</strong> Gain +1 Evade.</li><li><strong>Rank 15:</strong> Horizontal leap distance becomes Rank + (STR × 2) feet.</li></ul>",
+    "notes": "",
+    "stat": "STR",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add DEX modifier to vertical height.",
+      "rank10": "Gain +1 Evade.",
+      "rank15": "Horizontal leap distance becomes Rank + (STR × 2) feet.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 192,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "Bh5odpKkdrOsRL3t",
+      "name": "Gap Leaper (Rank 10)",
+      "img": "icons/skills/movement/arrow-upward-yellow.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.evade.bonus",
+            "type": "add",
+            "value": 1,
+            "phase": "initial"
+          }
+        ],
+        "requiredRank": 10
+      },
+      "_key": "!items.effects!3p5z51LtRxZnVdm8.Bh5odpKkdrOsRL3t"
+    }
+  ],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-192",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Gap Leaper",
+        "stat": "STR",
+        "notes": "",
+        "rank5": "Add DEX modifier to vertical height.",
+        "rank10": "Gain +1 Evade.",
+        "rank15": "Horizontal leap distance becomes Rank + (STR × 2) feet.",
+        "details": "You size up a gap, plant your feet, and commit to the landing.\n\nWith a 10-foot running start, jump Rank + STR modifier feet horizontally or 1 foot vertically.",
+        "effects": [
+          {
+            "id": "builder-upgrade-leap-evade-10",
+            "type": "evadeModifier",
+            "slots": [],
+            "value": "1",
+            "target": "",
+            "requiredRank": "10"
+          }
+        ],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Gap Leaper",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!3p5z51LtRxZnVdm8"
+}

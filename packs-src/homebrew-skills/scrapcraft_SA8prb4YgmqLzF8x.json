@@ -1,0 +1,107 @@
+{
+  "_id": "SA8prb4YgmqLzF8x",
+  "name": "Scrapcraft",
+  "type": "skill",
+  "img": "icons/commodities/tech/cog-gear-crank-steel.webp",
+  "system": {
+    "description": "<p>Discarded odds and ends become something useful in your hands.</p><p>Craft mundane objects from junk, without moving parts, fluids or chemicals.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Specialize in one item type; gain Advantage crafting it.</li><li><strong>Rank 10:</strong> May craft your specialty with a +1 bonus-level enchantment.</li><li><strong>Rank 15:</strong> May craft your specialty with up to a +2 bonus-level enchantment, in half the time.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Specialize in one item type; gain Advantage crafting it.",
+      "rank10": "May craft your specialty with a +1 bonus-level enchantment.",
+      "rank15": "May craft your specialty with up to a +2 bonus-level enchantment, in half the time.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 188,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-188",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Scrapcraft",
+        "stat": "INT",
+        "notes": "",
+        "rank5": "Specialize in one item type; gain Advantage crafting it.",
+        "rank10": "May craft your specialty with a +1 bonus-level enchantment.",
+        "rank15": "May craft your specialty with up to a +2 bonus-level enchantment, in half the time.",
+        "details": "Discarded odds and ends become something useful in your hands.\n\nCraft mundane objects from junk, without moving parts, fluids or chemicals.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Scrapcraft",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!SA8prb4YgmqLzF8x"
+}

@@ -1,0 +1,107 @@
+{
+  "_id": "oW9flXYCAaLYzjph",
+  "name": "Lasting Grit",
+  "type": "skill",
+  "img": "icons/magic/life/heart-cross-strong-green.webp",
+  "system": {
+    "description": "<p>You keep going when comfort and common sense suggest stopping.</p><p>Avoid Fatigued during prolonged physical activity.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Ignore the additional effects of a Major Fail.</li><li><strong>Rank 10:</strong> Check with Advantage unless already Fatigued or in extreme conditions.</li><li><strong>Rank 15:</strong> May take the effects of a Standard Fail instead of a Critical Fail.</li></ul>",
+    "notes": "",
+    "stat": "CON",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Ignore the additional effects of a Major Fail.",
+      "rank10": "Check with Advantage unless already Fatigued or in extreme conditions.",
+      "rank15": "May take the effects of a Standard Fail instead of a Critical Fail.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 191,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-191",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Lasting Grit",
+        "stat": "CON",
+        "notes": "",
+        "rank5": "Ignore the additional effects of a Major Fail.",
+        "rank10": "Check with Advantage unless already Fatigued or in extreme conditions.",
+        "rank15": "May take the effects of a Standard Fail instead of a Critical Fail.",
+        "details": "You keep going when comfort and common sense suggest stopping.\n\nAvoid Fatigued during prolonged physical activity.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Lasting Grit",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!oW9flXYCAaLYzjph"
+}

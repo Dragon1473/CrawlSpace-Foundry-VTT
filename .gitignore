@@ -1,0 +1,18 @@
+node_modules/
+dist/
+# Built LevelDB compendia are regenerated from packs-src by `npm run packs`.
+packs/
+# The game-database content module holds published book text: it is built locally and never committed.
+build/
+.env
+*.log
+.DS_Store
+# Packaged releases (npm run release).
+release/
+# Agent prompts, handoffs and plans are internal notes, never committed.
+CLAUDE*.md
+CODEX*.md
+AGENTS.md
+*HANDOFF*.md
+*_PLAN.md
+.claude/

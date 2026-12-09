@@ -1,0 +1,403 @@
+import { endMinion, isRaised } from '../actors/minions'
+import { addStartingKit } from '../actors/starting-kit'
+import { announceImmunity } from '../effects/immunity'
+import { creditKillingBlow, spellKillBonus } from '../effects/killing-blows'
+import { countKill, killerCrawlerOf } from '../effects/kill-marks'
+import { KILL_KINDS, lastBlow, stepKill } from '../rules/crawler-marks'
+import { expireActorEvent } from '../time'
+import { endConditionsOn } from '../effects/end-triggers'
+import { HEALTH_MAX } from '../config'
+import { applySlotDamage, type ConditionShield } from '../rules/core'
+import { statusesAfterHealth, syncDead, syncDying } from '../rules/defeat'
+import { debuffById } from '../rules/debuffs'
+import { CUSTOM_CHANGE_TYPES } from '../effects/mapping'
+import { noteRegen } from '../effects/regen-collector'
+import { capsMagicDamage, halvesAreaDamage, hasRegen, piercingDr, regenAdvance } from '../effects/specials'
+import { afterHit, afterKill, fireEvent } from '../effects/triggers'
+import { combatantsOf, involvedActors, recordUndo } from './undo'
+import type { ActorUndo } from '../rules/undo-plan'
+
+export type DamageOptions = {
+  types?: string[]
+  multiplier?: number
+  armorPiercing?: boolean
+  magic?: boolean
+  /** Area damage: halved for an actor with an areaDamageHalf effect. */
+  area?: boolean
+  /** Skill or spell damage, for magicDamageCap targets. */
+  damageKind?: 'skill' | 'spell'
+  /** The spell's Rank 1 base damage, rolled with the card (magicDamageCap). */
+  killingBlowSpell?: string
+  magicBase?: number
+  shieldBlock?: { rank: number; strength: number }
+  /** Post a health-change card with an Undo button. */
+  chat?: boolean
+  source?: string
+  /** From a hit's damage card: its tier, the attacker's UUID and the attack's sources (triggered rules). */
+  tier?: string
+  attacker?: string
+  sources?: string[]
+}
+
+export class CrawlActor extends Actor {
+  /** The Create Actor dialog is marked so the "Build a crawler" button can be added to it (crawlspace.ts). */
+  static async createDialog(data: any = {}, createOptions: any = {}, options: any = {}, ...rest: any[]) {
+    const classes = [...(options.classes ?? []), 'crawl-create-actor']
+    return (super.createDialog as any)(data, createOptions, { ...options, classes }, ...rest)
+  }
+
+  /** A crawler made blank starts with Unarmed Combat (Rank 3) and Heal (actors/starting-kit.ts). */
+  async _preCreate(data: any, options: any, user: any) {
+    const allowed = await super._preCreate(data, options, user)
+    if (allowed === false) return false
+    await addStartingKit(this, data)
+  }
+
+  /** Not a class field: Foundry prepares data inside the Document constructor, before fields initialize. */
+  declare _rankPrepass: Record<string, Record<string, number>> | null
+
+  prepareBaseData() {
+    this._rankPrepass = null
+    super.prepareBaseData()
+  }
+
+  /**
+   * Skill/spell rank bonuses from effects that are not themselves rank-gated. Rank-gated effects use this to
+   * decide whether they are active without depending on each other.
+   */
+  rankPrepass(kind: 'skill' | 'spell') {
+    if (!this._rankPrepass) {
+      const prepass: Record<string, Record<string, number>> = { skill: {}, spell: {} }
+      for (const effect of this.allApplicableEffects()) {
+        if (effect.disabled || effect.system?.requiredRank != null) continue
+        for (const change of effect.system?.changes ?? []) {
+          const bucket =
+            change.type === CUSTOM_CHANGE_TYPES.skillRank || change.type === CUSTOM_CHANGE_TYPES.baseSkillRank
+              ? 'skill'
+              : change.type === CUSTOM_CHANGE_TYPES.spellRank || change.type === CUSTOM_CHANGE_TYPES.baseSpellRank
+                ? 'spell'
+                : null
+          if (!bucket) continue
+          for (const name of String(change.key).split(',').map((n) => n.trim().toLowerCase()))
+            prepass[bucket][name] = (prepass[bucket][name] ?? 0) + (Number(change.value) || 0)
+        }
+      }
+      this._rankPrepass = prepass
+    }
+    return this._rankPrepass[kind]
+  }
+
+  prepareDerivedData() {
+    super.prepareDerivedData()
+    // Items prepared before the actor's effects applied; recompute what depends on the actor now.
+    for (const item of this.items) item.system?.prepareActorData?.()
+  }
+
+  /** Stacks of a standard debuff (status id) on this actor; 0 if absent. */
+  debuffStacks(statusId: string): number {
+    let stacks = 0
+    for (const effect of this.effects) {
+      if (effect.active && effect.statuses.has(statusId)) stacks += Number(effect.system?.stacks) || 1
+    }
+    return stacks
+  }
+
+  get isCrawler() {
+    return this.type === 'crawler'
+  }
+
+  getRollData() {
+    return { ...super.getRollData(), ...(this.system?.getRollData?.() ?? {}) }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Health                                                             */
+  /* ------------------------------------------------------------------ */
+
+  /**
+   * Active condition shields (e.g. Hot Stuff Aura) as damage-rule input. A condition's Shield effect gives
+   * the slot count and health per slot (numbers or a stat), and a shield at 0 remaining starts full: a used-up
+   * shield deletes its condition (conditionShields.ts activeConditionShields).
+   */
+  conditionShields(): (ConditionShield & { effect: any })[] {
+    const statMod = (value: unknown) => {
+      const text = String(value ?? '').trim()
+      return /^(STR|INT|CON|DEX|CHA)$/i.test(text) ? Number(this.system.statMod?.(text.toUpperCase())) || 0 : Math.floor(Number(text) || 0)
+    }
+    const specials = (this.system.specials ?? []).filter((special: any) => special.type === 'shield')
+    return this.effects
+      .filter((effect: any) => effect.active)
+      .map((effect: any) => {
+        const special = specials.find((entry: any) => entry.effectId === effect.id)
+        const shield = effect.system?.shield ?? {}
+        return {
+          id: effect.id,
+          effect,
+          remaining: Number(shield.remaining) || (special ? statMod(special.value) : 0),
+          total: special ? statMod(special.value) : Number(shield.remaining) || 0,
+          perSlot: (special ? statMod(special.target) : 0) || Number(shield.perSlot) || 0,
+          nonMagic: special ? special.scope === 'nonMagic' : !!shield.nonMagic,
+        }
+      })
+      .filter((shield: any) => shield.remaining > 0 && shield.perSlot > 0)
+  }
+
+  /**
+   * Apply damage the way CrawlSpace does: condition shields, magical shield slots, Shield Block, DR,
+   * resistances, then whole health slots. Returns the breakdown and posts an undoable chat card.
+   */
+  async applyDamage(amount: number, options: DamageOptions = {}) {
+    return this.#recorded(options, () => this.#damage(amount, options))
+  }
+
+  /** Heal whole health slots (CrawlSpace heals in slots, not points). */
+  async applyHealing(slots: number, options: DamageOptions = {}) {
+    return this.#recorded(options, () => this.#heal(slots, options))
+  }
+
+  /** Run a health change and post its card, whose Undo puts back everything it changed (documents/undo.ts). */
+  async #recorded(options: DamageOptions, run: () => Promise<{ message: string; snapshot: Record<string, any> } | undefined>) {
+    if (options.chat === false) return run()
+    // The killer's crawler too (a pet's or minion's master): a kill adds to its count, and Undo takes it back.
+    const killer = await killerCrawlerOf(options.attacker)
+    const actors = await involvedActors(this, [options.attacker, options.killingBlowSpell, killer?.uuid])
+    const { result, undo } = await recordUndo(actors, run)
+    if (!result) return result
+    return this.#postHealthCard(result.message, result.snapshot, options, undo)
+  }
+
+  async #damage(amount: number, options: DamageOptions) {
+    const multiplier = options.multiplier ?? 1
+    const halved = options.area && halvesAreaDamage(this)
+    const incoming = Math.floor(Math.max(0, amount) * multiplier * (halved ? 0.5 : 1))
+    const magicDamageCap =
+      options.magic && options.magicBase != null && capsMagicDamage(this, options.damageKind) ? Number(options.magicBase) : undefined
+    const system = this.system
+    const types = options.types ?? []
+    const armorPiercing = !!options.armorPiercing
+    const shields = this.conditionShields()
+
+    if (this.type === 'crawler') {
+      const before = { health: system.health.value, shield: [...system.shield.slots] }
+      // A Dying crawler loses a countdown round instead of taking damage.
+      if (system.isDying && incoming > 0) {
+        const countdown = Math.max(0, (system.health.dyingCountdown ?? system.attributes.con.mod) - 1)
+        await this.update({ 'system.health.dyingCountdown': countdown, ...lastBlow(options.attacker, true) })
+        return { message: `${this.name} is Dying: countdown drops to ${countdown}.`, snapshot: before }
+      }
+      const healthValues = system.health.slots
+        .filter((slot: any) => slot.filled)
+        .map((slot: any) => Number(slot.threshold))
+      const result = applySlotDamage(incoming, system.shield.slots, system.shield.value, system.dr.total, healthValues, {
+        armorPiercing,
+        piercingDr: piercingDr(this),
+        damageTypes: types,
+        responses: system.damageResponses,
+        shieldBlock: options.shieldBlock,
+        conditionShields: shields,
+        magic: options.magic,
+        magicDamageCap,
+      })
+      const health = Math.max(0, system.health.value - result.slotsLost * 10)
+      // Down to the last slot: whoever did it is credited if the crawler dies (effects/kill-marks.ts).
+      await this.update({ 'system.health.value': health, 'system.shield.slots': result.shieldStates, ...lastBlow(options.attacker, health <= 10) })
+      if (result.slotsLost > 0) await endConditionsOn(this, 'damaged')
+      await this.#updateConditionShields(shields, result.conditionShields)
+      const wasDying = this.statuses.has('dying')
+      await this.#syncDying(before.health, health)
+      const killed = before.health > 0 && health <= 0
+      if (killed) await creditKillingBlow(options.killingBlowSpell)
+      const summary = this.#describe(result, types, incoming)
+      await this.#afterDamage(result.slotsLost, !wasDying && this.statuses.has('dying'), options, killed)
+      return { message: `${this.name} lost ${result.slotsLost} health slot${result.slotsLost === 1 ? '' : 's'}. ${summary}`, snapshot: before }
+    }
+
+    // Mobs: health slots of CON-mod each.
+    const before = { slotsLost: system.slotsLost }
+    const perSlot = Math.max(0, Number(system.health.perSlot) || 0)
+    const remaining = system.health.value
+    const result = applySlotDamage(incoming, [], 0, system.dr?.total ?? 0, Array(remaining).fill(perSlot || 1), {
+      armorPiercing,
+      piercingDr: piercingDr(this),
+      damageTypes: types,
+      responses: system.damageResponses,
+      conditionShields: shields,
+      magic: options.magic,
+      magicDamageCap,
+    })
+    await this.update({ 'system.slotsLost': system.slotsLost + result.slotsLost })
+    if (result.slotsLost > 0) await endConditionsOn(this, 'damaged')
+    await this.#updateConditionShields(shields, result.conditionShields)
+    if (result.slotsLost >= remaining) await this.#markDefeated()
+    const killed = remaining > 0 && result.slotsLost >= remaining
+    if (killed) await creditKillingBlow(options.killingBlowSpell)
+    if (killed) await countKill(this, options.attacker)
+    const summary = this.#describe(result, types, incoming)
+    await this.#afterDamage(result.slotsLost, false, options, killed)
+    return { message: `${this.name} lost ${result.slotsLost} health slot${result.slotsLost === 1 ? '' : 's'}. ${summary}`, snapshot: before }
+  }
+
+  /** A player ends their raised minion through the GM relay (the minion's owners only). */
+  async endMinion() {
+    if (isRaised(this)) return endMinion(this, 'released')
+  }
+
+  /** Each lethal hit credits its source spell once; subsequent damage to a defeated target gives nothing. */
+  async awardKillingBlow(itemId: string) {
+    const item = this.items.get(itemId)
+    if (item?.type !== 'spell' || !item.system.killingBlowStacking) return
+    const rank = item.system.rank.total
+    await item.update({ 'system.killingBlowStacks': Math.min(rank, spellKillBonus(item, rank) + 1), 'system.killingBlowFloor': String(this.system.details.floor), 'system.killingBlowAt': Date.now(), 'flags.crawlspace.killingBlowTime': game.time.worldTime })
+  }
+
+  /** One more boss, crawler or hunter killed (effects/kill-marks.ts): the count by this crawler's name. */
+  async recordKill(key: string) {
+    if (this.type !== 'crawler' || !KILL_KINDS.some((kind) => kind.key === key)) return
+    await this.update({ [`system.kills.${key}`]: stepKill(this.system.kills?.[key], 1) })
+  }
+
+  /** Mana and health regeneration effects, for in-game seconds that passed (combat rounds or the clock). */
+  async regenerate(seconds: number, prepared?: ReturnType<typeof regenAdvance>) {
+    if (!(seconds > 0) || (!prepared && !hasRegen(this))) return
+    const result = prepared ?? regenAdvance(this, this.getFlag('crawlspace', 'regen') ?? {}, seconds)
+    const update: Record<string, unknown> = { 'flags.crawlspace.regen': result.elapsed }
+    const mana = this.system.mana
+    if (result.mana > 0 && mana && Number(mana.value) < Number(mana.max))
+      update['system.mana.value'] = Math.min(Number(mana.max) || 0, (Number(mana.value) || 0) + result.mana)
+    // The counter changes every clock tick; only a mana change is worth redrawing the sheet for.
+    await this.update(update, { render: 'system.mana.value' in update })
+    const hurt = this.type === 'crawler' ? this.system.health.value < HEALTH_MAX : Number(this.system.slotsLost) > 0
+    // During upkeep, the summary card says what regenerated instead of a card per tick.
+    const sources = (this.system.specials ?? []).filter((special: any) => special.type === 'manaPerRound' || special.type === 'regenPerRound').map((special: any) => special.source)
+    const quiet = (result.slots > 0 || result.mana > 0) && noteRegen(this, sources)
+    if (result.slots > 0 && hurt) await this.applyHealing(result.slots, { source: game.i18n.localize('CRAWLSPACE.Effect.Regeneration'), ...(quiet ? { chat: false } : {}) })
+  }
+
+  async #heal(slots: number, _options: DamageOptions) {
+    const count = Math.floor(Math.max(0, slots))
+    if (!count) return
+    if (this.statuses.has('the-taint')) {
+      ui.notifications.warn(game.i18n.format('CRAWLSPACE.Warn.Tainted', { name: this.name }))
+      return
+    }
+    const system = this.system
+    if (this.type === 'crawler') {
+      const before = { health: system.health.value, shield: [...system.shield.slots] }
+      const health = Math.min(HEALTH_MAX, system.health.value + count * 10)
+      const healed = Math.floor((health - system.health.value) / 10)
+      await this.update({ 'system.health.value': health, 'system.health.dyingCountdown': null, ...(health > 10 ? { 'flags.crawlspace.-=lastBlow': null } : {}) })
+      await this.#syncDying(before.health, health)
+      if (healed > 0) await expireActorEvent('healed', [this])
+      if (healed > 0) await fireEvent(this, 'healed')
+      return { message: `${this.name} healed ${healed} health slot${healed === 1 ? '' : 's'}.`, snapshot: before }
+    }
+    const before = { slotsLost: system.slotsLost }
+    const healed = Math.max(0, system.slotsLost - Math.max(0, system.slotsLost - count))
+    await this.update({ 'system.slotsLost': system.slotsLost - healed })
+    // Back above 0 health: no longer dead.
+    if (Number(this.system.health.value) > 0) await this.#clearDefeated()
+    if (healed > 0) await expireActorEvent('healed', [this])
+    if (healed > 0) await fireEvent(this, 'healed')
+    return { message: `${this.name} healed ${healed} health slot${healed === 1 ? '' : 's'}.`, snapshot: before }
+  }
+
+  /** Restore a snapshot taken before a health change (the chat card's Undo button). */
+  async restoreHealth(snapshot: Record<string, any>) {
+    if (this.type === 'crawler') {
+      const current = this.system.health.value
+      await this.update({ 'system.health.value': snapshot.health, 'system.shield.slots': snapshot.shield ?? [] })
+      await this.#syncDying(current, snapshot.health)
+    } else {
+      await this.update({ 'system.slotsLost': snapshot.slotsLost })
+      if (Number(this.system.health.value) > 0) await this.#clearDefeated()
+    }
+  }
+
+  async #updateConditionShields(before: any[], after: ConditionShield[]) {
+    for (const shield of before) {
+      const next = after.find((entry) => entry.id === shield.id)
+      if (!next || next.remaining === shield.remaining) continue
+      if (next.remaining <= 0) await shield.effect.delete()
+      else await shield.effect.update({ 'system.shield.remaining': next.remaining })
+    }
+  }
+
+  /** Triggered rules: the hit's "after" half, Damaged, Dying, and the attacker's Kill. */
+  async #afterDamage(slotsLost: number, nowDying: boolean, options: DamageOptions, killed = false) {
+    try {
+      await afterHit(this, options)
+      if (slotsLost > 0) await fireEvent(this, 'damaged')
+      if (nowDying) await fireEvent(this, 'dying')
+      if (killed) await afterKill(this, options)
+    } catch (error) {
+      console.error('CrawlSpace | triggers', error)
+    }
+  }
+
+  async #syncDying(previous: number, next: number) {
+    const statuses = statusesAfterHealth(previous, next, this.statuses.has('dying'), true)
+    await syncDying(this as any, statuses.dying)
+    if (statuses.dead) await this.#markDefeated()
+    else await this.#clearDefeated()
+  }
+
+  /** Dead: the status on the token, and defeated in the combat tracker. */
+  async #markDefeated() {
+    await syncDead(this as any, combatantsOf(this), true, CONFIG.specialStatusEffects.DEFEATED)
+  }
+
+  /** Alive again (healed above 0): the dead status goes, and the combat tracker agrees. */
+  async #clearDefeated() {
+    await syncDead(this as any, combatantsOf(this), false, CONFIG.specialStatusEffects.DEFEATED)
+  }
+
+  #describe(result: ReturnType<typeof applySlotDamage>, types: string[], incoming: number) {
+    const parts = [`${incoming}${types.length ? ` ${types.join('/')}` : ''} incoming`]
+    if (result.magicCapBlockedDamage) parts.push(`magic damage capped, ${result.magicCapBlockedDamage} ignored`)
+    if (result.shieldBlockedDamage) parts.push(`shields blocked ${result.shieldBlockedDamage}`)
+    if (result.physicalShieldBlockedDamage) parts.push(`Shield Block blocked ${result.physicalShieldBlockedDamage}`)
+    if (result.drBlockedDamage) parts.push(`DR blocked ${result.drBlockedDamage}`)
+    if (result.resistanceBlockedDamage) parts.push(`resistance blocked ${result.resistanceBlockedDamage}`)
+    const immune = result.portions.filter((portion) => portion.immune).map((portion) => portion.damageType)
+    if (immune.length) parts.push(`immune to ${immune.join(', ')}`)
+    parts.push(`${result.damageReachingHealth} reached health`)
+    return parts.join('; ') + '.'
+  }
+
+  async #postHealthCard(message: string, snapshot: Record<string, any>, options: DamageOptions = {}, undo: ActorUndo[] = []) {
+    if (options.chat === false) return { message, snapshot }
+    const content = await foundry.applications.handlebars.renderTemplate(
+      'systems/crawlspace/templates/chat/health-change.hbs',
+      { message, source: options.source ?? '' },
+    )
+    await ChatMessage.create({
+      content,
+      speaker: ChatMessage.getSpeaker({ actor: this }),
+      flags: { crawlspace: { kind: 'healthChange', actorUuid: this.uuid, snapshot, undo } },
+    })
+    return { message, snapshot }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  Debuffs                                                            */
+  /* ------------------------------------------------------------------ */
+
+  /** Add (or stack) a standard debuff by status id. Immunities are respected. */
+  async addDebuff(statusId: string, stacks = 1) {
+    const definition = debuffById(statusId)
+    if (!definition) return
+    const immune = this.system.traits?.conditionImmunities
+    if (immune && [...immune].some((name: string) => name.toLowerCase() === definition.name.toLowerCase())) {
+      await announceImmunity(this, definition.name)
+      return
+    }
+    const existing = this.effects.find((effect: any) => effect.active && effect.statuses.has(statusId))
+    if (existing && definition.stackable)
+      return existing.update({ 'system.stacks': (Number(existing.system.stacks) || 1) + stacks })
+    if (existing) return existing
+    const created: any = await this.toggleStatusEffect(statusId, { active: true })
+    // A new stackable debuff starts with all the stacks asked for (Apply Condition: Poisoned, 3 stacks).
+    if (definition.stackable && stacks > 1 && created?.update) await created.update({ 'system.stacks': stacks })
+    return created
+  }
+}

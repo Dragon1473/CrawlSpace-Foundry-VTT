@@ -1,0 +1,121 @@
+{
+  "_id": "HDe5bZvB1HZrVHaZ",
+  "name": "Static Jab",
+  "type": "spell",
+  "img": "icons/magic/lightning/bolt-strike-blue.webp",
+  "system": {
+    "description": "<p>Spell attack against Evade. AI Favor 2. Must be in your hotlist to cast in combat.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add 1d2 base damage. May inflict Stunned instead of damage. Damage 2d2 + INT.</li><li><strong>Rank 10:</strong> Add 1d2 base damage. At the end of the round, deal one additional Rank damage die of Electric damage. Damage 3d2 + INT.</li><li><strong>Rank 15:</strong> Add 1d2 base damage. When cast at melee range, multiply total damage by 5. Damage 4d2 + INT.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Attack",
+    "cooldown": "",
+    "marked": false,
+    "killingBlowStacking": false,
+    "killingBlowStacks": 0,
+    "killingBlowAt": null,
+    "killingBlowGameClock": null,
+    "killingBlowFloor": "",
+    "isAttack": false,
+    "isUnarmed": false,
+    "damage": {
+      "formula": "1d2+INT",
+      "types": [
+        "Electric"
+      ],
+      "armorPiercing": false,
+      "magic": true,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add 1d2 base damage. May inflict Stunned instead of damage.",
+      "rank10": "Add 1d2 base damage. At the end of the round, deal one additional Rank damage die of Electric damage.",
+      "rank15": "Add 1d2 base damage. When cast at melee range, multiply total damage by 5.",
+      "rank5Damage": "2d2+INT",
+      "rank10Damage": "3d2+INT",
+      "rank15Damage": "4d2+INT"
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 181,
+      "book": "",
+      "pages": ""
+    },
+    "mana": "2",
+    "range": "30 feet",
+    "duration": "",
+    "usage": "learned"
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-181",
+      "contentType": "spell",
+      "data": {
+        "mod": "",
+        "mana": "2",
+        "name": "Static Jab",
+        "stat": "INT",
+        "notes": "",
+        "range": "30 feet",
+        "rank5": "Add 1d2 base damage. May inflict Stunned instead of damage.",
+        "rank10": "Add 1d2 base damage. At the end of the round, deal one additional Rank damage die of Electric damage.",
+        "rank15": "Add 1d2 base damage. When cast at melee range, multiply total damage by 5.",
+        "details": "Spell attack against Evade. AI Favor 2. Must be in your hotlist to cast in combat.",
+        "checkType": "Attack",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "combat:Static Jab",
+        "damageTypes": [
+          "Electric"
+        ],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "builderCombat": {
+          "kind": "spell",
+          "name": "Static Jab",
+          "skill": "Static Jab",
+          "homebrew": true
+        },
+        "combatRelated": false,
+        "damageFormula": "1d2+INT",
+        "isAttackSpell": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "2d2+INT",
+        "rank10DamageFormula": "3d2+INT",
+        "rank15DamageFormula": "4d2+INT",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!HDe5bZvB1HZrVHaZ"
+}

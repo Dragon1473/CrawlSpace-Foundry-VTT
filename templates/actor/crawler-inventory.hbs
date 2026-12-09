@@ -1,0 +1,32 @@
+<section class="tab inventory {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  <div class="inventory-top">
+    <button type="button" class="open-doll" data-action="openPaperDoll" data-tooltip="{{localize 'CRAWLSPACE.Doll.OpenHint'}}"><i class="fa-solid fa-person"></i> {{localize "CRAWLSPACE.Doll.Open"}}</button>
+    <button type="button" class="open-crafting" data-action="openCrafting" data-tooltip="{{localize 'CRAWLSPACE.Craft.OpenHint'}}"><i class="fa-solid fa-hammer"></i> {{localize "CRAWLSPACE.Craft.Open"}}</button>
+    {{#if editable}}<button type="button" class="open-hotlist" data-action="configureHotlist" data-tooltip="{{localize 'CRAWLSPACE.Hotlist.ConfigureHint'}}"><i class="fa-solid fa-bolt"></i> {{localize "CRAWLSPACE.Section.Hotlist"}}</button>{{/if}}
+    <label class="gold"><i class="fa-solid fa-coins"></i> {{localize "CRAWLSPACE.Crawler.Gold"}} <input type="number" name="system.details.gold" value="{{systemSource.details.gold}}" min="0"></label>
+    {{#if valueSort}}<button type="button" class="value-sort {{#if valueSorted}}active{{/if}}" data-action="toggleValueSort" aria-pressed="{{#if valueSorted}}true{{else}}false{{/if}}" data-tooltip="{{localize 'CRAWLSPACE.Value.SortHint'}}"><i class="fa-solid fa-arrow-down-wide-short"></i> {{localize "CRAWLSPACE.Value.Sort"}}</button>{{/if}}
+    <span class="loot-box-count" data-tooltip="{{#if lootBoxes.count}}{{lootBoxes.names}}{{else}}{{localize 'CRAWLSPACE.Loot.NoPending'}}{{/if}}"><i class="fa-solid fa-gift"></i> {{localize "CRAWLSPACE.Loot.Pending" count=lootBoxes.count}}</span>
+  </div>
+  {{> "systems/crawlspace/templates/actor/filter-bar.hbs" table="inventory" categories=categories stats=false checks=false}}
+  <div class="inventory-sections" data-filter-scope="inventory">
+    {{#each inventorySections as |section|}}
+    <section class="crawl-table inventory-table" data-filter-section>
+      <div class="table-head">
+        <span></span>
+        <span>{{section.label}}</span>
+        <span>{{localize "CRAWLSPACE.Item.Quantity"}}</span>
+        <span class="head-controls">
+          {{#if @root.editable}}
+          <a data-action="configureHotlist" data-tooltip="{{localize 'CRAWLSPACE.Hotlist.ConfigureHint'}}"><i class="fa-solid fa-bolt"></i></a>
+          <a data-action="createItem" data-type="{{section.createType}}" data-tooltip="{{localize 'CRAWLSPACE.Item.Create'}}"><i class="fa-solid fa-plus"></i></a>
+          {{crawlBrowse tab=section.browse.tab filter=section.browse.filter}}
+          {{/if}}
+        </span>
+      </div>
+      <ol class="table-rows">
+        {{#each section.items as |item|}}{{> "systems/crawlspace/templates/actor/item-row.hbs" item=item mode="inventory"}}{{else}}<li class="empty">—</li>{{/each}}
+      </ol>
+    </section>
+    {{/each}}
+  </div>
+</section>

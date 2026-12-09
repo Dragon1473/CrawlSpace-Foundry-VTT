@@ -1,0 +1,107 @@
+{
+  "_id": "VJibBvSb9jEmPXoN",
+  "name": "Read the Tell",
+  "type": "skill",
+  "img": "icons/magic/perception/orb-crystal-ball-scrying.webp",
+  "system": {
+    "description": "<p>You listen for the awkward pause that a polished story cannot quite conceal.</p><p>Detect deception, opposed by CHA. Disadvantage against Silver Bluff.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Ignore the additional effects of a Major Fail.</li><li><strong>Rank 10:</strong> A failed check still reveals no lie, but ignore Critical Fail effects.</li><li><strong>Rank 15:</strong> May detect lies in text or audio without seeing the speaker.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Cha-Opposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Ignore the additional effects of a Major Fail.",
+      "rank10": "A failed check still reveals no lie, but ignore Critical Fail effects.",
+      "rank15": "May detect lies in text or audio without seeing the speaker.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 211,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-211",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Read the Tell",
+        "stat": "INT",
+        "notes": "",
+        "rank5": "Ignore the additional effects of a Major Fail.",
+        "rank10": "A failed check still reveals no lie, but ignore Critical Fail effects.",
+        "rank15": "May detect lies in text or audio without seeing the speaker.",
+        "details": "You listen for the awkward pause that a polished story cannot quite conceal.\n\nDetect deception, opposed by CHA. Disadvantage against Silver Bluff.",
+        "effects": [],
+        "checkType": "Cha-Opposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Read the Tell",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!VJibBvSb9jEmPXoN"
+}

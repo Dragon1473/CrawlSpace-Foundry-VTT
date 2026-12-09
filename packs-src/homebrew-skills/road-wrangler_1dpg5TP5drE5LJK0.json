@@ -1,0 +1,107 @@
+{
+  "_id": "1dpg5TP5drE5LJK0",
+  "name": "Road Wrangler",
+  "type": "skill",
+  "img": "icons/environment/vehicles/car-automobile-classic.webp",
+  "system": {
+    "description": "<p>You feel a vehicle’s limits through the wheel and keep it moving inside them.</p><p>Drive a vehicle. Attacks while driving have Disadvantage.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Remove the attack Disadvantage from driving.</li><li><strong>Rank 10:</strong> Your vehicle gains +5 feet of Move; Evade attacks against it with Advantage.</li><li><strong>Rank 15:</strong> Your vehicle gains another +5 feet of Move; check with Advantage for extreme stunts.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Remove the attack Disadvantage from driving.",
+      "rank10": "Your vehicle gains +5 feet of Move; Evade attacks against it with Advantage.",
+      "rank15": "Your vehicle gains another +5 feet of Move; check with Advantage for extreme stunts.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 213,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-213",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Road Wrangler",
+        "stat": "DEX",
+        "notes": "",
+        "rank5": "Remove the attack Disadvantage from driving.",
+        "rank10": "Your vehicle gains +5 feet of Move; Evade attacks against it with Advantage.",
+        "rank15": "Your vehicle gains another +5 feet of Move; check with Advantage for extreme stunts.",
+        "details": "You feel a vehicle’s limits through the wheel and keep it moving inside them.\n\nDrive a vehicle. Attacks while driving have Disadvantage.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Road Wrangler",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!1dpg5TP5drE5LJK0"
+}

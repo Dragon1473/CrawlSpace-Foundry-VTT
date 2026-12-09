@@ -1,0 +1,151 @@
+{
+  "_id": "UQ979FEq8cEi7Nuu",
+  "name": "Utility Knife Training",
+  "type": "skill",
+  "img": "icons/weapons/daggers/dagger-straight-thin-black.webp",
+  "system": {
+    "description": "<p>Attack against Evade. AI Favor 1.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add 1d4 base damage. Gains armor piercing. Damage 2d4 + STR.</li><li><strong>Rank 10:</strong> Add 1d4 base damage. May throw this weapon with this skill up to Rank × 5 feet. Damage 3d4 + STR.</li><li><strong>Rank 15:</strong> Add 1d4 base damage. Attacks against a foe’s back deal double damage. Damage 4d4 + STR.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Attack",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": true,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "1d4+STR",
+      "types": [
+        "Piercing"
+      ],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add 1d4 base damage. Gains armor piercing.",
+      "rank10": "Add 1d4 base damage. May throw this weapon with this skill up to Rank × 5 feet.",
+      "rank15": "Add 1d4 base damage. Attacks against a foe’s back deal double damage.",
+      "rank5Damage": "2d4+STR",
+      "rank10Damage": "3d4+STR",
+      "rank15Damage": "4d4+STR",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 148,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [
+    {
+      "_id": "hVdTtkrZpU9Db5hg",
+      "name": "Utility Knife Training (Rank 5)",
+      "img": "icons/weapons/daggers/dagger-straight-thin-black.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "armorPiercing",
+            "type": "crawlspace.special",
+            "value": "{\"target\":\"\",\"value\":\"1\",\"damageTypes\":[],\"damageScope\":\"\",\"armorPiercing\":false}",
+            "phase": "initial"
+          }
+        ],
+        "requiredRank": 5
+      },
+      "_key": "!items.effects!UQ979FEq8cEi7Nuu.hVdTtkrZpU9Db5hg"
+    }
+  ],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-148",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Utility Knife Training",
+        "stat": "DEX",
+        "notes": "",
+        "range": "Melee",
+        "rank5": "Add 1d4 base damage. Gains armor piercing.",
+        "rank10": "Add 1d4 base damage. May throw this weapon with this skill up to Rank × 5 feet.",
+        "rank15": "Add 1d4 base damage. Attacks against a foe’s back deal double damage.",
+        "details": "Attack against Evade. AI Favor 1.",
+        "effects": [
+          {
+            "id": "starter-piercing-5",
+            "type": "armorPiercing",
+            "slots": [],
+            "value": "1",
+            "target": "",
+            "requiredRank": "5"
+          }
+        ],
+        "checkType": "Attack",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "combat:Utility Knife Training",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "builderCombat": {
+          "kind": "weapon",
+          "name": "Utility Knife",
+          "skill": "Utility Knife Training",
+          "homebrew": true
+        },
+        "combatRelated": false,
+        "damageFormula": "1d4+STR",
+        "isAttackSkill": true,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "2d4+STR",
+        "rank10DamageFormula": "3d4+STR",
+        "rank15DamageFormula": "4d4+STR",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": true,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!UQ979FEq8cEi7Nuu"
+}

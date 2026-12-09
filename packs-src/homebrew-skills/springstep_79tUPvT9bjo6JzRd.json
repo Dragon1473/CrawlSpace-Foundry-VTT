@@ -1,0 +1,107 @@
+{
+  "_id": "79tUPvT9bjo6JzRd",
+  "name": "Springstep",
+  "type": "skill",
+  "img": "icons/skills/movement/feet-winged-boots-glowing-yellow.webp",
+  "system": {
+    "description": "<p>Your animal body turns a running start into a startling leap.</p><p>Animal only. With a 10-foot running start, jump Rank × 2 feet horizontally or DEX modifier × 2 vertically.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Use × 3 for both distances.</li><li><strong>Rank 10:</strong> May leap along a non-arcing path, including straight upward.</li><li><strong>Rank 15:</strong> May stay in your leap for up to Rank seconds, resembling a glide.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Use × 3 for both distances.",
+      "rank10": "May leap along a non-arcing path, including straight upward.",
+      "rank15": "May stay in your leap for up to Rank seconds, resembling a glide.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 222,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-222",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Springstep",
+        "stat": "DEX",
+        "notes": "",
+        "rank5": "Use × 3 for both distances.",
+        "rank10": "May leap along a non-arcing path, including straight upward.",
+        "rank15": "May stay in your leap for up to Rank seconds, resembling a glide.",
+        "details": "Your animal body turns a running start into a startling leap.\n\nAnimal only. With a 10-foot running start, jump Rank × 2 feet horizontally or DEX modifier × 2 vertically.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Springstep",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!79tUPvT9bjo6JzRd"
+}

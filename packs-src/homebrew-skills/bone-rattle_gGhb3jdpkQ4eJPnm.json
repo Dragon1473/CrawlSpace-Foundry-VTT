@@ -1,0 +1,116 @@
+{
+  "_id": "gGhb3jdpkQ4eJPnm",
+  "name": "Bone Rattle",
+  "type": "skill",
+  "img": "icons/commodities/bones/bone-fragments-white.webp",
+  "system": {
+    "description": "<p>Passive damage effect for Shoulder slam: against a creature of your size, add 1d4 base damage.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add another 1d4 against creatures of your size.</li><li><strong>Rank 10:</strong> Against a target of your size, add one Rank damage die and inflict Stunned.</li><li><strong>Rank 15:</strong> Against a target of your size, add another Rank damage die and inflict Blood Trail.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Passive",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": true,
+      "skills": [
+        "Shoulder Charger"
+      ],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "1d4",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add another 1d4 against creatures of your size.",
+      "rank10": "Against a target of your size, add one Rank damage die and inflict Stunned.",
+      "rank15": "Against a target of your size, add another Rank damage die and inflict Blood Trail.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": "",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 175,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-175",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Bone Rattle",
+        "stat": "",
+        "notes": "",
+        "rank5": "Add another 1d4 against creatures of your size.",
+        "rank10": "Against a target of your size, add one Rank damage die and inflict Stunned.",
+        "rank15": "Against a target of your size, add another Rank damage die and inflict Blood Trail.",
+        "details": "Passive damage effect for Shoulder slam: against a creature of your size, add 1d4 base damage.",
+        "effects": [],
+        "checkType": "Passive",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "effect:Bone Rattle",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "1d4",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": true,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": "",
+        "isDamageEffectSkill": true,
+        "damageEffectSkills": [
+          "Shoulder Charger"
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gGhb3jdpkQ4eJPnm"
+}

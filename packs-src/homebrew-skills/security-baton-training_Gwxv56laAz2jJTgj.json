@@ -1,0 +1,104 @@
+{
+  "_id": "Gwxv56laAz2jJTgj",
+  "name": "Security Baton Training",
+  "type": "skill",
+  "img": "icons/weapons/clubs/club-baton-studded.webp",
+  "system": {
+    "description": "<p>MY EDIT</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add 1d6 base damage. Damage 2d6 + STR.</li><li><strong>Rank 10:</strong> Add 1d6 base damage. The target gains Woozy. Damage 3d6 + STR.</li><li><strong>Rank 15:</strong> Add 1d6 base damage. If the target loses at least 3 HB slots, it also gains Take Down. Damage 4d6 + STR.</li></ul>",
+    "notes": "",
+    "stat": "STR",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Attack",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": true,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "1d6+STR",
+      "types": [
+        "Bludgeoning"
+      ],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add 1d6 base damage.",
+      "rank10": "Add 1d6 base damage. The target gains Woozy.",
+      "rank15": "Add 1d6 base damage. If the target loses at least 3 HB slots, it also gains Take Down.",
+      "rank5Damage": "2d6+STR",
+      "rank10Damage": "3d6+STR",
+      "rank15Damage": "4d6+STR",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 1071,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-1071",
+      "contentType": "skill",
+      "data": {
+        "stat": "STR",
+        "range": "Melee",
+        "rank5": "Add 1d6 base damage.",
+        "rank10": "Add 1d6 base damage. The target gains Woozy.",
+        "rank15": "Add 1d6 base damage. If the target loses at least 3 HB slots, it also gains Take Down.",
+        "details": "MY EDIT",
+        "effects": [],
+        "checkType": "Attack",
+        "builderSeed": "combat:Security Baton Training",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "builderCombat": {
+          "kind": "weapon",
+          "name": "Security Baton",
+          "skill": "Security Baton Training",
+          "homebrew": true
+        },
+        "combatRelated": true,
+        "damageFormula": "1d6+STR",
+        "isAttackSkill": true,
+        "rank5DamageFormula": "2d6+STR",
+        "rank10DamageFormula": "3d6+STR",
+        "rank15DamageFormula": "4d6+STR"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Gwxv56laAz2jJTgj"
+}

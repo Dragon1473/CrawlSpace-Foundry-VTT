@@ -1,0 +1,114 @@
+{
+  "_id": "bXlpdPwejn48fFlD",
+  "name": "Raking Talons",
+  "type": "skill",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>You twist into a sharp raking strike with the claws your body provides.</p><p>Melee attack against Evade.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add 1d6 base damage. Damage 1d6.</li><li><strong>Rank 10:</strong> Add 1d6 base damage. Damage 3d6 + STR.</li><li><strong>Rank 15:</strong> Add 1d6 base damage; the target gains Blood Trail. Damage 4d6 + STR.</li></ul>",
+    "notes": "",
+    "stat": "STR",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Attack",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": true,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "1d6+STR",
+      "types": [
+        "Slashing"
+      ],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add 1d6 base damage.",
+      "rank10": "Add 1d6 base damage.",
+      "rank15": "Add 1d6 base damage; the target gains Blood Trail.",
+      "rank5Damage": "1d6",
+      "rank10Damage": "3d6+STR",
+      "rank15Damage": "4d6+STR",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 220,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-220",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Raking Talons",
+        "stat": "STR",
+        "notes": "",
+        "rank5": "Add 1d6 base damage.",
+        "rank10": "Add 1d6 base damage.",
+        "rank15": "Add 1d6 base damage; the target gains Blood Trail.",
+        "details": "You twist into a sharp raking strike with the claws your body provides.\n\nMelee attack against Evade.",
+        "effects": [],
+        "checkType": "Attack",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Raking Talons",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": true,
+        "damageFormula": "1d6+STR",
+        "isAttackSkill": true,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "1d6",
+        "rank10DamageFormula": "3d6+STR",
+        "rank15DamageFormula": "4d6+STR",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bXlpdPwejn48fFlD"
+}

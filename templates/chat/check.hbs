@@ -1,0 +1,24 @@
+<div class="crawl-card check">
+  <h4 class="card-title">{{label}}{{#if mode}} <span class="roll-mode">{{mode}}</span>{{/if}}</h4>
+  {{#if flavor}}<p class="card-flavor">{{flavor}}</p>{{/if}}
+  {{#if outcome}}
+  <p class="outcome {{#if success}}success{{else}}failure{{/if}}">{{outcome}}{{#if difficulty}} <small>(DC {{difficulty}})</small>{{/if}}</p>
+  {{/if}}
+  {{#if opposedStat}}
+  {{#if targets.length}}
+  <ul class="attack-targets opposed-targets">
+    {{#each targets}}
+    <li class="{{#if success}}success{{else}}failure{{/if}}">
+      <span class="target-name">{{name}}</span>
+      <span class="target-evade">{{localize "CRAWLSPACE.Roll.OpposedDc" stat=../opposedStat dc=difficulty}}</span>
+      <span class="outcome">{{outcome}}</span>
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="hint">{{localize "CRAWLSPACE.Roll.OpposedNoTargets" stat=opposedStat}}</p>
+  {{/if}}
+  {{/if}}
+  {{#if details}}<div class="card-details">{{{details}}}</div>{{/if}}
+  {{#if repair}}<div class="card-buttons"><button type="button" data-crawl-action="repair-item"><i class="fa-solid fa-hammer"></i> {{localize "CRAWLSPACE.Repair.Button"}}</button></div>{{/if}}
+</div>

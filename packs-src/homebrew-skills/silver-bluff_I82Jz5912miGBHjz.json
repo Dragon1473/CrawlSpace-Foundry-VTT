@@ -1,0 +1,107 @@
+{
+  "_id": "I82Jz5912miGBHjz",
+  "name": "Silver Bluff",
+  "type": "skill",
+  "img": "icons/commodities/treasure/mask-jeweled-gold.webp",
+  "system": {
+    "description": "<p>A convincing delivery can make a flimsy story sound perfectly ordinary.</p><p>Lie or misdirect, opposed by INT. Disadvantage against Read the Tell.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Can apply this skill to gambling.</li><li><strong>Rank 10:</strong> May use this skill to forge documents.</li><li><strong>Rank 15:</strong> On a failed check, may take one Action before opponents react.</li></ul>",
+    "notes": "",
+    "stat": "CHA",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Int-Opposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Can apply this skill to gambling.",
+      "rank10": "May use this skill to forge documents.",
+      "rank15": "On a failed check, may take one Action before opponents react.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 193,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-193",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Silver Bluff",
+        "stat": "CHA",
+        "notes": "",
+        "rank5": "Can apply this skill to gambling.",
+        "rank10": "May use this skill to forge documents.",
+        "rank15": "On a failed check, may take one Action before opponents react.",
+        "details": "A convincing delivery can make a flimsy story sound perfectly ordinary.\n\nLie or misdirect, opposed by INT. Disadvantage against Read the Tell.",
+        "effects": [],
+        "checkType": "Int-Opposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Silver Bluff",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!I82Jz5912miGBHjz"
+}

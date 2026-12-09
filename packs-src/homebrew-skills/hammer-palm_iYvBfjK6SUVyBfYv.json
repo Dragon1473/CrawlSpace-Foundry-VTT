@@ -1,0 +1,116 @@
+{
+  "_id": "iYvBfjK6SUVyBfYv",
+  "name": "Hammer Palm",
+  "type": "skill",
+  "img": "icons/skills/melee/unarmed-punch-fist-white.webp",
+  "system": {
+    "description": "<p>Passive damage effect for Palm Fighter: add 1d2 to base damage.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Also add one Rank damage die.</li><li><strong>Rank 10:</strong> May inflict Stunned instead of rolling damage.</li><li><strong>Rank 15:</strong> Add another Rank damage die and inflict Stunned.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Passive",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": true,
+      "skills": [
+        "Palm Fighter"
+      ],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "1d2",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Also add one Rank damage die.",
+      "rank10": "May inflict Stunned instead of rolling damage.",
+      "rank15": "Add another Rank damage die and inflict Stunned.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": "",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 171,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-171",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Hammer Palm",
+        "stat": "",
+        "notes": "",
+        "rank5": "Also add one Rank damage die.",
+        "rank10": "May inflict Stunned instead of rolling damage.",
+        "rank15": "Add another Rank damage die and inflict Stunned.",
+        "details": "Passive damage effect for Palm Fighter: add 1d2 to base damage.",
+        "effects": [],
+        "checkType": "Passive",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "effect:Hammer Palm",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "1d2",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": "",
+        "isDamageEffectSkill": true,
+        "damageEffectSkills": [
+          "Palm Fighter"
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!iYvBfjK6SUVyBfYv"
+}

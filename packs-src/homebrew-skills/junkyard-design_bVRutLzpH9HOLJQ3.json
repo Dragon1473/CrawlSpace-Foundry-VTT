@@ -1,0 +1,107 @@
+{
+  "_id": "bVRutLzpH9HOLJQ3",
+  "name": "Junkyard Design",
+  "type": "skill",
+  "img": "icons/commodities/tech/cog-gear-crank-steel.webp",
+  "system": {
+    "description": "<p>You see workable mechanisms hiding inside piles of mismatched parts.</p><p>Build mundane devices with moving parts, fluids or chemicals from junk; excludes vehicles.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Specialize in one mundane item type; gain Advantage crafting it.</li><li><strong>Rank 10:</strong> May craft your specialty with a +1 bonus-level enchantment.</li><li><strong>Rank 15:</strong> May craft your specialty with up to a +2 bonus-level enchantment, in half the time.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Specialize in one mundane item type; gain Advantage crafting it.",
+      "rank10": "May craft your specialty with a +1 bonus-level enchantment.",
+      "rank15": "May craft your specialty with up to a +2 bonus-level enchantment, in half the time.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 194,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-194",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Junkyard Design",
+        "stat": "INT",
+        "notes": "",
+        "rank5": "Specialize in one mundane item type; gain Advantage crafting it.",
+        "rank10": "May craft your specialty with a +1 bonus-level enchantment.",
+        "rank15": "May craft your specialty with up to a +2 bonus-level enchantment, in half the time.",
+        "details": "You see workable mechanisms hiding inside piles of mismatched parts.\n\nBuild mundane devices with moving parts, fluids or chemicals from junk; excludes vehicles.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Junkyard Design",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!bVRutLzpH9HOLJQ3"
+}

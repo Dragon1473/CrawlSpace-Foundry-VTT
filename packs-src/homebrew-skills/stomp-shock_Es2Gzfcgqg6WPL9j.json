@@ -1,0 +1,116 @@
+{
+  "_id": "Es2Gzfcgqg6WPL9j",
+  "name": "Stomp Shock",
+  "type": "skill",
+  "img": "icons/skills/melee/strike-hammer-destructive-orange.webp",
+  "system": {
+    "description": "<p>Passive damage effect for Heel Striker. Once per round against a target with 20% or less HB remaining, double total damage.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Usable against targets at 30% HB or less; triple total damage instead.</li><li><strong>Rank 10:</strong> Remove the once-per-round cooldown.</li><li><strong>Rank 15:</strong> Usable at 40% HB or less; multiply total damage by 4.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Passive",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": true,
+      "skills": [
+        "Heel Striker"
+      ],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Usable against targets at 30% HB or less; triple total damage instead.",
+      "rank10": "Remove the once-per-round cooldown.",
+      "rank15": "Usable at 40% HB or less; multiply total damage by 4.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": "",
+      "rank5DamageTypes": [],
+      "rank10DamageTypes": [],
+      "rank15DamageTypes": []
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 173,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-173",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Stomp Shock",
+        "stat": "",
+        "notes": "",
+        "rank5": "Usable against targets at 30% HB or less; triple total damage instead.",
+        "rank10": "Remove the once-per-round cooldown.",
+        "rank15": "Usable at 40% HB or less; multiply total damage by 4.",
+        "details": "Passive damage effect for Heel Striker. Once per round against a target with 20% or less HB remaining, double total damage.",
+        "effects": [],
+        "checkType": "Passive",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "effect:Stomp Shock",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": "",
+        "isDamageEffectSkill": true,
+        "damageEffectSkills": [
+          "Heel Striker"
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.21",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Es2Gzfcgqg6WPL9j"
+}

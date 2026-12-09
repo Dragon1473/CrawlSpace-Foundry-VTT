@@ -1,0 +1,107 @@
+{
+  "_id": "myslFhSriY6CllIS",
+  "name": "Discard Delver",
+  "type": "skill",
+  "img": "icons/environment/settlement/rubble-scrap-refuse-wood-metal.webp",
+  "system": {
+    "description": "<p>Other people throw away possibilities; you take the time to find them.</p><p>Search for an hour, once per 50-foot square, for a useful item chosen by the GM.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add one Rank die of Miscellaneous Junk.</li><li><strong>Rank 10:</strong> Search takes 30 minutes; a Critical Hit finds an extra interesting item.</li><li><strong>Rank 15:</strong> Search takes 10 minutes; an Amazing Success finds an interesting item.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add one Rank die of Miscellaneous Junk.",
+      "rank10": "Search takes 30 minutes; a Critical Hit finds an extra interesting item.",
+      "rank15": "Search takes 10 minutes; an Amazing Success finds an interesting item.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 214,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-214",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Discard Delver",
+        "stat": "INT",
+        "notes": "",
+        "rank5": "Add one Rank die of Miscellaneous Junk.",
+        "rank10": "Search takes 30 minutes; a Critical Hit finds an extra interesting item.",
+        "rank15": "Search takes 10 minutes; an Amazing Success finds an interesting item.",
+        "details": "Other people throw away possibilities; you take the time to find them.\n\nSearch for an hour, once per 50-foot square, for a useful item chosen by the GM.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Discard Delver",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!myslFhSriY6CllIS"
+}

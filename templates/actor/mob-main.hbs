@@ -1,0 +1,130 @@
+<section class="tab main {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  {{#if isFollowerSheet}}
+  <section class="crawl-table follower-skills">
+    <div class="table-head plain-head pf-bar">
+      <span class="head-name" data-tooltip="{{localize 'CRAWLSPACE.Pet.SkillsHint'}}">{{localize "CRAWLSPACE.Pet.Skills"}}</span>
+      <span class="head-controls">{{#if editable}}<a data-action="addFollowerSkill"><i class="fa-solid fa-plus"></i> {{localize "CRAWLSPACE.Pet.AddSkill"}}</a> <a class="crawl-browse" data-browse="skills" data-tooltip="{{localize 'CRAWLSPACE.Pet.SkillsFromDatabase'}}"><i class="fa-solid fa-magnifying-glass"></i></a> <a class="crawl-browse" data-browse="spells" data-tooltip="{{localize 'CRAWLSPACE.Pet.SpellsFromDatabase'}}"><i class="fa-solid fa-wand-sparkles"></i></a>{{/if}}</span>
+    </div>
+    <ol class="table-rows">
+      {{#each followerSkills as |item|}}
+      <li class="pf-strike crawl-row {{#if item.expanded}}expanded{{/if}}" data-item-id="{{item.id}}" data-uuid="{{item.uuid}}" data-expand-key="{{item.id}}">
+        <div class="strike-main">
+          <img class="strike-icon row-img" src="{{item.img}}" alt="" data-action="useItem" data-tooltip="{{localize 'CRAWLSPACE.Item.Use'}}">
+          <div class="strike-body">
+            <div class="strike-title">
+              <a class="row-name" data-action="toggleExpand">{{item.name}}</a>
+              <span class="pf-tags">
+                <span class="pf-tag" data-tooltip="{{localize 'CRAWLSPACE.Pet.RankHint'}}">{{localize "CRAWLSPACE.Pet.Rank" rank=item.rank}}</span>
+                {{#if item.types}}<span class="pf-tag">{{item.types}}</span>{{/if}}
+                {{#if item.mana}}<span class="pf-tag">{{item.mana}} {{localize "CRAWLSPACE.Stat.Mana"}}</span>{{/if}}
+              </span>
+            </div>
+            <div class="strike-buttons">
+              <button type="button" data-action="useItem">{{#if item.attack}}<i class="fa-solid fa-sword"></i> {{localize "CRAWLSPACE.Attack.Attack"}}{{else}}<i class="fa-solid fa-dice-d20"></i> {{localize "CRAWLSPACE.Item.Use"}}{{/if}}{{#if item.damageText}} · {{item.damageText}}{{/if}}</button>
+            </div>
+          </div>
+          <span class="row-controls">
+            {{#if @root.editable}}<input class="rank-override" type="number" min="0" value="{{crawlNumberOrBlank item.override}}" placeholder="{{@root.followerFloor}}" data-item-field="system.rank.override" data-tooltip="{{localize 'CRAWLSPACE.Pet.OverrideHint'}}" aria-label="{{localize 'CRAWLSPACE.Pet.Override'}}">{{/if}}
+            <a data-action="editItem" data-tooltip="{{localize 'CRAWLSPACE.Item.Edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+            {{#if @root.editable}}<a data-action="deleteItem" data-tooltip="{{localize 'CRAWLSPACE.Item.Delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+          </span>
+        </div>
+        <div class="row-details">
+          {{#if item.upgrades.length}}<ul class="row-upgrades">{{#each item.upgrades}}<li><b>{{label}}:</b> {{text}}</li>{{/each}}</ul>{{/if}}
+          <div class="row-description">{{{item.details}}}</div>
+        </div>
+      </li>
+      {{else}}<li class="empty">{{localize "CRAWLSPACE.Pet.NoSkills"}}</li>{{/each}}
+    </ol>
+  </section>
+  {{/if}}
+
+  {{#if showAttacks}}
+  <section class="crawl-table">
+    <div class="table-head plain-head pf-bar">
+      <span class="head-name">{{localize "CRAWLSPACE.Section.Attacks"}}</span>
+      <span class="head-controls">{{#if (and editable canAddAttack)}}<a data-action="addAttack"><i class="fa-solid fa-plus"></i> {{localize "CRAWLSPACE.Attack.Add"}}</a>{{/if}}</span>
+    </div>
+    <ol class="table-rows">
+      {{#each attacks as |attack|}}
+      <li class="pf-strike {{#if attack.expanded}}expanded{{/if}}" data-attack-index="{{attack.index}}" data-expand-key="{{attack.expandKey}}">
+        <div class="strike-main">
+          <i class="strike-icon fa-solid {{#if attack.ranged}}fa-bow-arrow{{else}}fa-sword{{/if}}"></i>
+          <div class="strike-body">
+            <div class="strike-title">
+              <a class="row-name" data-action="toggleExpand">{{attack.name}}</a>
+              {{#if attack.tags.length}}<span class="pf-tags">{{#each attack.tags}}<span class="pf-tag">{{this}}</span>{{/each}}</span>{{/if}}
+            </div>
+            <div class="strike-buttons">
+              <button type="button" class="strike-attack" data-action="mobAttack" data-tooltip="{{localize 'CRAWLSPACE.Mob.ToHit'}} {{attack.toHit}}">{{localize "CRAWLSPACE.Attack.Attack"}} {{attack.toHitSigned}}</button>
+              <button type="button" data-action="mobDamage" data-tier="normal" data-tooltip="{{attack.types}}"><i class="fa-solid fa-burst"></i> {{#if attack.damageText}}{{attack.damageText}}{{else}}{{localize "CRAWLSPACE.Attack.Damage"}}{{/if}}</button>
+              <button type="button" data-action="mobDamage" data-tier="critical"><i class="fa-solid fa-star"></i> {{localize "CRAWLSPACE.Attack.Critical"}}</button>
+            </div>
+          </div>
+          {{#if @root.editable}}
+          <span class="row-controls">
+            <a data-action="editAttack" data-tooltip="{{localize 'CRAWLSPACE.Attack.Edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a data-action="deleteAttack" data-tooltip="{{localize 'CRAWLSPACE.Attack.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+          </span>
+          {{/if}}
+        </div>
+        <div class="row-details">
+          {{#if attack.failedDebuff}}<p><b>{{localize "CRAWLSPACE.Mob.FailedDebuff"}}:</b> {{attack.failedDebuff}}</p>{{/if}}
+          {{#if attack.publishedToHit}}<p><b>{{localize "CRAWLSPACE.Mob.PublishedToHit"}}:</b> {{attack.publishedToHit}}</p>{{/if}}
+          <div class="row-description">{{{attack.notesHtml}}}</div>
+        </div>
+      </li>
+      {{else}}<li class="empty">—</li>{{/each}}
+    </ol>
+  </section>
+  {{/if}}
+
+  {{#if isFollowerSheet}}
+  <section class="crawl-table">
+    <div class="table-head plain-head pf-bar">
+      <span class="head-name" data-tooltip="{{localize 'CRAWLSPACE.Pet.AbilitiesHint'}}">{{localize "CRAWLSPACE.Pet.Abilities"}}</span>
+      <span class="head-controls">{{#if editable}}<a data-action="createItem" data-type="ability" data-category="petSpecial"><i class="fa-solid fa-plus"></i></a> <a class="crawl-browse" data-browse="abilities" data-browse-filter="type:ability;category:petRole,petSpecial,petMature,mountUpgrade" data-tooltip="{{localize 'CRAWLSPACE.Pet.AbilitiesFromDatabase'}}"><i class="fa-solid fa-magnifying-glass"></i></a>{{/if}}</span>
+    </div>
+    <ol class="table-rows">
+      {{#each abilityItems as |item|}}{{> "systems/crawlspace/templates/actor/item-row.hbs" item=item mode="plain"}}{{else}}<li class="empty">{{localize "CRAWLSPACE.Pet.NoAbilities"}}</li>{{/each}}
+    </ol>
+  </section>
+  {{/if}}
+
+  {{#if (or abilities.length (not isFollowerSheet))}}
+  <section class="crawl-table">
+    <div class="table-head plain-head pf-bar">
+      <span class="head-name">{{localize "CRAWLSPACE.Mob.Abilities"}}</span>
+      <span class="head-controls">{{#if editable}}<a data-action="addAbility"><i class="fa-solid fa-plus"></i> {{localize "CRAWLSPACE.Mob.AddAbility"}}</a>{{/if}}</span>
+    </div>
+    <ol class="table-rows">
+      {{#each abilities as |ability|}}
+      <li class="crawl-row {{#if ability.expanded}}expanded{{/if}}" data-ability-index="{{ability.index}}" data-expand-key="{{ability.expandKey}}">
+        <div class="row-main">
+          <i class="row-icon fa-solid fa-star"></i>
+          <a class="row-name" data-action="toggleExpand">{{ability.name}}</a>
+          <span class="row-controls">
+            <a data-action="abilityToChat" data-tooltip="{{localize 'CRAWLSPACE.Item.ToChat'}}"><i class="fa-solid fa-comment"></i></a>
+            {{#if @root.editable}}
+            <a data-action="editAbility" data-tooltip="{{localize 'CRAWLSPACE.Item.Edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+            <a data-action="deleteAbility" data-tooltip="{{localize 'CRAWLSPACE.Item.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </span>
+        </div>
+        <div class="row-details"><div class="row-description">{{{ability.descriptionHtml}}}</div></div>
+      </li>
+      {{else}}<li class="empty">—</li>{{/each}}
+    </ol>
+  </section>
+  {{/if}}
+
+  <section class="crawl-table">
+    <div class="table-head plain-head pf-bar">
+      <span class="head-name">{{localize "CRAWLSPACE.Mob.Items"}}</span>
+      <span class="head-controls">{{#if editable}}<a data-action="createItem" data-type="loot"><i class="fa-solid fa-plus"></i></a> {{crawlBrowse tab="items"}}{{/if}}</span>
+    </div>
+    <ol class="table-rows">
+      {{#each items as |item|}}{{> "systems/crawlspace/templates/actor/item-row.hbs" item=item mode="plain"}}{{else}}<li class="empty">—</li>{{/each}}
+    </ol>
+  </section>
+</section>

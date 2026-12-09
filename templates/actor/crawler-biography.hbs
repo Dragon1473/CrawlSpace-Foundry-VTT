@@ -1,0 +1,13 @@
+<section class="tab biography {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+  {{#if achievementSection}}{{> "systems/crawlspace/templates/actor/feature-section.hbs" section=achievementSection editable=editable}}{{/if}}
+  <h3>{{localize "CRAWLSPACE.Crawler.Biography"}}</h3>
+  {{#if editable}}<prose-mirror name="system.biography" value="{{systemSource.biography}}" toggled>{{{enriched.biography}}}</prose-mirror>{{else}}{{{enriched.biography}}}{{/if}}
+  <h3>{{localize "CRAWLSPACE.Crawler.PastTrauma"}}</h3>
+  {{#if editable}}<prose-mirror name="system.journal.pastTrauma" value="{{systemSource.journal.pastTrauma}}" toggled>{{{enriched.pastTrauma}}}</prose-mirror>{{else}}{{{enriched.pastTrauma}}}{{/if}}
+  <h3>{{localize "CRAWLSPACE.Crawler.LooseEnds"}}</h3>
+  {{#if editable}}<prose-mirror name="system.journal.looseEnds" value="{{systemSource.journal.looseEnds}}" toggled>{{{enriched.looseEnds}}}</prose-mirror>{{else}}{{{enriched.looseEnds}}}{{/if}}
+  <h3>{{localize "CRAWLSPACE.Crawler.Regrets"}}</h3>
+  {{#if editable}}<prose-mirror name="system.journal.regrets" value="{{systemSource.journal.regrets}}" toggled>{{{enriched.regrets}}}</prose-mirror>{{else}}{{{enriched.regrets}}}{{/if}}
+  <h3>{{localize "CRAWLSPACE.Crawler.Notes"}}</h3>
+  {{#if editable}}<prose-mirror name="system.notes" value="{{systemSource.notes}}" toggled>{{{enriched.notes}}}</prose-mirror>{{else}}{{{enriched.notes}}}{{/if}}
+</section>

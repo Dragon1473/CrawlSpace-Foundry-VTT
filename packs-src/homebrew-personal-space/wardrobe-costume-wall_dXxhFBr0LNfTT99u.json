@@ -1,0 +1,66 @@
+{
+  "_id": "dXxhFBr0LNfTT99u",
+  "name": "Wardrobe & Costume Wall",
+  "type": "spaceUpgrade",
+  "img": "icons/svg/house.svg",
+  "system": {
+    "description": "<p>Once a session, Advantage on one Good First Impression or Performance check where clothing or presentation really matters; the player says how. No armor or magic.</p><p class=\"crawl-credit\"><em>Personal Space system and tables by TallJustin (Crawler #7641; Discord: justinthegiant2).</em></p>",
+    "notes": "",
+    "kind": "upgrade",
+    "category": "Social",
+    "tier": 1,
+    "floor": 4,
+    "price": 50000,
+    "status": "homebrew",
+    "footprint": "Module (2 units)",
+    "spaceLevel": 0,
+    "owner": "",
+    "installed": true,
+    "attachedTo": "",
+    "summary": "Once a session, Advantage on a check where the outfit matters.",
+    "rest": {
+      "longRestHours": null,
+      "goodSleepHours": 0,
+      "shortRestSlots": 0
+    },
+    "training": {
+      "hours": 0,
+      "skills": "any",
+      "maxRank": 0,
+      "slots": 1,
+      "names": ""
+    },
+    "use": {
+      "kind": "",
+      "statBonus": 0,
+      "restSlots": 0,
+      "hours": 0,
+      "advantage": ""
+    },
+    "craft": {
+      "speed": 0,
+      "batchHalf": false,
+      "tierBoost": 0,
+      "reroll": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "catalogRef": "HB-012"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.8.46",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!dXxhFBr0LNfTT99u",
+  "folder": "Oyd7R3n3iQdfJD8E"
+}

@@ -1,0 +1,46 @@
+<div class="crawl-sheet-body effect-body">
+  <header class="pf-header">
+    <img class="pf-portrait" src="{{effect.img}}" alt="" data-action="editImage" data-edit="img">
+    <input class="pf-name" type="text" name="name" value="{{source.name}}">
+    <div class="pf-type">
+      <span>{{localize "CRAWLSPACE.Effect.Effect"}}</span>
+      <a class="effect-toggle {{#unless effect.disabled}}on{{/unless}}" data-action="toggleDisabled" data-tooltip="{{localize (ifThen effect.disabled 'CRAWLSPACE.Effect.Enable' 'CRAWLSPACE.Effect.Disable')}}">
+        <i class="fa-solid {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
+      </a>
+    </div>
+  </header>
+
+  <div class="pf-columns">
+    <aside class="pf-summary">
+      <label><span>{{localize "CRAWLSPACE.Effect.Kind"}}</span><select name="system.conditionType">{{selectOptions conditionChoices selected=systemSource.conditionType localize=true}}</select></label>
+      <label><span>{{localize "CRAWLSPACE.Effect.Stacks"}}</span><input type="number" name="system.stacks" value="{{systemSource.stacks}}" min="1"></label>
+      <label><span>{{localize "CRAWLSPACE.Effect.MaxStacks"}}</span><input type="number" name="system.maxStacks" value="{{crawlNumberOrBlank systemSource.maxStacks}}" placeholder="—"></label>
+      <label><span>{{localize "CRAWLSPACE.Effect.Duration"}}</span><span class="time-input"><input type="text" name="system.durationText" value="{{systemSource.durationText}}"><a class="time-picker" data-time-picker="effect" data-tooltip="{{localize 'CRAWLSPACE.Time.PickDuration'}}"><i class="fa-solid fa-clock"></i></a></span></label>
+      <label><span>{{localize "CRAWLSPACE.Effect.RequiredRank"}}</span><input type="number" name="system.requiredRank" value="{{crawlNumberOrBlank systemSource.requiredRank}}" placeholder="—"></label>
+      <label><span>{{localize "CRAWLSPACE.Effect.CastRank"}}</span><input type="number" name="system.rank" value="{{crawlNumberOrBlank systemSource.rank}}" placeholder="—"></label>
+      {{#if onItem}}
+      <label class="check"><input type="checkbox" name="transfer" {{checked source.transfer}}> {{localize "CRAWLSPACE.Effect.Transfer"}}</label>
+      {{/if}}
+      {{#if benefit}}
+      <label data-tooltip="{{localize 'CRAWLSPACE.Build.BenefitHint'}}"><span>{{localize "CRAWLSPACE.Build.Benefit"}}</span><select name="flags.crawlspace.benefit">{{selectOptions benefit.benefits selected=benefit.current}}</select></label>
+      <label data-tooltip="{{localize 'CRAWLSPACE.Build.ChoiceHint'}}"><span>{{localize "CRAWLSPACE.Build.Choice"}}</span><select name="flags.crawlspace.choice.kind">{{selectOptions benefit.kinds selected=benefit.choice.kind}}</select></label>
+      {{#if benefit.choice.kind}}
+      <label data-tooltip="{{localize 'CRAWLSPACE.Build.ChoiceFilterHint'}}"><span>{{localize "CRAWLSPACE.Build.ChoiceFilter"}}</span><input type="text" name="flags.crawlspace.choice.filter" value="{{benefit.choice.filter}}"></label>
+      <label data-tooltip="{{localize 'CRAWLSPACE.Build.ChoiceOptionsHint'}}"><span>{{localize "CRAWLSPACE.Build.ChoiceOptions"}}</span><input type="text" name="flags.crawlspace.choice.options" value="{{benefit.choice.options}}"></label>
+      <label><span>{{localize "CRAWLSPACE.Build.ChoiceCount"}}</span><input type="number" name="flags.crawlspace.choice.count" value="{{benefit.choice.count}}" min="1"></label>
+      <label><span>{{localize "CRAWLSPACE.Build.ChoicePrompt"}}</span><input type="text" name="flags.crawlspace.choice.prompt" value="{{benefit.choice.prompt}}"></label>
+      {{/if}}
+      {{/if}}
+    </aside>
+
+    <div class="pf-main">
+      {{#if shieldLeft}}<p class="hint shield-left"><i class="fa-solid fa-shield-halved"></i> {{shieldLeft}}</p>{{/if}}
+      {{> "systems/crawlspace/templates/sheets/ids.hbs" ids=ids}}
+      <h3 class="pf-section">{{localize "CRAWLSPACE.Item.Description"}}</h3>
+      {{#if editable}}<prose-mirror name="description" value="{{source.description}}" toggled>{{{enrichedDescription}}}</prose-mirror>{{else}}{{{enrichedDescription}}}{{/if}}
+    </div>
+  </div>
+
+  <h3 class="pf-section">{{localize "CRAWLSPACE.Rules.Title"}}</h3>
+  {{> "systems/crawlspace/templates/effects/rules.hbs" effectId=effect.id rules=rules ruleTypes=ruleTypes editable=editable datalists=datalists}}
+</div>

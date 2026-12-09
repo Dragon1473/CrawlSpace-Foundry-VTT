@@ -1,0 +1,107 @@
+{
+  "_id": "kcevD1Y9SqhlvVhn",
+  "name": "Light Fingers",
+  "type": "skill",
+  "img": "icons/skills/social/theft-pickpocket-bribery-brown.webp",
+  "system": {
+    "description": "<p>Your hands finish their work while attention is still somewhere else.</p><p>Opposed by INT. Conceal or manipulate hand-sized objects, excluding other inventories or hotlists. Disadvantage against an observer with a higher Sharp Senses Rank.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> May pick NPC and Mob pockets.</li><li><strong>Rank 10:</strong> May plant an item on a target with pockets or similar storage.</li><li><strong>Rank 15:</strong> May manipulate objects up to half your size, rounded down.</li></ul>",
+    "notes": "",
+    "stat": "DEX",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Int-Opposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "May pick NPC and Mob pockets.",
+      "rank10": "May plant an item on a target with pockets or similar storage.",
+      "rank15": "May manipulate objects up to half your size, rounded down.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 210,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-210",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Light Fingers",
+        "stat": "DEX",
+        "notes": "",
+        "rank5": "May pick NPC and Mob pockets.",
+        "rank10": "May plant an item on a target with pockets or similar storage.",
+        "rank15": "May manipulate objects up to half your size, rounded down.",
+        "details": "Your hands finish their work while attention is still somewhere else.\n\nOpposed by INT. Conceal or manipulate hand-sized objects, excluding other inventories or hotlists. Disadvantage against an observer with a higher Sharp Senses Rank.",
+        "effects": [],
+        "checkType": "Int-Opposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Light Fingers",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!kcevD1Y9SqhlvVhn"
+}

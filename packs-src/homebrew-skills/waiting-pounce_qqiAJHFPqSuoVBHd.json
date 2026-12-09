@@ -1,0 +1,107 @@
+{
+  "_id": "qqiAJHFPqSuoVBHd",
+  "name": "Waiting Pounce",
+  "type": "skill",
+  "img": "icons/skills/melee/strike-dagger-skull-white.webp",
+  "system": {
+    "description": "<p>You choose the right approach and the right moment to become a threat.</p><p>Approach a mob unseen to gain an action before surprise; attack with Advantage.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Add one Rank damage die.</li><li><strong>Rank 10:</strong> Other party crawlers using this skill untrained no longer suffer Disadvantage.</li><li><strong>Rank 15:</strong> Gain a second surprise Action, which cannot be an attack.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Int-Opposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Add one Rank damage die.",
+      "rank10": "Other party crawlers using this skill untrained no longer suffer Disadvantage.",
+      "rank15": "Gain a second surprise Action, which cannot be an attack.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 221,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-221",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Waiting Pounce",
+        "stat": "INT",
+        "notes": "",
+        "rank5": "Add one Rank damage die.",
+        "rank10": "Other party crawlers using this skill untrained no longer suffer Disadvantage.",
+        "rank15": "Gain a second surprise Action, which cannot be an attack.",
+        "details": "You choose the right approach and the right moment to become a threat.\n\nApproach a mob unseen to gain an action before surprise; attack with Advantage.",
+        "effects": [],
+        "checkType": "Int-Opposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Waiting Pounce",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": true,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!qqiAJHFPqSuoVBHd"
+}

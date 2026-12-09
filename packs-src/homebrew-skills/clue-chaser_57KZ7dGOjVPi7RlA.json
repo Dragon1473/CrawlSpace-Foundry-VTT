@@ -1,0 +1,107 @@
+{
+  "_id": "57KZ7dGOjVPi7RlA",
+  "name": "Clue Chaser",
+  "type": "skill",
+  "img": "icons/magic/perception/eye-ringed-green.webp",
+  "system": {
+    "description": "<p>You connect the overlooked details until an explanation begins to take shape.</p><p>Search ten minutes, or use a Look for Clues Action, to discover a clue.</p><h3 class=\"rank-upgrades\">Rank upgrades</h3><ul class=\"rank-upgrades\"><li><strong>Rank 5:</strong> Gain Advantage in familiar areas.</li><li><strong>Rank 10:</strong> An investigation attempt takes 5 minutes.</li><li><strong>Rank 15:</strong> Check with Advantage when you know the people involved.</li></ul>",
+    "notes": "",
+    "stat": "INT",
+    "rank": {
+      "value": 0,
+      "override": null,
+      "modOverride": null
+    },
+    "checkType": "Unopposed",
+    "cooldown": "",
+    "marked": false,
+    "isAttack": false,
+    "isUnarmed": false,
+    "damageEffect": {
+      "enabled": false,
+      "skills": [],
+      "addRank": null,
+      "mode": ""
+    },
+    "damage": {
+      "formula": "",
+      "types": [],
+      "armorPiercing": false,
+      "magic": false,
+      "area": false
+    },
+    "healing": {
+      "formula": "",
+      "rank5": "",
+      "rank10": "",
+      "rank15": ""
+    },
+    "upgrades": {
+      "rank5": "Gain Advantage in familiar areas.",
+      "rank10": "An investigation attempt takes 5 minutes.",
+      "rank15": "Check with Advantage when you know the people involved.",
+      "rank5Damage": "",
+      "rank10Damage": "",
+      "rank15Damage": ""
+    },
+    "source": {
+      "database": "homebrew",
+      "id": 196,
+      "book": "",
+      "pages": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "crawlspace": {
+      "sourceId": "homebrew-196",
+      "contentType": "skill",
+      "data": {
+        "mod": "",
+        "name": "Clue Chaser",
+        "stat": "INT",
+        "notes": "",
+        "rank5": "Gain Advantage in familiar areas.",
+        "rank10": "An investigation attempt takes 5 minutes.",
+        "rank15": "Check with Advantage when you know the people involved.",
+        "details": "You connect the overlooked details until an explanation begins to take shape.\n\nSearch ten minutes, or use a Look for Clues Action, to discover a clue.",
+        "effects": [],
+        "checkType": "Unopposed",
+        "completed": false,
+        "isHealing": false,
+        "builderSeed": "background-skill:Clue Chaser",
+        "damageTypes": [],
+        "healingUnit": "slots",
+        "enhancedRank": "",
+        "armorPiercing": false,
+        "combatRelated": false,
+        "damageFormula": "",
+        "isAttackSkill": false,
+        "healingFormula": "",
+        "unenhancedRank": "",
+        "rank5DamageTypes": [],
+        "rank10DamageTypes": [],
+        "rank15DamageTypes": [],
+        "rank5DamageFormula": "",
+        "rank10DamageFormula": "",
+        "rank15DamageFormula": "",
+        "rank5HealingFormula": "",
+        "sharedWithCelestial": false,
+        "rank10HealingFormula": "",
+        "rank15HealingFormula": ""
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.1.0",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!57KZ7dGOjVPi7RlA"
+}
