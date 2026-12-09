@@ -26,6 +26,7 @@ jobs:
       - run: npm run packs:actions
       - run: npm run packs:space
       - run: npm run packs:hobbies
+      - run: npm run packs:saferooms
       - run: npm run release -- "${{ github.ref_name }}"
       - name: Publish the release
         env:
