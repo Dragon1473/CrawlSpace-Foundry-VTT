@@ -20,6 +20,7 @@
     {{/if}}
     <span class="col duration" {{#if effect.cooldown}}data-cooldown-id="{{effect.id}}"{{/if}}>{{#if effect.suppression}}<em class="suppression">{{effect.suppression}}</em>{{else}}{{effect.duration}}{{/if}}</span>
     <span class="item-controls">
+      {{#if (and @root.editable effect.escape)}}<a data-action="escapeEffect" data-tooltip="{{localize (ifThen (eq effect.escape 'burned') 'CRAWLSPACE.Escape.ExtinguishHint' 'CRAWLSPACE.Escape.EscapeHint')}}"><i class="fa-solid {{#if (eq effect.escape 'burned')}}fa-fire-extinguisher{{else}}fa-person-running{{/if}}"></i></a>{{/if}}
       <a data-action="toggleEffect" data-tooltip="{{localize (ifThen effect.disabled 'CRAWLSPACE.Effect.Enable' 'CRAWLSPACE.Effect.Disable')}}"><i class="fa-solid {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
       <a data-action="editEffect"><i class="fa-solid fa-pen-to-square"></i></a>
       {{#unless effect.itemId}}<a data-action="deleteEffect"><i class="fa-solid fa-trash"></i></a>{{/unless}}

@@ -17,6 +17,9 @@ import { capsMagicDamage, halvesAreaDamage, hasRegen, piercingDr, regenAdvance }
 import { afterHit, afterKill, fireEvent } from '../effects/triggers'
 import { combatantsOf, involvedActors, recordUndo } from './undo'
 import type { ActorUndo } from '../rules/undo-plan'
+import { escalatedInjury, wouldDropToZero } from '../rules/crb-rules'
+import { fatalDebuffSave } from '../effects/crb-effects'
+import { offerDamageReflection } from '../effects/buffs'
 
 export type DamageOptions = {
   types?: string[]
@@ -38,6 +41,10 @@ export type DamageOptions = {
   tier?: string
   attacker?: string
   sources?: string[]
+  /** Debuff damage: bypasses DR (CRB Damage-Dealing Debuffs). */
+  ignoreDr?: boolean
+  /** The condition (effect UUID) dealing this Clean Up damage: a crawler it would drop to 0% gets a Con save. */
+  fromDebuff?: string
 }
 
 export class CrawlActor extends Actor {
@@ -211,7 +218,13 @@ export class CrawlActor extends Actor {
         conditionShields: shields,
         magic: options.magic,
         magicDamageCap,
+        ignoreDr: options.ignoreDr,
       })
+      // Debuff damage that would drop the crawler to 0%: a Con Stat Check first; on a Success the debuff ends instead.
+      if (options.fromDebuff && wouldDropToZero(system.health.value, result.slotsLost)) {
+        const saved = await fatalDebuffSave(this, options.fromDebuff)
+        if (saved) return { message: saved, snapshot: before }
+      }
       const health = Math.max(0, system.health.value - result.slotsLost * 10)
       // Down to the last slot: whoever did it is credited if the crawler dies (effects/kill-marks.ts).
       await this.update({ 'system.health.value': health, 'system.shield.slots': result.shieldStates, ...lastBlow(options.attacker, health <= 10) })
@@ -238,8 +251,10 @@ export class CrawlActor extends Actor {
       conditionShields: shields,
       magic: options.magic,
       magicDamageCap,
+      ignoreDr: options.ignoreDr,
     })
-    await this.update({ 'system.slotsLost': system.slotsLost + result.slotsLost })
+    // The mob's killer gets first pick of its loot (the end-of-combat card names them).
+    await this.update({ 'system.slotsLost': system.slotsLost + result.slotsLost, ...lastBlow(options.attacker, remaining > 0 && result.slotsLost >= remaining) })
     if (result.slotsLost > 0) await endConditionsOn(this, 'damaged')
     await this.#updateConditionShields(shields, result.conditionShields)
     if (result.slotsLost >= remaining) await this.#markDefeated()
@@ -262,6 +277,21 @@ export class CrawlActor extends Actor {
     if (item?.type !== 'spell' || !item.system.killingBlowStacking) return
     const rank = item.system.rank.total
     await item.update({ 'system.killingBlowStacks': Math.min(rank, spellKillBonus(item, rank) + 1), 'system.killingBlowFloor': String(this.system.details.floor), 'system.killingBlowAt': Date.now(), 'flags.crawlspace.killingBlowTime': game.time.worldTime })
+  }
+
+  /** An ally's Called Play or Help, waiting for this actor's next roll (effects/table-aids.ts). */
+  async addPendingBonus(entry: { kind: string; name: string; value: number; skill?: string }) {
+    const kind = entry?.kind === 'help' ? 'help' : 'play'
+    const bonus = { id: foundry.utils.randomID(), kind, name: String(entry?.name ?? '').slice(0, 80), value: Math.max(0, Math.floor(Number(entry?.value) || 0)), ...(entry?.skill ? { skill: String(entry.skill).slice(0, 80) } : {}) }
+    // A new Called Play replaces an older one: only the latest call stands.
+    const kept = (this.getFlag('crawlspace', 'pendingBonus') ?? []).filter((old: any) => kind === 'help' || old.kind !== 'play')
+    await this.setFlag('crawlspace', 'pendingBonus', [...kept, bonus])
+    ui.notifications.info(game.i18n.format(kind === 'play' ? 'CRAWLSPACE.Aid.PlayWaiting' : 'CRAWLSPACE.Aid.HelpWaiting', { name: this.name, value: bonus.value, from: bonus.name }))
+  }
+
+  async clearPendingBonus(ids: string[]) {
+    const list = Array.isArray(ids) ? ids.map(String) : []
+    await this.setFlag('crawlspace', 'pendingBonus', (this.getFlag('crawlspace', 'pendingBonus') ?? []).filter((bonus: any) => !list.includes(bonus.id)))
   }
 
   /** One more boss, crawler or hunter killed (effects/kill-marks.ts): the count by this crawler's name. */
@@ -315,6 +345,30 @@ export class CrawlActor extends Actor {
     return { message: `${this.name} healed ${healed} health slot${healed === 1 ? '' : 's'}.`, snapshot: before }
   }
 
+  /**
+   * Lose whole Health Bar slots, past DR and shields (Damage Reflection's 1 slot: effects/buffs.ts). Posts the usual
+   * health card, with Undo.
+   */
+  async loseHealthSlots(slots: number, options: DamageOptions = {}) {
+    return this.#recorded(options, async () => {
+      const count = Math.floor(Math.max(0, Number(slots) || 0))
+      if (!count) return
+      const system = this.system
+      if (this.type === 'crawler') {
+        const before = { health: system.health.value, shield: [...system.shield.slots] }
+        const health = Math.max(0, system.health.value - count * 10)
+        await this.update({ 'system.health.value': health })
+        await this.#syncDying(before.health, health)
+        return { message: `${this.name} lost ${count} health slot${count === 1 ? '' : 's'} (Damage Reflection).`, snapshot: before }
+      }
+      const before = { slotsLost: system.slotsLost }
+      const remaining = Number(system.health.value) || 0
+      await this.update({ 'system.slotsLost': system.slotsLost + Math.min(count, remaining) })
+      if (count >= remaining && remaining > 0) await this.#markDefeated()
+      return { message: `${this.name} lost ${Math.min(count, remaining)} health slot${count === 1 ? '' : 's'} (Damage Reflection).`, snapshot: before }
+    })
+  }
+
   /** Restore a snapshot taken before a health change (the chat card's Undo button). */
   async restoreHealth(snapshot: Record<string, any>) {
     if (this.type === 'crawler') {
@@ -339,6 +393,8 @@ export class CrawlActor extends Actor {
   /** Triggered rules: the hit's "after" half, Damaged, Dying, and the attacker's Kill. */
   async #afterDamage(slotsLost: number, nowDying: boolean, options: DamageOptions, killed = false) {
     try {
+      // Damage Reflection (External Buff): offer to cost the attacker a slot (effects/buffs.ts).
+      await offerDamageReflection(this, slotsLost, options.attacker)
       await afterHit(this, options)
       if (slotsLost > 0) await fireEvent(this, 'damaged')
       if (nowDying) await fireEvent(this, 'dying')
@@ -397,6 +453,13 @@ export class CrawlActor extends Actor {
   /* ------------------------------------------------------------------ */
 
   /** Add (or stack) a standard debuff by status id. Immunities are respected. */
+  /** End a condition (every stack of it), e.g. First Aid curing Blood Trail (effects/table-aids.ts). */
+  async cureDebuff(statusId: string) {
+    const ids = this.effects.filter((effect: any) => effect.statuses?.has(String(statusId))).map((effect: any) => effect.id)
+    if (ids.length) await this.deleteEmbeddedDocuments('ActiveEffect', ids)
+    return ids.length > 0
+  }
+
   async addDebuff(statusId: string, stacks = 1) {
     const definition = debuffById(statusId)
     if (!definition) return
@@ -408,6 +471,16 @@ export class CrawlActor extends Actor {
     const existing = this.effects.find((effect: any) => effect.active && effect.statuses.has(statusId))
     if (existing && definition.stackable)
       return existing.update({ 'system.stacks': (Number(existing.system.stacks) || 1) + stacks })
+    // A second Minor or Major Injury becomes the Long-Term one (CRB Injuries).
+    const longTerm = existing ? escalatedInjury(statusId) : null
+    if (existing && longTerm) {
+      await existing.delete()
+      await ChatMessage.create({
+        content: `<div class="crawlspace chat-card"><p>${game.i18n.format('CRAWLSPACE.Injury.Escalated', { name: this.name, from: definition.name, to: debuffById(longTerm)?.name ?? longTerm })}</p></div>`,
+        speaker: { alias: game.i18n.localize('CRAWLSPACE.Combat.SystemAI') },
+      })
+      return this.addDebuff(longTerm)
+    }
     if (existing) return existing
     const created: any = await this.toggleStatusEffect(statusId, { active: true })
     // A new stackable debuff starts with all the stacks asked for (Apply Condition: Poisoned, 3 stacks).

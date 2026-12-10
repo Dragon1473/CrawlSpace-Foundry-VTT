@@ -5,6 +5,12 @@ import { partyOrder } from '../actors/companions'
 import { mobCrawlerCount } from '../actors/elite'
 import { mobActionsPerRound } from '../rules/mob-kinds'
 import { onEconomyControl, renderEconomy } from './economy'
+import { isSurpriseRound, roundText, startSurpriseRound } from './surprise'
+import { surpriseRoundOf } from '../rules/surprise'
+import { PVP_SKIPS, pvpActingIds, pvpSkipsMobPhases } from './pvp'
+import { comparePvpInitiative } from '../rules/crb-rules'
+
+const SURPRISE_SKIPS = ['mobDeclaration', 'crawlerReaction', 'mobResolution']
 
 /** Core tracker plus a phase strip: the five phases, who still has to act, and phase controls. */
 export function createCombatTracker() {
@@ -17,6 +23,7 @@ export function createCombatTracker() {
         crawlDone: CrawlCombatTracker.#onDone,
         crawlDeclare: CrawlCombatTracker.#onDeclare,
         crawlEconomy: CrawlCombatTracker.#onEconomy,
+        crawlSurprise: CrawlCombatTracker.#onSurprise,
       },
     }
 
@@ -34,9 +41,14 @@ export function createCombatTracker() {
       if (!combat?.started) return { ...context, crawl: null }
       const current = combat.crawl.phase
       const side = COMBAT_PHASES[current]?.side
+      // PvP mode: crawlers wait in initiative order, and the one whose turn it is is marked.
+      const acting = pvpActingIds(combat)
       const waiting = combat.combatants
         .filter((combatant: any) => side && !combatant.defeated && combatantSide(combatant) === side)
+        .sort((a: any, b: any) => (acting.length ? comparePvpInitiative(a.initiative, b.initiative) : 0))
         .map((combatant: any) => ({
+          pvpTurn: side === 'crawler' && acting.includes(combatant.id),
+          initiative: acting.length && combatant.initiative != null ? combatant.initiative : null,
           id: combatant.id,
           name: combatant.name,
           img: combatant.img,
@@ -45,11 +57,26 @@ export function createCombatTracker() {
           // Bosses, deities and Elites: attacks declared this round out of one per crawler.
           actions: side === 'mob' ? actionsUsed(combat, combatant) : null,
         }))
+      const surprise = isSurpriseRound(combat)
+      const pvpSkip = pvpSkipsMobPhases(combat)
+      // Only before anything has happened in the first round can it still become the Surprise Round.
+      const canSurprise =
+        game.user.isGM &&
+        !surprise &&
+        !surpriseRoundOf(combat.flags?.crawlspace) &&
+        combat.round === 1 &&
+        current === 0 &&
+        !combat.crawl.declarations.length &&
+        combat.combatants.some((combatant: any) => combatantSide(combatant) === 'crawler')
       return {
         ...context,
         crawl: {
           round: combat.round,
-          phases: COMBAT_PHASES.map((phase, index) => ({ ...phase, index, number: index + 1, active: index === current, past: index < current })),
+          roundLabel: roundText(combat),
+          surprise,
+          canSurprise,
+          // The Surprise Round skips the mobs' phases and the Reaction Phase.
+          phases: COMBAT_PHASES.map((phase, index) => ({ ...phase, index, number: index + 1, active: index === current, past: index < current, skipped: (surprise && SURPRISE_SKIPS.includes(phase.id)) || (pvpSkip && PVP_SKIPS.includes(phase.id)) })),
           current: COMBAT_PHASES[current],
           waiting,
           isMobPhase: side === 'mob',
@@ -64,7 +91,8 @@ export function createCombatTracker() {
       const turn = await super._prepareTurnContext(combat, combatant, index)
       const side = combatantSide(combatant)
       const phaseSide = COMBAT_PHASES[combat.crawl?.phase ?? 0]?.side
-      turn.css = [turn.css, `side-${side}`, partyOrder(combatant.actor).follower ? 'crawl-follower' : '', combat.isDone?.(combatant.id) ? 'crawl-done' : '', phaseSide === side ? 'crawl-acting' : '']
+      const pvpTurn = phaseSide === 'crawler' && pvpActingIds(combat).includes(combatant.id)
+      turn.css = [turn.css, `side-${side}`, partyOrder(combatant.actor).follower ? 'crawl-follower' : '', combat.isDone?.(combatant.id) ? 'crawl-done' : '', phaseSide === side ? 'crawl-acting' : '', pvpTurn ? 'crawl-pvp-turn' : '']
         .filter(Boolean)
         .join(' ')
       return turn
@@ -75,6 +103,9 @@ export function createCombatTracker() {
       await super._onRender(context, options)
       const combat = this.viewed as CrawlCombat | null
       if (!combat?.started) return
+      // The header counts rounds from the one after a Surprise Round, which is itself called the Surprise Round.
+      const title = this.element.querySelector('.encounter-title')
+      if (title && combat.round) title.textContent = roundText(combat)
       for (const row of this.element.querySelectorAll('li.combatant[data-combatant-id]')) {
         const combatant = combat.combatants.get((row as HTMLElement).dataset.combatantId)
         const html = combatant && !combatant.defeated ? await renderEconomy(combat, combatant) : ''
@@ -104,6 +135,11 @@ export function createCombatTracker() {
     static async #onEconomy(this: any, event: Event, target: HTMLElement) {
       event.stopPropagation()
       await onEconomyControl(target)
+    }
+
+    static async #onSurprise(this: any) {
+      const combat = this.viewed
+      if (combat && game.user.isGM) await startSurpriseRound(combat)
     }
 
     static async #onDeclare(this: any) {

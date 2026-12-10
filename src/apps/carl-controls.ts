@@ -11,10 +11,13 @@ import { openTime } from './time'
 import { RaceApp } from './race'
 import { startBossBattle } from './boss-battle'
 import { encounterTunerOn, openEncounterTuner } from './encounter-tuner'
+import { openTableTools } from './table-tools'
+import { pvpMode, setPvpMode } from '../combat/pvp'
 
 export const CARL_CONTROL = 'crawlspace'
 
-type ToolSpec = { title: string; icon: string; visible: () => boolean; open: () => unknown }
+/** `toggle`: an on/off button (its state from `active`; `open` gets the new state). */
+type ToolSpec = { title: string; icon: string; visible: () => boolean; open: (active?: boolean) => unknown; toggle?: boolean; active?: () => boolean }
 
 const TOOLS: Record<CarlTool, ToolSpec> = {
   partyScreen: { title: 'CRAWLSPACE.PartyScreen.Open', icon: 'fa-solid fa-users-viewfinder', visible: () => true, open: () => openPartyScreen() },
@@ -25,6 +28,9 @@ const TOOLS: Record<CarlTool, ToolSpec> = {
   timers: { title: 'CRAWLSPACE.Time.Title', icon: 'fa-solid fa-hourglass-half', visible: () => game.user.isGM, open: () => openTime() },
   race: { title: 'CRAWLSPACE.Race.Title', icon: 'fa-solid fa-flag-checkered', visible: () => game.user.isGM, open: () => RaceApp.open() },
   bossBattle: { title: 'CRAWLSPACE.BossBattle.Button', icon: 'fa-solid fa-skull-crossbones', visible: () => game.user.isGM, open: () => startBossBattle() },
+  tableTools: { title: 'CRAWLSPACE.Tools.Title', icon: 'fa-solid fa-toolbox', visible: () => game.user.isGM, open: () => openTableTools() },
+  // PvP mode (combat/pvp.ts): on/off, with initiative each round.
+  pvpMode: { title: 'CRAWLSPACE.Aid.Pvp.Toggle', icon: 'fa-solid fa-people-arrows', visible: () => game.user.isGM, toggle: true, active: () => pvpMode(), open: (active) => setPvpMode(!!active) },
   encounterTuner: { title: 'CRAWLSPACE.Encounter.Title', icon: 'fa-solid fa-scale-balanced', visible: () => game.user.isGM && encounterTunerOn(), open: () => openEncounterTuner() },
 }
 
@@ -34,7 +40,9 @@ export function registerCarlControls() {
     CARL_TOOLS.forEach((name, index) => {
       const spec = TOOLS[name]
       if (!spec.visible()) return
-      tools[name] = { name, order: index + 1, title: spec.title, icon: spec.icon, button: true, visible: true, onChange: () => spec.open() }
+      tools[name] = spec.toggle
+        ? { name, order: index + 1, title: spec.title, icon: spec.icon, toggle: true, active: !!spec.active?.(), visible: true, onChange: (_event: Event, active: boolean) => spec.open(active) }
+        : { name, order: index + 1, title: spec.title, icon: spec.icon, button: true, visible: true, onChange: () => spec.open() }
     })
     // Right after Journal, ahead of any control a module adds later.
     const notes = Number(controls.notes?.order)

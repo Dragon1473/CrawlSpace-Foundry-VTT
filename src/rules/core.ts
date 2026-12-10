@@ -83,7 +83,7 @@ export type DamageResponse = { damageType: string; response: 'Resistance' | 'Vul
 /** damageResponses.ts: each typed share of the damage is halved, doubled or zeroed. */
 export function applyDamageResponses(damage: number, types: readonly string[], responses: readonly DamageResponse[]) {
   const selected = [...new Set(types.map((type) => type.trim().toLowerCase()).filter(Boolean))]
-  const portions = (selected.length ? selected : ['']).map((type) => {
+  const kinds = (selected.length ? selected : ['']).map((type) => {
     const matches = responses.filter((entry) => {
       const target = String(entry.damageType ?? '')
         .trim()
@@ -91,12 +91,21 @@ export function applyDamageResponses(damage: number, types: readonly string[], r
       return target === 'all' || (type && target === type)
     })
     const has = (kind: string) => matches.some((entry) => String(entry.response).trim().toLowerCase() === kind)
-    let amount = Math.floor(damage / (selected.length || 1))
-    const resistanceBlocked = has('resistance') ? amount - Math.floor(amount / 2) : 0
-    if (has('resistance')) amount = Math.floor(amount / 2)
-    if (has('vulnerability')) amount *= 2
-    if (has('immunity')) amount = 0
-    return { damageType: type || 'unspecified', damage: amount, immune: has('immunity'), resistanceBlocked }
+    return { type, resistance: has('resistance'), vulnerability: has('vulnerability'), immunity: has('immunity') }
+  })
+  // Split evenly, rounding down; the odd points left over go to the type that hurts most (a vulnerability first,
+  // never a resisted or immune type while another is plain), the first such type on a tie.
+  const share = Math.floor(damage / kinds.length)
+  const leftover = Math.max(0, Math.floor(damage) - share * kinds.length)
+  const weight = (kind: (typeof kinds)[number]) => (kind.immunity ? 0 : (kind.vulnerability ? 2 : 1) * (kind.resistance ? 0.5 : 1))
+  const favoured = kinds.reduce((best, kind, index) => (weight(kind) > weight(kinds[best]) ? index : best), 0)
+  const portions = kinds.map((kind, index) => {
+    let amount = share + (index === favoured ? leftover : 0)
+    const resistanceBlocked = kind.resistance ? amount - Math.floor(amount / 2) : 0
+    if (kind.resistance) amount = Math.floor(amount / 2)
+    if (kind.vulnerability) amount *= 2
+    if (kind.immunity) amount = 0
+    return { damageType: kind.type || 'unspecified', damage: amount, immune: kind.immunity, resistanceBlocked }
   })
   return {
     damage: portions.reduce((total, portion) => total + portion.damage, 0),
@@ -124,6 +133,8 @@ export type SlotDamageOptions = {
   magicDamageCap?: number
   /** Anti-Piercing: the DR that still counts against Armor Piercing damage (never more than the DR there is). */
   piercingDr?: number
+  /** Debuff damage (Burned, Poisoned…) bypasses DR; resistances and immunities still apply. */
+  ignoreDr?: boolean
 }
 
 /**
@@ -169,7 +180,7 @@ export function applySlotDamage(
   if (options.shieldBlock) damage = blockedDamage(damage, options.shieldBlock.rank, options.shieldBlock.strength)
   const physicalShieldBlockedDamage = beforeBlock - damage
   const beforeDr = damage
-  const drApplied = options.armorPiercing ? Math.min(Math.max(0, dr), Math.max(0, options.piercingDr ?? 0)) : dr
+  const drApplied = options.ignoreDr ? 0 : options.armorPiercing ? Math.min(Math.max(0, dr), Math.max(0, options.piercingDr ?? 0)) : dr
   if (Number.isFinite(drApplied)) damage = Math.max(0, damage - Math.max(0, drApplied))
   const drBlockedDamage = beforeDr - damage
   const adjusted = applyDamageResponses(damage, options.damageTypes ?? [], options.responses ?? [])

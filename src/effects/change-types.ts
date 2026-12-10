@@ -6,6 +6,7 @@ import { statKeyFromCode } from '../config'
 import { lossScope } from '../rules/mod-loss'
 import { CUSTOM_CHANGE_TYPES } from './mapping'
 import { unwrapTriggered } from './trigger-events'
+import { ownTargets } from '../rules/die-size'
 
 type Handler = (target: any, change: any, options: { replacementData?: Record<string, unknown> }) => void
 
@@ -80,6 +81,16 @@ export const CHANGE_TYPE_HANDLERS: Record<string, { label: string; defaultPriori
     handler: (actor, change) => {
       const [kind, target = 'All'] = String(change.key).split(':')
       actor.system?.rollModes?.push({ kind, target, value: String(change.value), source: change.effect?.name ?? '' })
+    },
+  },
+  [CUSTOM_CHANGE_TYPES.dieSize]: {
+    label: 'Die Size (key: rolls, e.g. Damage or Intervene, Call a Play; value: +1, -1 or d8)',
+    defaultPriority: 20,
+    handler: (actor, change) => {
+      const item = change.effect?.parent?.documentName === 'Item' ? change.effect.parent : null
+      // "This item" becomes the item's own roll name, so only rolls made with this copy of it change.
+      const target = ownTargets(String(change.key || 'All'), item?.id)
+      if (target) actor.system?.dieSizes?.push({ target, value: String(change.value ?? ''), source: item?.name ?? change.effect?.name ?? '' })
     },
   },
   [CUSTOM_CHANGE_TYPES.triggered]: {

@@ -5,7 +5,7 @@
   "img": "icons/svg/angel.svg",
   "sort": 200,
   "system": {
-    "description": "<p>Roll 1d6 and add it to a party member’s d20 roll, after it is known whether that roll succeeded.</p>",
+    "description": "<p>Roll 1d6 and add it to a party member’s failed d20 roll, after it is known whether that roll succeeded (combat only; not Stat Checks or a Natural 1). Use the Intervene button on the roll’s chat card.</p>",
     "notes": "",
     "source": {
       "database": "",
@@ -14,7 +14,7 @@
       "pages": ""
     },
     "kind": "interrupt",
-    "behavior": "",
+    "behavior": "intervene",
     "skills": "",
     "formula": "1d6"
   },
@@ -24,7 +24,7 @@
   "_stats": {
     "coreVersion": "14.370",
     "systemId": "crawlspace",
-    "systemVersion": "0.1.0",
+    "systemVersion": "0.9.9.38",
     "createdTime": null,
     "modifiedTime": null,
     "lastModifiedBy": null,

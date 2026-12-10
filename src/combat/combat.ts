@@ -17,8 +17,15 @@ import { manaRecoveryHouseRuleOn } from '../settings/mana'
 import { combatRecoveryMana } from '../rules/mana-recovery'
 import { adjustEconomy, recordEconomyUse, settlePhaseSteps, storedEntry } from './economy'
 import { autoDone } from '../rules/phase-done'
+import { isSurpriseRound, roundText, startSurpriseRound } from './surprise'
+import { CRAWLER_ACTION_PHASE, pvpSkipsMobPhases, rollPvpInitiative, roundStartPhase } from './pvp'
 import { recordAiFavorUse } from './ai-favor'
 import type { UsedAction } from '../rules/action-economy'
+import { canIntervene, comparePvpInitiative, evadeEarnsEdge, evadeFailDamage, evadeFailTier, mobPenalized, type EvadeFailTier } from '../rules/crb-rules'
+import { applyInjuriesOwed, clearEvadeEdges, setEvadeEdge } from '../effects/crb-effects'
+import { applyCardIntervene, degreeText, interveneReach, type InterveneEntry } from './intervene'
+import { killerCrawler } from '../effects/kill-marks'
+import { spendClueEdge } from '../effects/table-aids'
 
 export type DefenseKind = 'evade' | 'tank' | 'block' | 'clap'
 const DEFENSE_LABELS: Record<string, string> = { evade: 'CRAWLSPACE.Combat.Evade', block: 'CRAWLSPACE.Combat.Block', clap: 'CRAWLSPACE.Combat.Clap' }
@@ -33,7 +40,17 @@ export type DeclarationTarget = {
   sizeNote?: string
   sizeDamage?: number
   /** `blocked`: a successful Shield Block, which halves the damage when it is applied. */
-  response?: { kind: DefenseKind; total?: number; natural?: number; outcome?: string; hit: boolean; half: boolean; blocked?: boolean; again?: boolean }
+  response?: {
+    kind: DefenseKind; total?: number; natural?: number; outcome?: string; hit: boolean; half: boolean; blocked?: boolean; again?: boolean
+    /** A Major (+Floor damage, Minor Injury) or Critical (×2 damage, Major Injury) failed Evade. */
+    failTier?: EvadeFailTier | null
+    /** An Amazing or Critical Evade: Advantage on the next Attack against this mob. */
+    edge?: boolean
+    /** Allies who Intervened on this Evade, and what they added. */
+    intervened?: InterveneEntry[]
+  }
+  /** Who this target took the attack from (Catch or Taunt), for the card. */
+  redirected?: { from: string; how: 'catch' | 'taunt' }
 }
 export type Declaration = {
   id: string
@@ -77,6 +94,9 @@ export class CrawlCombat extends Combat {
    * under it, then the mobs. (Core calls this unbound, so it can't use `this`.)
    */
   _sortCombatants(a: any, b: any) {
+    // PvP mode (combat/pvp.ts): crawlers by this round's initiative, highest first, then everyone else.
+    const pvp = game.settings?.get?.('crawlspace', 'pvpMode') ? comparePvpInitiative(a.initiative, b.initiative) : 0
+    if (pvp) return pvp
     return comparePartyOrder(a.actor ?? { name: a.name }, b.actor ?? { name: b.name }, a.name, b.name) || (a.id > b.id ? 1 : -1)
   }
 
@@ -95,7 +115,34 @@ export class CrawlCombat extends Combat {
   /** Ending an encounter also clears conditions with an earlier-of-combat-or-time duration. */
   async _preDelete(options: any, user: any) {
     if ((await super._preDelete(options, user)) === false) return false
-    if (this.started) await expireCombatConditions([...this.combatants].map((combatant: any) => combatant.actor).filter(Boolean))
+    const actors = [...this.combatants].map((combatant: any) => combatant.actor).filter(Boolean)
+    const ended = this.started ? await expireCombatConditions(actors) : []
+    // The fight's failed Evades leave their injuries once the adrenaline wears off; Evade edges end with it. One
+    // card wraps the fight up: injuries, who loots which body first, and the conditions that just ended.
+    if (this.started && game.user.isGM) {
+      const injuries = await applyInjuriesOwed(this.crawl.declarations)
+      await clearEvadeEdges(actors)
+      const esc = foundry.utils.escapeHTML
+      const loot = this.combatants
+        .filter((combatant: any) => combatantSide(combatant) === 'mob' && combatant.actor?.flags?.crawlspace?.lastBlow)
+        .map((combatant: any) => {
+          const attacker: any = fromUuidSync(combatant.actor.flags.crawlspace.lastBlow)
+          const killer = killerCrawler(attacker?.documentName === 'Actor' ? attacker : attacker?.actor)
+          return killer ? game.i18n.format('CRAWLSPACE.Combat.Wrap.LootFirst', { killer: killer.name, name: combatant.name }) : ''
+        })
+        .filter(Boolean)
+      const section = (key: string, lines: string[]) => (lines.length ? `<h4>${esc(game.i18n.localize(`CRAWLSPACE.Combat.Wrap.${key}`))}</h4><ul>${lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>` : '')
+      const body = [
+        section('Injuries', injuries),
+        section('Loot', loot),
+        section('Ended', ended.map((entry) => `${entry.name}: ${entry.conditions.join(', ')}`)),
+      ].join('')
+      if (body)
+        await ChatMessage.create({
+          content: `<div class="crawl-card combat-wrap"><h3 class="card-title">${esc(game.i18n.localize('CRAWLSPACE.Combat.Wrap.Title'))}</h3>${body}</div>`,
+          speaker: { alias: game.i18n.localize('CRAWLSPACE.Combat.SystemAI') },
+        })
+    }
   }
 
   get crawl(): CrawlFlags {
@@ -119,9 +166,35 @@ export class CrawlCombat extends Combat {
   }
 
   async startCombat() {
-    await this.setFlag('crawlspace', 'phase', 0)
+    // A PvP fight with no mobs starts at the Crawler Action Phase (combat/pvp.ts).
+    await this.setFlag('crawlspace', 'phase', roundStartPhase(this))
     await this.update({ 'flags.crawlspace.done': [], 'flags.crawlspace.declarations': [] })
-    return super.startCombat()
+    const started = await super.startCombat()
+    if (!pvpSkipsMobPhases(this)) await this.#offerSurprise()
+    await rollPvpInitiative(this)
+    return started
+  }
+
+  /**
+   * Surprise (CRB): crawlers who catch the mobs unaware get a Surprise Round before round 1 (combat/surprise.ts): one
+   * Action each, straight to the Crawler Action Phase. The GM says so when the fight starts, and a card says why.
+   */
+  async #offerSurprise() {
+    if (!game.user.isGM) return
+    const crawlers = this.combatants.filter((combatant: any) => combatantSide(combatant) === 'crawler')
+    if (!crawlers.length) return
+    const surprised = await foundry.applications.api.DialogV2.confirm({
+      window: { title: game.i18n.localize('CRAWLSPACE.Combat.Surprise.Title') },
+      content: `<p>${foundry.utils.escapeHTML(game.i18n.localize('CRAWLSPACE.Combat.Surprise.Ask'))}</p>`,
+      rejectClose: false,
+      no: { default: true },
+    })
+    if (!surprised) return
+    await startSurpriseRound(this)
+    await ChatMessage.create({
+      speaker: { alias: game.i18n.localize('CRAWLSPACE.Combat.SystemAI') },
+      content: `<div class="crawl-card surprise"><h4 class="card-title"><i class="fa-solid fa-bolt"></i> ${foundry.utils.escapeHTML(game.i18n.localize('CRAWLSPACE.Combat.Surprise.Title'))}</h4><p>${foundry.utils.escapeHTML(game.i18n.localize('CRAWLSPACE.Combat.Surprise.Card'))}</p></div>`,
+    })
   }
 
   async setPhase(phase: number) {
@@ -145,14 +218,20 @@ export class CrawlCombat extends Combat {
     if (!game.user.isGM) return
     const phase = this.crawl.phase
     if (phase <= 0) return this.previousRound()
+    // The Surprise Round starts at the Crawler Action Phase: there is nothing before it to go back to.
+    if (isSurpriseRound(this) && COMBAT_PHASES[phase]?.id === 'crawlerAction') return
+    // A mob-free PvP round starts there too: back from it is the previous round.
+    if (pvpSkipsMobPhases(this) && phase <= CRAWLER_ACTION_PHASE) return this.previousRound()
     return this.update({ 'flags.crawlspace.phase': phase - 1, 'flags.crawlspace.done': [] })
   }
 
   async nextRound() {
     if (!game.user.isGM) return
-    await this.update({ 'flags.crawlspace.phase': 0, 'flags.crawlspace.done': [] }, { render: false })
+    await this.update({ 'flags.crawlspace.phase': roundStartPhase(this), 'flags.crawlspace.done': [] }, { render: false })
     const result = await super.nextRound()
     await settleTime()
+    // PvP mode: every crawler rolls initiative again each round.
+    await rollPvpInitiative(this)
     await this.#announcePhase()
     return result
   }
@@ -208,8 +287,8 @@ export class CrawlCombat extends Combat {
 
   async #announcePhase() {
     if (!game.user.isGM || !this.started) return
-    const content = `<div class="crawlspace chat-card phase-card"><h3>${game.i18n.format('CRAWLSPACE.Combat.RoundPhase', {
-      round: this.round,
+    const content = `<div class="crawlspace chat-card phase-card${isSurpriseRound(this) ? ' surprise' : ''}"><h3>${game.i18n.format('CRAWLSPACE.Combat.RoundPhase', {
+      round: roundText(this),
       phase: this.phase.label,
     })}</h3></div>`
     await ChatMessage.create({ content, speaker: { alias: game.i18n.localize('CRAWLSPACE.Combat.SystemAI') }, whisper: [] })
@@ -229,6 +308,8 @@ export class CrawlCombat extends Combat {
     if (!mob || !attack) return
     const floor = Number(mob.actor.system.floor) || 0
     const sources = attackSources(attack)
+    // Debuffs' check penalties lower the Mob's to-hit as they would a crawler's roll (Minor Injury −2…).
+    const baseToHit = mobPenalized(attack.toHit ?? null, mob.actor.system.checkPenalty)
     // The GM's pick replaces the Mob's own reasons; each target's conditions still count against them.
     const own: string[] = mode ? (mode === 'normal' ? [] : [mode]) : mobModes(mob.actor, 'attackMode', sources)
     const attackMode = netMode(own) as Mode
@@ -238,7 +319,7 @@ export class CrawlCombat extends Combat {
     const forTarget = (combatant: any) => {
       const size = sizeFor(mob.actor, combatant.actor, melee, 'Combat')
       const incoming = [...mobModes(combatant.actor, 'incomingAttackMode', sources), ...(size.mode === 'normal' ? [] : [size.mode])]
-      const faced = targetDifficulty(attack.toHit ?? null, own, incoming)
+      const faced = targetDifficulty(baseToHit, own, incoming)
       const sized = {
         ...(size.note ? { sizeNote: size.note } : {}),
         ...(size.damage && faced.mode === 'disadvantage' ? { sizeDamage: size.damage } : {}),
@@ -254,7 +335,7 @@ export class CrawlCombat extends Combat {
       attack: {
         id: attack.id,
         name: attack.name,
-        toHit: mobDifficulty(attack.toHit ?? null, attackMode),
+        toHit: mobDifficulty(baseToHit, attackMode),
         baseToHit: attack.toHit ?? null,
         mode: attackMode,
         damage: resolveFormulaTokens(attack.damage, { floor }),
@@ -301,6 +382,7 @@ export class CrawlCombat extends Combat {
         sources: [...(declaration.attack.magic ? ['Spells'] : [])],
       })
       if (!result) return
+      await spendClueEdge(actor)
       total = result.roll.total
       natural = naturalD20(result.roll)
       await result.roll.toMessage(
@@ -351,6 +433,7 @@ export class CrawlCombat extends Combat {
     target.response = defenseResponse(kind, toHit, total, natural, !!declaration.attack.isArea)
     if (again && target.response) target.response.again = true
     await this.update({ 'flags.crawlspace.declarations': declarations })
+    if (kind === 'evade') await setEvadeEdge(combatant?.actor, declaration.mobActorUuid, !!target.response?.edge)
     // The defense is an Interrupt: Evade and Shield Block once a round however many attacks they answer, Blade Clap
     // each use. Tanking uses none, nor does the free Evade against a Disadvantaged attack. Evading again after a
     // failed free Evade is the round's Evade: an Action the first time, nothing more if it was already spent.
@@ -386,9 +469,64 @@ export class CrawlCombat extends Combat {
     target.response = defenseResponse(kind, targetToHit(declaration, target), Math.floor(Number(total) || 0), Math.floor(Number(natural) || 0), !!declaration.attack.isArea)
     if (again && target.response) target.response.again = true
     await this.update({ 'flags.crawlspace.declarations': declarations })
+    if (kind === 'evade') await setEvadeEdge(this.combatants.get(combatantId)?.actor, declaration.mobActorUuid, !!target.response?.edge)
     const message = game.messages.get(declaration.messageId)
     if (message) await message.update({ content: await this.#renderDeclaration(declaration) })
     await this.syncDone()
+  }
+
+  /** May this user Intervene: the GM, or the owner of a crawler in this combat. */
+  #mayIntervene(context: { userId?: string }) {
+    const user = game.users.get(context.userId ?? game.user.id)
+    return !!user && (user.isGM || this.combatants.some((combatant: any) => combatantSide(combatant) === 'crawler' && combatant.actor?.testUserPermission(user, 'OWNER')))
+  }
+
+  /** GM: an ally's Intervene die on a check or attack card (combat/intervene.ts). */
+  async interveneCard(messageId: string, name: string, value: number, context: { userId?: string } = {}) {
+    if (!this.#mayIntervene(context)) return
+    return applyCardIntervene(messageId, name, value)
+  }
+
+  /** GM: an ally's Intervene die added to a target's failed Evade; the Evade is graded again. */
+  async interveneDefense(declarationId: string, combatantId: string, name: string, value: number, context: { userId?: string } = {}) {
+    if (!this.#mayIntervene(context)) return
+    const declarations = foundry.utils.deepClone(this.crawl.declarations) as Declaration[]
+    const declaration = declarations.find((entry) => entry.id === declarationId)
+    const target = declaration?.targets.find((entry) => entry.combatantId === combatantId)
+    const response = target?.response
+    if (!declaration || !target || response?.kind !== 'evade' || response.total === undefined) return
+    const added = Math.max(0, Math.floor(Number(value) || 0))
+    const intervened = [...(response.intervened ?? []), { name: String(name), value: added }]
+    target.response = { ...defenseResponse('evade', targetToHit(declaration, target), response.total + added, response.natural ?? null, !!declaration.attack.isArea), intervened, ...(response.again ? { again: true } : {}) }
+    await this.update({ 'flags.crawlspace.declarations': declarations })
+    await setEvadeEdge(this.combatants.get(combatantId)?.actor, declaration.mobActorUuid, !!target.response?.edge)
+    const message = game.messages.get(declaration.messageId)
+    if (message) await message.update({ content: await this.#renderDeclaration(declaration) })
+    await this.syncDone()
+  }
+
+  /**
+   * GM: another crawler takes an unanswered attack in a target's place. Catch: the catcher Tanks it. Taunt: the
+   * taunter answers it as usual. A catcher already targeted by the same attack takes it once.
+   */
+  async redirectDeclaration(declarationId: string, fromCombatantId: string, toCombatantId: string, how: 'catch' | 'taunt', context: { userId?: string } = {}) {
+    const to = this.combatants.get(toCombatantId)
+    const user = game.users.get(context.userId ?? game.user.id)
+    if (!to?.actor || !user || (!user.isGM && !to.actor.testUserPermission(user, 'OWNER')) || !['catch', 'taunt'].includes(how)) return
+    const declarations = foundry.utils.deepClone(this.crawl.declarations) as Declaration[]
+    const declaration = declarations.find((entry) => entry.id === declarationId)
+    const index = declaration?.targets.findIndex((entry) => entry.combatantId === fromCombatantId) ?? -1
+    if (!declaration || index < 0 || declaration.targets[index].response || declaration.damageRolled) return
+    const from = declaration.targets[index]
+    const existing = declaration.targets.find((entry) => entry.combatantId === toCombatantId)
+    const taker: DeclarationTarget = existing ?? { combatantId: to.id, actorUuid: to.actor.uuid, name: to.name }
+    taker.redirected = { from: from.name, how }
+    if (how === 'catch' && !taker.response) taker.response = { kind: 'tank', hit: true, half: false }
+    declaration.targets.splice(index, 1, ...(existing ? [] : [taker]))
+    await this.update({ 'flags.crawlspace.declarations': declarations })
+    const message = game.messages.get(declaration.messageId)
+    if (message) await message.update({ content: await this.#renderDeclaration(declaration) })
+    await this.syncDone([toCombatantId])
   }
 
   /** GM: a crawler used a skill or spell with an AI Favor rating this round (combat/ai-favor.ts). */
@@ -416,12 +554,21 @@ export class CrawlCombat extends Combat {
       { formula: declaration.attack.damage, types: declaration.attack.damageTypes, armorPiercing: declaration.attack.armorPiercing, magic: declaration.attack.magic, area: declaration.attack.isArea },
       [...hit, ...unanswered],
     )
+    // A failed Evade's degree: a Major Fail adds the Floor, a Critical Fail doubles the damage (that target only).
+    const floor = Number(mob?.system?.floor ?? mob?.system?.details?.floor) || 0
+    const targetMods: Record<string, { bonus?: number; multiplier?: number; note?: string }> = {}
+    for (const target of hit) {
+      const tier = target.response?.failTier
+      if (!tier) continue
+      targetMods[target.actorUuid] = { ...evadeFailDamage(tier, floor), note: game.i18n.format(`CRAWLSPACE.Combat.EvadeFail.${tier}`, { floor }) }
+    }
     await rollDamage(
       mob,
       damage,
       {
         label: `${declaration.mobName}: ${declaration.attack.name}`,
         details,
+        targetMods,
         targets: [...hit, ...unanswered].map((target) => target.actorUuid),
         blocked: hit.filter((target) => target.response?.blocked).map((target) => target.actorUuid),
       },
@@ -454,6 +601,13 @@ export class CrawlCombat extends Combat {
         freeEvade: targetMode(declaration, target) === 'disadvantage' && targetToHit(declaration, target) !== null,
         evadeSpent: this.#evadeSpent(target.combatantId),
         halfNote: target.response?.half,
+        failNote: target.response?.failTier ? game.i18n.format(`CRAWLSPACE.Combat.EvadeFail.${target.response.failTier}`, { floor: Number(fromUuidSync(declaration.mobActorUuid)?.system?.floor) || 0 }) : '',
+        edgeNote: target.response?.edge ? game.i18n.localize('CRAWLSPACE.Combat.EvadeEdge') : '',
+        // A failed Evade (not a Natural 1) can still be saved by an ally's Intervene.
+        // Only while an Intervene die could still turn it into a successful Evade.
+        canIntervene: !!this.started && target.response?.kind === 'evade' && target.response.hit && !target.response.half && canIntervene({ success: false, natural: target.response.natural, missBy: (targetToHit(declaration, target) ?? NaN) - (target.response.total ?? 0), reach: interveneReach() }),
+        intervened: (target.response?.intervened ?? []).map((entry) => game.i18n.format('CRAWLSPACE.Intervene.Added', { name: entry.name, value: entry.value })).join('; '),
+        redirectNote: target.redirected ? game.i18n.format(`CRAWLSPACE.Intervene.${target.redirected.how === 'catch' ? 'Caught' : 'Taunted'}`, { from: target.redirected.from }) : '',
         canBlock: canBlock(target.actorUuid, declaration),
         canClap: !!bladeClapSkill(fromUuidSync(target.actorUuid)) && bladeClapAllowed(declaration.attack, bladeClapSkill(fromUuidSync(target.actorUuid)).system.rank.total),
         failedDebuff: target.response?.hit && declaration.attack.failedDebuff ? declaration.attack.failedDebuff : '',
@@ -496,9 +650,10 @@ export class CrawlCombat extends Combat {
         const types = rule ? (rule.damageTypes ?? []) : effect.system?.cleanup?.types?.length ? effect.system.cleanup.types : (standard?.cleanup?.types ?? [])
         const stacks = Math.max(1, Number(effect.system?.stacks) || 1)
         const resolved = resolveFormulaTokens(formula, { floor })
+        // Debuff damage bypasses DR, and a crawler it would drop to 0% gets a Con save when it is applied.
         await rollDamage(
           actor,
-          { formula: stacks > 1 ? `(${resolved})*${stacks}` : resolved, types, floor },
+          { formula: stacks > 1 ? `(${resolved})*${stacks}` : resolved, types, floor, ignoreDr: true, fromDebuff: effect.uuid },
           { label: game.i18n.format('CRAWLSPACE.Combat.CleanupDamage', { effect: effect.name, name: actor.name }), targets: [actor.uuid] },
         )
       }
@@ -530,13 +685,18 @@ function defenseResponse(kind: DefenseKind, toHit: number | null, total: number 
   const success = SUCCESS_OUTCOMES.includes(outcome)
   // A Shield Block never avoids the hit: a successful one halves the damage when it is applied.
   if (kind === 'block') return { kind, total, natural: natural ?? undefined, outcome: outcomeLabel(outcome, true), hit: true, half: false, blocked: success }
+  // Evade's degrees (CRB Degrees of Success in Combat), area attacks included: a Major or Critical Fail costs more,
+  // an Amazing or Critical Success earns Advantage on the next Attack against the mob.
+  const evade = kind === 'evade'
   return {
     kind,
     total,
     natural: natural ?? undefined,
-    outcome: outcomeLabel(outcome, true),
+    outcome: degreeText(outcome, total, toHit, natural ?? undefined),
     hit: !success || isArea,
     half: success && isArea,
+    ...(evade && !success ? { failTier: evadeFailTier(outcome) } : {}),
+    ...(evade && evadeEarnsEdge(outcome) ? { edge: true } : {}),
   }
 }
 

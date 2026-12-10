@@ -1,5 +1,8 @@
 import { partyChoices, setCrawlerParty } from '../actors/party'
-import { valuePerk } from '../actors/item-value'
+import { liftingLimit } from '../rules/crb-rules'
+import { escapeCondition } from '../effects/crb-effects'
+import { PHYSICAL_TYPES, valuePerk } from '../actors/item-value'
+import { isStackableType, planStacking, type StackItem } from '../rules/item-stacking'
 import { sortByValue } from '../rules/item-value'
 import { mobCrawlerCount } from '../actors/elite'
 import { isBossLike, isDeity, mobActionsPerRound, statBudget } from '../rules/mob-kinds'
@@ -100,6 +103,7 @@ class CrawlActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       createEffect: CrawlActorSheet.#onCreateEffect,
       addDebuff: CrawlActorSheet.#onAddDebuff,
       stackEffect: CrawlActorSheet.#onStackEffect,
+      escapeEffect: CrawlActorSheet.#onEscapeEffect,
       itemToChat: CrawlActorSheet.#onItemToChat,
       toggleExpand: CrawlActorSheet.#onToggleExpand,
       setFilter: CrawlActorSheet.#onSetFilter,
@@ -167,6 +171,8 @@ class CrawlActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       ...STATS[key],
       ...system.attributes[key],
       source: actor._source.system.attributes[key],
+      // Strength's lifting limit, on the (i) beside it.
+      ...(key === 'str' ? { lift: liftingLimit(system.attributes[key]?.total ?? system.attributes[key]?.value) } : {}),
     }))
     context.statChoices = Object.fromEntries(STAT_CODES.map((code) => [code, code]))
     context.checkChoices = Object.fromEntries(CHECK_TYPES.map((type) => [type, type]))
@@ -189,12 +195,14 @@ class CrawlActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       suppression:
         effect.system?.suppression && effect.system.suppression !== 'off' ? game.i18n.localize(`CRAWLSPACE.Effect.Suppressed.${effect.system.suppression}`) : '',
       stacks: effect.system?.stacks ?? 1,
-      stackable: effect.statuses.size ? DEBUFFS.find((debuff) => effect.statuses.has(debuff.id))?.stackable : !!effect.system?.maxStacks,
+      stackable: effect.statuses.size && DEBUFFS.some((debuff) => effect.statuses.has(debuff.id)) ? DEBUFFS.find((debuff) => effect.statuses.has(debuff.id))?.stackable : Number(effect.system?.maxStacks) > 1,
       kind: effect.system?.conditionType || (effect.statuses.size ? 'debuff' : ''),
       duration: effect.duration?.label ?? effect.system?.durationText ?? '',
       source: owner?.name ?? '',
       itemId: owner?.id ?? '',
       changes: (effect.system?.changes ?? []).length,
+      // Burned can be put out (Extinguish) and Held escaped (Escape) with a check (effects/crb-effects.ts).
+      escape: !owner && effect.statuses?.has('burned') ? 'burned' : !owner && effect.statuses?.has('held') ? 'held' : '',
     })
     const all = this.actor.effects.map((effect: any) => {
       const cooldown = !!effect.flags?.crawlspace?.cooldownKey
@@ -447,6 +455,10 @@ class CrawlActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onDeleteEffect(this: CrawlActorSheet, _event: PointerEvent, target: HTMLElement) {
     return this.effectFrom(target)?.delete()
   }
+  static async #onEscapeEffect(this: CrawlActorSheet, _event: PointerEvent, target: HTMLElement) {
+    const effect = this.effectFrom(target)
+    if (effect) await escapeCondition(this.actor, effect)
+  }
   static async #onStackEffect(this: CrawlActorSheet, _event: PointerEvent, target: HTMLElement) {
     const effect = this.effectFrom(target)
     if (!effect) return
@@ -488,6 +500,63 @@ class CrawlActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     rows.splice(index, 1)
     await this.actor.update({ [path]: rows })
   }
+
+  /**
+   * A stackable item (potion, ammo, material...) dropped from elsewhere, or added from the Compendium Browser, joins
+   * a matching stack's quantity instead of becoming a second item (rules/item-stacking.ts). Drops on one actor run
+   * one at a time so quick repeated adds see the stack the last one made.
+   */
+  async _onDropItem(event: DragEvent, item: any) {
+    if (!this.actor.isOwner || !item || item.parent?.uuid === this.actor.uuid || !isStackableType(item.type)) return super._onDropItem(event, item)
+    return queueStacking(this.actor, async () => {
+      const items = this.actor.items.contents
+      const { updates } = planStacking(items.map(stackItemOf), [stackItemOf(item)])
+      if (!updates.length) return super._onDropItem(event, item)
+      const target = items[updates[0].index]
+      await target.update({ 'system.quantity': updates[0].quantity })
+      return target
+    })
+  }
+
+  /** An Item folder adds its physical items in one go, stacking repeats onto each other and onto what the actor has. */
+  async _onDropFolder(event: DragEvent, folder: any) {
+    if (!this.actor.isOwner || folder?.type !== 'Item') return super._onDropFolder(event, folder)
+    const pack = folder.pack ? game.packs.get(folder.pack) : null
+    const contents: any[] = (pack ? await pack.getDocuments({ folder: folder.id }) : folder.contents) ?? []
+    const dropped = contents.filter((item) => [...PHYSICAL_TYPES, 'lootBox'].includes(item.type))
+    if (!dropped.length) return null
+    return queueStacking(this.actor, async () => {
+      const items = this.actor.items.contents
+      const plan = planStacking(items.map(stackItemOf), dropped.map(stackItemOf))
+      if (plan.updates.length) await this.actor.updateEmbeddedDocuments('Item', plan.updates.map(({ index, quantity }) => ({ _id: items[index].id, 'system.quantity': quantity })))
+      const data = plan.creates.map(({ index, quantity }) => {
+        const item = dropped[index]
+        const source = item.inCompendium ? game.items.fromCompendium(item, { clearFolder: true }) : item.toObject()
+        delete source._id
+        if (isStackableType(item.type)) foundry.utils.setProperty(source, 'system.quantity', quantity)
+        return source
+      })
+      if (data.length) await this.actor.createEmbeddedDocuments('Item', data)
+      return folder
+    })
+  }
+}
+
+/** The stacking view of an Item document: what rules/item-stacking.ts compares. */
+const stackItemOf = (item: any): StackItem => ({
+  type: item.type,
+  name: item.name,
+  system: item.system,
+  source: (item.inCompendium ? item.uuid : item._stats?.compendiumSource) || undefined,
+})
+
+/** Each actor's stacking drops, run in order. */
+const stackQueues = new Map<string, Promise<unknown>>()
+function queueStacking<T>(actor: any, task: () => Promise<T>): Promise<T> {
+  const run = (stackQueues.get(actor.uuid) ?? Promise.resolve()).catch(() => undefined).then(task)
+  stackQueues.set(actor.uuid, run)
+  void run.finally(() => stackQueues.get(actor.uuid) === run && stackQueues.delete(actor.uuid)).catch(() => undefined)
+  return run
 }
 
 /** Tab icons from CrawlSpace's sheet (AlternateCharacterSheet.tsx), drawn inside a 24×24 stroke SVG. */

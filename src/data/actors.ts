@@ -5,6 +5,7 @@ import { KILL_KINDS, migrateKills } from '../rules/crawler-marks'
 import { BOSS_TIERS, DAMAGE_TYPES, HEALTH_MAX, HEALTH_SLOTS, STAT_KEYS, statKeyFromCode, type StatKey } from '../config'
 import { abilityScoreModifier, mobDerived, mobToHit, resolveFormulaTokens, safeArithmetic, type DamageResponse } from '../rules/core'
 import { debuffById } from '../rules/debuffs'
+import { buffDamageResponses } from '../rules/buffs'
 import { DEITY_LEVELS, MOB_KINDS, isDeity, mobBaseStat, mobLevel, rebasedStats } from '../rules/mob-kinds'
 
 const f = () => foundry.data.fields
@@ -57,6 +58,7 @@ abstract class CrawlActorData extends foundry.abstract.TypeDataModel {
     }
     this.bonuses = { skillRanks: {}, spellRanks: {}, baseSkillRanks: {}, baseSpellRanks: {}, healthSlots: {} }
     this.rollModes = []
+    this.dieSizes = []
     this.specials = []
     this.triggers = []
     this.mana ??= {}
@@ -111,6 +113,9 @@ abstract class CrawlActorData extends foundry.abstract.TypeDataModel {
     for (const type of this.traits.resistances) out.push({ damageType: type, response: 'Resistance' })
     for (const type of this.traits.vulnerabilities) out.push({ damageType: type, response: 'Vulnerability' })
     for (const type of this.traits.immunities) out.push({ damageType: type, response: 'Immunity' })
+    // Resistances & Immunities buffs named for their types ("Resistance (Fire)": rules/buffs.ts).
+    for (const effect of (this.parent as any)?.effects ?? [])
+      if (!effect.disabled && !effect.isSuppressed) out.push(...buffDamageResponses(effect.name))
     return out
   }
 

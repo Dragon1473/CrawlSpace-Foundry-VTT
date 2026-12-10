@@ -29,10 +29,14 @@ export async function expireActorEvent(event: string, actors: any[]) {
 
 /** Standard conditions can end at combat's end OR their time limit (debuffs.ts). */
 export async function expireCombatConditions(actors: any[]) {
+  const ended: { name: string; conditions: string[] }[] = []
   for (const actor of actors) {
     const effects = actor.effects.filter((effect: any) => effect.active && /\bend of (?:the )?combat\b/i.test(effect.system.durationText))
-    if (effects.length) await actor.deleteEmbeddedDocuments('ActiveEffect', effects.map((effect: any) => effect.id))
+    if (!effects.length) continue
+    await actor.deleteEmbeddedDocuments('ActiveEffect', effects.map((effect: any) => effect.id))
+    ended.push({ name: actor.name, conditions: effects.map((effect: any) => effect.name) })
   }
+  return ended
 }
 
 /** Await regen writes caused by a clock update before applying rest recovery. */

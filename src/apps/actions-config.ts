@@ -2,6 +2,8 @@
  * The hotlist and the Actions / Interrupt Actions tables: their configure popups (drop items from the sheet's
  * other tabs, or actions from the Actions packs), and what using an action does.
  */
+import { cluesDetails } from '../effects/table-aids'
+import { escapeActionRows } from '../effects/crb-effects'
 import { hotlistActions, hotlistSlots, placeInSlot } from '../rules/hotlist'
 import { orderRows } from '../rules/row-order'
 import { useAction } from '../combat/economy'
@@ -53,7 +55,7 @@ export async function addActionRow(actor: any, item: any, kind: 'action' | 'inte
 /** Saved rows of one kind, plus the ones the hotlist adds (its non-attack spells) and the equipped gear's abilities. */
 export function actionRowsOf(actor: any) {
   const saved = (actor.system.sheetActions ?? []).map((action: any, index: number) => ({ ...action, kind: action.kind || 'action', index, auto: false }))
-  const auto = [...hotlistActions([...actor.items], hotlistOf(actor), (item) => scrollSpellItem(actor, item)), ...gearActionRows(actor)].map((row: any) => ({ ...row, index: -1 }))
+  const auto = [...hotlistActions([...actor.items], hotlistOf(actor), (item) => scrollSpellItem(actor, item)), ...gearActionRows(actor), ...escapeActionRows(actor)].map((row: any) => ({ ...row, index: -1 }))
   return orderRows([...saved, ...auto], actor.flags?.crawlspace?.rowOrder?.actions)
 }
 
@@ -139,9 +141,12 @@ async function checkAction(actor: any, action: any, options: { fast?: boolean })
     if (!choice) return null
   }
   const [type, id] = choice.split(':')
+  // Look for Clues: the card offers the extra clue, or the GM's edge when there's no clue to give.
+  const clues = /look for clues/i.test(String(action.name ?? ''))
   if (type === 'stat') {
     const key = id as keyof typeof STATS
     return rollCheck(actor, {
+      ...(clues ? { details: cluesDetails() } : {}),
       label: `${action.name} (${STATS[key].label})`,
       kind: 'check',
       modifiers: [{ label: STATS[key].label, value: actor.system.attributes[key].mod }, ...penaltyModifiers(actor)],
@@ -151,7 +156,7 @@ async function checkAction(actor: any, action: any, options: { fast?: boolean })
   }
   const skill = actor.items.get(id)
   if (!skill) return null
-  const result = await rollCheck(actor, { label: `${action.name} (${skill.name})`, kind: 'check', modifiers: skill.checkModifiers(), sources: [skill.name], fast: options.fast })
+  const result = await rollCheck(actor, { label: `${action.name} (${skill.name})`, kind: 'check', modifiers: skill.checkModifiers(), sources: [skill.name], fast: options.fast, ...(clues ? { details: cluesDetails() } : {}) })
   if (result) await markForAdvancement([skill])
   return result
 }

@@ -75,7 +75,8 @@ test('debuff definitions', () => {
 test('fractional rule results round down, including negative values', () => {
   assert.equal(blockedDamage(5, 1, 0), 2)
   assert.equal(applyDamageResponses(5, ['Fire'], [{ damageType: 'Fire', response: 'Resistance' }]).damage, 2)
-  assert.equal(applyDamageResponses(5, ['Fire', 'Cold'], []).damage, 4)
+  // D10: the odd point of a split goes to one type instead of being lost.
+  assert.equal(applyDamageResponses(5, ['Fire', 'Cold'], []).damage, 5)
   assert.equal(safeArithmetic('-3/2'), -2)
   assert.equal(durationSeconds('1.9 seconds'), 1)
   assert.equal(timeParts(90.9).seconds, 30)

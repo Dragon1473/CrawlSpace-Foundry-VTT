@@ -22,6 +22,9 @@ import { mobActionsPerRound } from '../rules/mob-kinds'
 import { followerActions } from '../rules/pets'
 import { mobCrawlerCount } from '../actors/elite'
 import { combatAction } from '../socket'
+import { isSurpriseRound } from './surprise'
+import { surpriseActions } from '../rules/surprise'
+import { combatantSide } from './combat'
 import { extraActionBlock } from '../rules/ai-favor'
 
 /** `favor`: Actions bought with AI Favor this round (one at most, rules/ai-favor.ts). */
@@ -104,7 +107,8 @@ function profile(combat: any, combatant: any) {
   const extra = Math.floor(Number(system.actions?.extra) || 0)
   const base =
     type === 'crawler'
-      ? Number(system.actions?.total) || 2
+      ? // PvP mode: one Action a round (plus the Evade Interrupt).
+        game.settings.get('crawlspace', 'pvpMode') ? 1 : Number(system.actions?.total) || 2
       : baseActions({ type, followerActions: followerActions(system.kind ?? ''), mobActions: mobActionsPerRound(system, mobCrawlerCount(actor, combat)) }) + extra
   const mob = usesMobMovement(type)
   // Mobs and minions have no Step field: theirs is the usual 10 ft.
@@ -132,7 +136,10 @@ export function economyOf(combat: any, combatant: any, moved?: number): Economy 
   const used = [...(mob ? declaredActions(combat, combatant) : []), ...entry.used]
   const actor = combatant.actor
   const limits = combineLimits(actor.statuses ?? [], { movement: actor.system?.movementLimits ?? [] })
-  const input = { base, adjust: entry.adjust + (entry.favor ?? 0), used, step, move, freeMovement: mob, limits }
+  // Surprise Round: one Action for each crawler-side combatant, none (and no free movement) for the mobs.
+  const surprised = isSurpriseRound(combat)
+  const side = combatantSide(combatant)
+  const input = { base: surprised ? surpriseActions(side) : base, adjust: entry.adjust + (entry.favor ?? 0), used, step, move, freeMovement: mob && !(surprised && side === 'mob'), limits }
   // Reaction Phase: until it takes an Interrupt there, a crawler may Step with the one it's about to take.
   const reaction = COMBAT_PHASES[combat.crawl?.phase ?? 0]?.id === 'crawlerReaction'
   const nextStep = reaction && !entry.used.some((use) => use.phase === 'crawlerReaction')

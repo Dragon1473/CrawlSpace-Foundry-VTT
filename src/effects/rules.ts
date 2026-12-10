@@ -10,6 +10,7 @@ import { CUSTOM_CHANGE_TYPES } from './mapping.ts'
 import { TRIGGER_GROUPS, TRIGGER_LIMITS, unwrapTriggered, wrapTriggered } from './trigger-events.ts'
 import { formConfig } from '../rules/forms.ts'
 import { MOVEMENT_RULES } from '../rules/action-economy.ts'
+import { DIE_LADDER, DIE_TARGETS } from '../rules/die-size.ts'
 
 /** Where a race's or class's choice goes (benefit-rules.ts CHOICE_TOKEN). */
 const CHOICE = '{choice}'
@@ -56,6 +57,8 @@ type Field = {
     | 'checkTier'
     | 'rewardKind'
     | 'limit'
+    | 'dieTarget'
+    | 'dieValue'
 }
 type Values = Record<string, any>
 type Change = { key: string; type: string; value: any; phase?: string; priority?: number | null }
@@ -229,7 +232,7 @@ export const ALWAYS_TRIGGERED: Record<string, string> = { applyCondition: 'rollA
 /** Rule categories, in the order the New Rule list shows them. */
 const CATEGORIES: { id: string; rules: string[] }[] = [
   { id: 'stats', rules: ['statBonus', 'baseStatBonus', 'statModifier', 'statPercent', 'modLoss', 'evade', 'move', 'step', 'movementLimit'] },
-  { id: 'skillsSpells', rules: ['skillRank', 'baseSkillRank', 'spellRank', 'baseSpellRank', 'rankCap', 'rollMode', 'inherentSpell'] },
+  { id: 'skillsSpells', rules: ['skillRank', 'baseSkillRank', 'spellRank', 'baseSpellRank', 'rankCap', 'rollMode', 'dieSize', 'inherentSpell'] },
   { id: 'attacks', rules: ['damageBonus', 'armorPiercing'] },
   { id: 'damageResponse', rules: ['dr', 'resistance', 'vulnerability', 'immunity', 'conditionImmunity', 'magicDamageCap', 'areaDamageHalf'] },
   { id: 'health', rules: ['healthBonus', 'conditionShield', 'regenPerRound'] },
@@ -298,6 +301,17 @@ export const RULE_TYPES: RuleType[] = [
       return { kind, target, value: c.value }
     },
     write: (v) => make(`${v.kind || 'checkMode'}:${String(v.target || 'All').trim()}`, CUSTOM_CHANGE_TYPES.rollMode, v.value || 'advantage'),
+  },
+  {
+    id: 'dieSize',
+    label: 'CRAWLSPACE.Rules.Type.dieSize',
+    fields: [
+      { name: 'target', label: 'CRAWLSPACE.Rules.Field.dieTarget', kind: 'dieTarget' },
+      { name: 'value', label: 'CRAWLSPACE.Rules.Field.dieValue', kind: 'dieValue' },
+    ],
+    match: (c) => c.type === CUSTOM_CHANGE_TYPES.dieSize,
+    read: (c) => ({ target: c.key, value: c.value }),
+    write: (v) => make(String(v.target || 'All').trim(), CUSTOM_CHANGE_TYPES.dieSize, String(v.value || '+1').trim()),
   },
   {
     id: 'inherentSpell',
@@ -430,6 +444,7 @@ function defaults(rule: RuleType): Values {
   if (rule.id === 'rollCheck') Object.assign(values, { skill: '', atLeast: 'amazing', award: 'popularity', amount: '1' })
   if (rule.id === 'reward') Object.assign(values, { award: 'popularity', amount: '1' })
   if (rule.id === 'rankCap') values.value = 20
+  if (rule.id === 'dieSize') Object.assign(values, { target: 'Damage', value: '+1' })
   if (rule.id === 'manaPerRound' || rule.id === 'regenPerRound') Object.assign(values, { value: '1', interval: '1 round' })
   if (rule.id === 'conditionShield') Object.assign(values, { slots: '1', perSlot: '10', scope: 'all' })
   if (rule.id === 'cleanupDamage') Object.assign(values, { formula: '1d6+F', types: '' })
@@ -464,6 +479,10 @@ const OPTIONS: Record<string, () => { value: string; label: string }[]> = {
   checkTier: () => ['success', 'amazing', 'critical'].map((value) => ({ value, label: game.i18n.localize(`CRAWLSPACE.Rules.CheckTier.${value}`) })),
   rewardKind: () => ['popularity', 'gold', 'aiFavor', 'heal'].map((value) => ({ value, label: game.i18n.localize(`CRAWLSPACE.Rules.RewardKind.${value}`) })),
   limit: () => TRIGGER_LIMITS.map((value) => ({ value, label: game.i18n.localize(`CRAWLSPACE.Rules.Limit.${value || 'none'}`) })),
+  dieValue: () => [
+    ...[-3, -2, -1, 1, 2, 3].map((step) => ({ value: step > 0 ? `+${step}` : String(step), label: game.i18n.format(`CRAWLSPACE.Rules.DieValue.${step > 0 ? 'up' : 'down'}`, { n: Math.abs(step) }) })),
+    ...DIE_LADDER.map((sides) => ({ value: `d${sides}`, label: game.i18n.format('CRAWLSPACE.Rules.DieValue.set', { die: `d${sides}` }) })),
+  ],
   statOrNone: () => [{ value: '', label: '—' }, ...Object.values(STATS).map((stat) => ({ value: stat.code, label: stat.label }))],
   changeType: () => Object.keys(CONFIG.ActiveEffect.changeTypes ?? { add: 1 }).map((value) => ({ value, label: value })),
 }
@@ -536,7 +555,7 @@ function triggerField(ruleId: string, when: string) {
 const conditionUuid = (value: string) => (/^(Actor|Item|Compendium|Scene)\./.test(value) ? value : '')
 
 /** The item types a named field takes (ActiveEffect: a dropped condition). */
-const NAMED_KINDS: Partial<Record<Field['kind'], string[]>> = { skill: ['skill'], spell: ['spell'], skillOrSpell: ['skill', 'spell'], condition: ['ActiveEffect'] }
+const NAMED_KINDS: Partial<Record<Field['kind'], string[]>> = { skill: ['skill'], spell: ['spell'], skillOrSpell: ['skill', 'spell'], dieTarget: ['skill', 'spell', 'weapon'], condition: ['ActiveEffect'] }
 
 /** Skills or spells by name from the world and the Item compendia (one entry per name, world first). */
 function namedItems(types: string[]) {
@@ -567,6 +586,7 @@ export function rulesDatalists() {
     { id: 'crawl-names-skill', names: list(['skill']) },
     { id: 'crawl-names-spell', names: list(['spell']) },
     { id: 'crawl-names-skillOrSpell', names: list(['skill', 'spell'], ['All']) },
+    { id: 'crawl-names-dieTarget', names: list(['skill', 'spell', 'weapon'], [...DIE_TARGETS]) },
     { id: 'crawl-names-condition', names: DEBUFFS.map((debuff) => debuff.name).sort((a, b) => a.localeCompare(b)) },
   ]
 }

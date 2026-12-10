@@ -12,8 +12,8 @@ import { performShop, shopBroadcast, type ShopRequest } from './apps/shop'
  */
 const CHANNEL = 'system.crawlspace'
 
-const ACTOR_METHODS = new Set(['applyDamage', 'applyHealing', 'restoreHealth', 'addDebuff', 'awardKillingBlow', 'endMinion', 'recordKill'])
-const COMBAT_METHODS = new Set(['markDone', 'respondToDeclaration', 'recordDeclarationDamage', 'recordEconomyUse', 'adjustEconomy', 'rerollDefense', 'recordAiFavorUse'])
+const ACTOR_METHODS = new Set(['applyDamage', 'applyHealing', 'restoreHealth', 'addDebuff', 'awardKillingBlow', 'endMinion', 'recordKill', 'addPendingBonus', 'clearPendingBonus', 'cureDebuff', 'loseHealthSlots'])
+const COMBAT_METHODS = new Set(['markDone', 'respondToDeclaration', 'recordDeclarationDamage', 'recordEconomyUse', 'adjustEconomy', 'rerollDefense', 'recordAiFavorUse', 'interveneCard', 'interveneDefense', 'redirectDeclaration'])
 
 type Request =
   | { type: 'upkeep'; uuids: string[]; kind: string; hours: number; userId: string }
@@ -34,8 +34,20 @@ type Request =
   | ShopRequest
   | { type: 'shopNotice'; userId: string; key: string; data: Record<string, unknown>; error: boolean }
   | { type: 'shopOpen'; merchantUuid: string }
+  | { type: 'gmTool'; op: string; args: unknown[]; userId: string }
+
+/** GM-side handlers other modules register (apps/table-tools.ts), called through `gmTool`. */
+const GM_TOOLS = new Map<string, (userId: string, ...args: any[]) => unknown>()
+export const registerGmTool = (op: string, run: (userId: string, ...args: any[]) => unknown) => void GM_TOOLS.set(op, run)
+
+/** Run a registered GM tool: here when this user is a GM, else on the active GM's client. */
+export async function gmTool(op: string, ...args: unknown[]) {
+  if (game.user.isGM) return GM_TOOLS.get(op)?.(game.user.id, ...args)
+  relay({ type: 'gmTool', op, args, userId: game.user.id })
+}
 
 async function perform(request: Request) {
+  if (request.type === 'gmTool') return GM_TOOLS.get(request.op)?.(request.userId, ...(Array.isArray(request.args) ? request.args : []))
   if (request.type === 'buildCrawler') {
     // The builder checks every choice again here; a refusal goes back to the player.
     try {

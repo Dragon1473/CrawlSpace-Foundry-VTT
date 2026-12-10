@@ -8,6 +8,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { buildEffect, convertRow, stableId } from '../src/import/convert.ts'
+import { BUFFS, REFLECTION_MAX_STACKS, buffDescription } from '../src/rules/buffs.ts'
+import { missingNamedChanges } from '../src/rules/debuffs.ts'
 import { isRangedAttackText } from '../src/rules/damage-effects.ts'
 import { overrideRuleEffects } from '../src/import/homebrew-format.ts'
 import { priceDocuments } from '../src/rules/item-economy.ts'
@@ -91,6 +93,45 @@ for (const row of rows) {
     added++
   }
   console.log(`backgrounds: ${added} from the rulebooks' builder list`)
+}
+
+// The standard buffs (src/rules/buffs.ts, our own summaries): one the database has is tagged Internal or External and
+// linked to its status (so the token HUD shows it as on); one it lacks joins the Buffs & Conditions pack.
+{
+  const have = new Map(byPack.conditions.map((doc) => [String(doc.name).trim().toLowerCase(), doc]))
+  let tagged = 0
+  let added = 0
+  for (const buff of BUFFS) {
+    const doc = have.get(buff.name.toLowerCase())
+    if (doc) {
+      doc.flags = { ...doc.flags, crawlspace: { ...doc.flags?.crawlspace, buffKind: buff.kind } }
+      doc.statuses = [...new Set([...(doc.statuses ?? []), buff.id])]
+      const tag = buff.kind === 'external' ? 'External Buff.' : 'Internal Buff.'
+      if (!String(doc.description ?? '').includes(tag)) doc.description = `<p><strong>${tag}</strong></p>${doc.description ?? ''}`
+      tagged++
+      continue
+    }
+    byPack.conditions.push(
+      stamp(
+        {
+          _id: stableId(`standard-buff-${buff.id}`),
+          name: buff.name,
+          img: buff.img,
+          type: 'base',
+          description: buffDescription(buff),
+          disabled: false,
+          transfer: true,
+          statuses: [buff.id],
+          system: { changes: missingNamedChanges(buff.name), conditionType: 'buff', stacks: 1, maxStacks: buff.id === 'damage-reflection' ? REFLECTION_MAX_STACKS : null, durationText: buff.duration },
+          ...(buff.durationSeconds ? { duration: { value: buff.durationSeconds, units: 'seconds' } } : {}),
+          flags: { crawlspace: { buffKind: buff.kind, standardBuff: true } },
+        },
+        systemManifest.version,
+      ),
+    )
+    added++
+  }
+  console.log(`conditions: ${tagged} standard buffs tagged, ${added} added`)
 }
 
 // Aiming modifies Ranged Attack skills; its text doesn't list them, so link every ranged attack skill.

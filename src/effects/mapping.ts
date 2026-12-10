@@ -41,6 +41,8 @@ export const CUSTOM_CHANGE_TYPES = {
   statPercent: 'crawlspace.statPercent',
   modLoss: 'crawlspace.modLoss',
   rollMode: 'crawlspace.rollMode',
+  /** A die size change for the rolls its key names (rules/die-size.ts). */
+  dieSize: 'crawlspace.dieSize',
   special: 'crawlspace.special',
   /** A rule that waits for a trigger (trigger-events.ts). */
   triggered: 'crawlspace.triggered',

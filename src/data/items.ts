@@ -1,4 +1,5 @@
 import { rankCap } from '../effects/rank-cap'
+import { rankBenefitCap } from '../rules/crb-rules'
 import { followerRank, ranksFollowFloor } from '../rules/pets'
 import { GEAR_SLOTS } from '../config'
 import { rankDie, splitRankDice } from '../rules/core'
@@ -129,7 +130,10 @@ function prepareRanked(model: any, kind: 'skill' | 'spell') {
   const bonus = Number(bonuses?.[kind === 'skill' ? 'skillRanks' : 'spellRanks']?.[name]) || 0
   model.rank.cap = rankCap(actor, model.parent?.name ?? '')
   model.rank.base = Math.floor(Math.min(model.rank.cap, model.rank.value + baseBonus))
-  model.rank.total = Math.max(0, Math.floor(Math.min(model.rank.cap, model.rank.override ?? model.rank.base + bonus)))
+  // Rank 16+ is kept but works only from the Sixth Floor (rules/crb-rules.ts rankBenefitCap).
+  const benefitCap = actor?.type === 'crawler' ? rankBenefitCap(model.rank.cap, actor.system?.details?.floor) : model.rank.cap
+  model.rank.total = Math.max(0, Math.floor(Math.min(benefitCap, model.rank.override ?? model.rank.base + bonus)))
+  model.rank.dormant = Math.max(0, Math.floor(Math.min(model.rank.cap, model.rank.base + bonus)) - model.rank.total)
   // Pets, mounts and minions don't track Ranks: theirs are the floor number, raised by nothing else (an override still wins).
   if (ranksFollowFloor(actor)) {
     model.rank.base = followerRank(actor.system?.floor)
@@ -563,7 +567,7 @@ export class BackgroundData extends foundry.abstract.TypeDataModel {
 }
 
 /** What using an action does beyond posting it (actions-config.ts runAction). */
-export const ACTION_BEHAVIORS = ['', 'check', 'evade', 'hotlist', 'hotlistHealing', 'move', 'bumpFists'] as const
+export const ACTION_BEHAVIORS = ['', 'check', 'evade', 'hotlist', 'hotlistHealing', 'move', 'bumpFists', 'callPlay', 'help', 'intervene'] as const
 
 /** A common combat action or interrupt (the Actions packs), dropped onto a crawler's actions tables. */
 export class ActionData extends foundry.abstract.TypeDataModel {

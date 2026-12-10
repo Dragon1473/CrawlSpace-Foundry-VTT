@@ -50,6 +50,18 @@ const ACTIONS = {
       behavior: 'hotlist',
       text: 'Use a potion, scroll, tool or other item on your Hotlist. Pick the item when you use it.',
     },
+    {
+      name: 'Call a Play',
+      img: 'icons/skills/social/diplomacy-handshake-yellow.webp',
+      behavior: 'callPlay',
+      text: 'Shout a play to one targeted ally: roll 2d6 and keep the highest. The ally adds it to their next Check; if that Check would succeed without it, it adds to the damage instead.',
+    },
+    {
+      name: 'Help',
+      img: 'icons/skills/social/intimidation-impressing.webp',
+      behavior: 'help',
+      text: 'Outside combat, help one targeted ally with a Skill Check before they roll: 1d6 if you have Ranks in the skill, 1d2 if not. Not for Stat Checks or Party Checks.',
+    },
   ],
   'interrupt-actions': [
     {
@@ -61,8 +73,9 @@ const ACTIONS = {
     {
       name: 'Intervene',
       img: 'icons/svg/angel.svg',
+      behavior: 'intervene',
       formula: '1d6',
-      text: 'Roll 1d6 and add it to a party member’s d20 roll, after it is known whether that roll succeeded.',
+      text: 'Roll 1d6 and add it to a party member’s failed d20 roll, after it is known whether that roll succeeded (combat only; not Stat Checks or a Natural 1). Use the Intervene button on the roll’s chat card.',
     },
     {
       name: 'Catcher',

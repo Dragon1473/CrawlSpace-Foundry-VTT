@@ -36,7 +36,9 @@ export const canAssignStats = (floor: number) => floor >= 3
 export function advancementCheck(rank: number, kind: AdvancementKind, floor: number, exception = false) {
   if (!Number.isSafeInteger(rank) || rank < 0) return { eligible: false, cap: 0 }
   if (kind !== 'floor' && rank > 4) return { eligible: false, cap: 0 }
-  const cap = floor >= 7 && exception ? 20 : 15
+  // An ability allowing Rank 20 lets the rank rise on any floor; Rank 16+ benefits wait for Floor 6 (rankBenefitCap).
+  void floor
+  const cap = exception ? 20 : 15
   return { eligible: rank < cap, cap }
 }
 

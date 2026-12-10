@@ -602,7 +602,12 @@
     border-bottom: 1px dotted var(--crawl-border);
   }
   .crawl-card .target-name {
-    flex: 1;
+    /* The name keeps to one line; the row wraps its buttons below it instead. */
+    flex: 1 1 auto;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-weight: bold;
   }
   .crawl-card .target-evade {
@@ -709,13 +714,32 @@
   }
   .crawl-phases .phase-current {
     display: flex;
+    /* Narrow sidebars: the Surprise Round and Declare buttons wrap to a new line instead of being cut off. */
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
     margin-top: 0.3rem;
   }
-  .crawl-phases .phase-current button {
+  .crawl-phases .phase.skipped {
+    opacity: 0.3;
+    text-decoration: line-through;
+  }
+  .crawl-phases .phase-round {
     flex: none;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+  .crawl-phases .phase-round.surprise {
+    color: var(--crawl-accent);
+    font-weight: bold;
+    opacity: 1;
+  }
+  .crawl-phases .phase-current strong {
+    flex: 1;
+  }
+  .crawl-phases .phase-current button {
+    flex: 1 0 auto;
     width: auto;
     font-size: 0.8rem;
     line-height: 1.6;
@@ -762,6 +786,20 @@
   }
   .combat-tracker .combatant.crawl-acting.side-mob {
     box-shadow: inset 3px 0 0 var(--crawl-bad);
+  }
+  /* PvP mode: the crawler whose turn it is (highest initiative not yet done). */
+  .combat-tracker .combatant.crawl-pvp-turn {
+    box-shadow: inset 6px 0 0 var(--crawl-good);
+    font-weight: bold;
+  }
+  .crawl-phases .phase-waiting li.pvp-turn {
+    font-weight: bold;
+  }
+  .crawl-phases .phase-waiting .crawl-initiative {
+    margin-left: auto;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.25);
   }
 
   /* =========================================================

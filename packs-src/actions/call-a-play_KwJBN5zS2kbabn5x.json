@@ -1,0 +1,36 @@
+{
+  "_id": "KwJBN5zS2kbabn5x",
+  "name": "Call a Play",
+  "type": "action",
+  "img": "icons/skills/social/diplomacy-handshake-yellow.webp",
+  "sort": 700,
+  "system": {
+    "description": "<p>Shout a play to one targeted ally: roll 2d6 and keep the highest. The ally adds it to their next Check; if that Check would succeed without it, it adds to the damage instead.</p>",
+    "notes": "",
+    "source": {
+      "database": "",
+      "id": null,
+      "book": "",
+      "pages": ""
+    },
+    "kind": "action",
+    "behavior": "callPlay",
+    "skills": "",
+    "formula": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.38",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!KwJBN5zS2kbabn5x"
+}

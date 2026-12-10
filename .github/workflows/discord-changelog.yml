@@ -1,6 +1,6 @@
-
 name: Discord Changelog Notification
 
+# When the wiki's Changelog page changes, post its newest entry (the first "## " section) to the Discord channel.
 on:
   gollum:
 
@@ -11,52 +11,71 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Send changelog notification
+      - name: Send the newest changelog entry
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WIKI_GIT: https://github.com/${{ github.repository }}.wiki.git
+          WIKI_URL: https://github.com/${{ github.repository }}/wiki
         run: |
           python3 <<'PY'
           import json
           import os
+          import re
+          import subprocess
           import urllib.request
 
           with open(os.environ["GITHUB_EVENT_PATH"]) as f:
               event = json.load(f)
 
-          for page in event.get("pages", []):
-              name = page.get("page_name", "").lower()
+          page = next((p for p in event.get("pages", [])
+                       if p.get("page_name", "").lower().replace("-", "").replace(" ", "") == "changelog"), None)
+          if not page:
+              print("The Changelog page did not change.")
+              raise SystemExit(0)
 
-              if name.replace("-", "").replace(" ", "") != "changelog":
-                  continue
+          subprocess.run(["git", "clone", "--quiet", os.environ["WIKI_GIT"], "wiki"], check=True)
+          if page.get("sha"):
+              subprocess.run(["git", "-C", "wiki", "checkout", "--quiet", page["sha"]], check=False)
+          path = next(os.path.join(root, name) for root, _, files in os.walk("wiki")
+                      for name in files if name.lower() == "changelog.md" and ".git" not in root)
+          text = open(path, encoding="utf-8").read()
 
-              payload = {
-                  "username": "CrawlSpace Development",
-                  "allowed_mentions": {"parse": []},
-                  "embeds": [{
-                      "title": "🚀 CrawlSpace Development Update",
-                      "description": (
-                          "The CrawlSpace changelog has been updated!\n\n"
-                          "Check out the latest improvements, "
-                          "new features, and bug fixes.\n\n"
-                          f"[📋 View the Changelog]({page['html_url']})"
-                      ),
-                      "color": 3066993,
-                      "footer": {
-                          "text": "CrawlSpace VTT • Development Updates"
-                      }
-                  }]
-              }
+          # The newest entry: its "## version (date)" heading and the lines up to the next "## ".
+          match = re.search(r"^## (.+?)\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+          if not match:
+              print("No changelog entry found.")
+              raise SystemExit(0)
+          heading, body = match.group(1).strip(), match.group(2).strip()
 
-              request = urllib.request.Request(
-                  os.environ["DISCORD_WEBHOOK_URL"],
-                  data=json.dumps(payload).encode(),
-                  headers={
-                      "Content-Type": "application/json",
-                      "User-Agent": "CrawlSpace-VTT"
-                  },
-                  method="POST"
-              )
+          # Wiki links (Page#anchor) become full links so they work in Discord.
+          wiki = os.environ["WIKI_URL"]
+          body = re.sub(r"\]\((?!https?://|#)([^)\s]+)\)", lambda m: f"]({wiki}/{m.group(1)})", body)
 
-              with urllib.request.urlopen(request) as response:
-                  print(f"Discord notification sent: {response.status}")
+          link = f"\n\n[📋 Full changelog]({page['html_url']})"
+          limit = 4096 - len(link)
+          if len(body) > limit:
+              cut = body[: limit - 2].rsplit("\n", 1)[0]
+              body = cut + "\n…"
+          description = body + link
+
+          payload = {
+              "username": "CrawlSpace Development",
+              "allowed_mentions": {"parse": []},
+              "embeds": [{
+                  "title": f"🚀 CrawlSpace {heading}",
+                  "url": page["html_url"],
+                  "description": description,
+                  "color": 3066993,
+                  "footer": {"text": "CrawlSpace VTT • Development Updates"},
+              }],
+          }
+
+          request = urllib.request.Request(
+              os.environ["DISCORD_WEBHOOK_URL"],
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json", "User-Agent": "CrawlSpace-VTT"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request) as response:
+              print(f"Discord notification sent for {heading}: {response.status}")
           PY

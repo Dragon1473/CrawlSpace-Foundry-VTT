@@ -238,7 +238,8 @@
       "ShieldDr": "Shield DR",
       "ShieldDrShort": "Shield",
       "ShieldDrHint": "Shield DR from your equipped shield. A Shield Block that Major Fails reduces it by 1 DR, a Critical Fail reduces it by 2; it breaks when it reaches 0 DR.",
-      "ShieldRepair": "Repair your equipped shield: restore its DR and mend it"
+      "ShieldRepair": "Repair your equipped shield: restore its DR and mend it",
+      "Lift": "Lifting limit: {lbs} lb (Strength × 15)"
     },
     "Trait": {
       "Resist": "Resist",
@@ -561,7 +562,9 @@
       "Learn": "Teaches the spell (tome)",
       "LearnHint": "A tome: using it teaches the spell at the Rank below, adds it to the crawler's spells to cast and advance as usual, and uses the tome up.",
       "Learned": "{actor} learns {spell} at Rank {rank} from {item}.",
-      "AlreadyKnown": "{actor} already knows {spell}. {item} was not used."
+      "AlreadyKnown": "{actor} already knows {spell}. {item} was not used.",
+      "RollRank": "Unknown Rank: roll 1d6 − 1 (at least 1)",
+      "RankRolled": "{name}: the tome's Rank is {rank}."
     },
     "Achievement": {
       "Reward": "Reward",
@@ -731,7 +734,9 @@
       "NoTargets": "No targets. Target tokens before attacking to see hit or miss.",
       "OpposedDc": "{stat} DC {dc}",
       "OpposedNoTargets": "{stat}-Opposed: target tokens before rolling to see each one's success or failure against its {stat} Difficulty.",
-      "FloorCheck": "Floor check · DC {dc}"
+      "FloorCheck": "Floor check · DC {dc}",
+      "NearMiss": "Near Miss",
+      "StatCheckNote": "Stat Check: no Intervene or Help."
     },
     "Damage": {
       "Damage": "Damage",
@@ -753,7 +758,8 @@
       "Tier": {
         "amazing": "Amazing",
         "critical": "Critical"
-      }
+      },
+      "IgnoresDr": "Ignores DR"
     },
     "AiFavor": {
       "Label": "AI Favor",
@@ -815,7 +821,7 @@
       }
     },
     "Combat": {
-      "RoundPhase": "Round {round}: {phase}",
+      "RoundPhase": "{round}: {phase}",
       "SystemAI": "System AI",
       "Declare": "Declare mob attack",
       "Mob": "Mob",
@@ -871,7 +877,28 @@
       "Clap": "Blade Clap",
       "ClapAgainst": "Blade Clap against {attack}",
       "Clapped": "Blade Clap {total}",
-      "ActionsUsed": "{declared} of {total} actions"
+      "ActionsUsed": "{declared} of {total} actions",
+      "EvadeFail": {
+        "major": "Major Fail: +{floor} damage, Minor Injury after combat",
+        "critical": "Critical Fail: double damage, Major Injury after combat"
+      },
+      "EvadeEdge": "Advantage on the next Attack against this mob",
+      "EvadeEdgeUsed": "Advantage: an Amazing or Critical Evade against this mob",
+      "Surprise": {
+        "Title": "Surprise!",
+        "Ask": "Did the crawlers catch the mobs unaware? They get a Surprise Round before round 1: one Action each, straight to the Crawler Action Phase, and the mobs don't act.",
+        "Card": "The crawlers have the jump on them: a Surprise Round, one Action each, before the mobs can react."
+      },
+      "SurpriseRound": "Surprise Round",
+      "SurpriseStartHint": "The crawlers caught the mobs unaware: make this a Surprise Round. One Action each, the mob and Reaction phases are skipped, and the next round is round 1.",
+      "SurpriseSkipped": "skipped in the Surprise Round",
+      "Wrap": {
+        "Title": "Combat over",
+        "Injuries": "Injuries from failed Evades",
+        "Loot": "First pick of the loot",
+        "LootFirst": "{killer} gets first pick of {name}'s loot",
+        "Ended": "Conditions that ended with the fight"
+      }
     },
     "Condition": {
       "Title": "Conditions",
@@ -2169,7 +2196,14 @@
         "award": "Reward",
         "limit": "Limit",
         "uses": "Uses per limit",
-        "with": "Only attacks with"
+        "with": "Only attacks with",
+        "dieTarget": "Rolls (comma list: This item, Damage, Healing, Intervene, Call a Play, Help, All, or a skill, spell or weapon by name)",
+        "dieValue": "Die size"
+      },
+      "DieValue": {
+        "up": "Up {n} size(s)",
+        "down": "Down {n} size(s)",
+        "set": "Set to {die}"
       },
       "RollKind": {
         "attackMode": "Attack rolls",
@@ -2201,6 +2235,7 @@
         "baseSpellRank": "Base Spell Rank",
         "healthBonus": "Health Bonus",
         "rollMode": "Advantage / Disadvantage",
+        "dieSize": "Die Size",
         "inherentSpell": "Inherent Spell",
         "lightOrb": "Light",
         "raiseMinion": "Raise as Minion",
@@ -4165,6 +4200,163 @@
       "Taken": "Someone already rides {name}.",
       "Mounted": "{rider} mounts {mount} (a Move Action).",
       "Dismounted": "{rider} dismounts {mount} (a Move Action)."
+    },
+    "Debuff": {
+      "FatalSave": "Con save against {effect}",
+      "FatalSaved": "{name} shrugs off {effect} before it drops them to 0%: the debuff ends and the damage is avoided."
+    },
+    "Injury": {
+      "Escalated": "{name} gained {from} again: it becomes a {to}.",
+      "AfterCombat": "Injuries after combat",
+      "minor-injury": "Minor Injury",
+      "major-injury": "Major Injury"
+    },
+    "Intervene": {
+      "Label": "Intervene",
+      "Hint": "Spend your Interrupt: roll 1d6 and add it to this roll. Select your own token first. Not for Stat Checks or a Natural 1.",
+      "Roll": "Intervene for {name}",
+      "Added": "{name} intervened: +{value}",
+      "NewTotal": "New total {total}",
+      "NoHelper": "Select your crawler's token (or set your character) to help.",
+      "NotYourself": "You can't Intervene, Catch or Taunt for yourself.",
+      "UseCard": "Intervene comes after the roll: use the Intervene button on the failed roll's chat card.",
+      "Catch": "Catch",
+      "CatchHint": "Spend your Interrupt to take this hit in their place. You Tank it: no roll. Select your own token first.",
+      "Taunt": "Taunt",
+      "TauntHint": "Spend your Interrupt and roll INT against the mob's INT Difficulty. On a success the attack turns on you, and you can still Evade. Select your own token first.",
+      "TauntLabel": "Taunt {mob}",
+      "Caught": "Caught the hit meant for {from}",
+      "Taunted": "Taunted the mob away from {from}"
+    },
+    "Aid": {
+      "PlayFrom": "Called Play ({name})",
+      "HelpFrom": "Help ({name})",
+      "TargetOneAlly": "Target exactly one ally (not yourself) first.",
+      "PlayCard": "Call a Play for {name}",
+      "PlayHint": "Added to their next Check; if the Check succeeds without it, it goes to the damage instead.",
+      "PlayWaiting": "{name} has a Called Play of +{value} from {from} waiting for their next roll.",
+      "HelpWaiting": "{name} has +{value} Help from {from} waiting for their next check with that skill.",
+      "PlayToDamage": "Called Play not needed: +{n} to the damage instead.",
+      "Help": "Help",
+      "HelpTitle": "Help {name}",
+      "HelpHint": "Pick the skill you're helping with. With Ranks in it you add 1d6, without 1d2. Help is rolled before their check.",
+      "HelpSkill": "Your skill",
+      "HelpOther": "Or a skill you don't have",
+      "HelpOtherHint": "Skill name (adds 1d2)",
+      "HelpCard": "Help for {name} ({skill})",
+      "NoRetry": "{skill} already had a Major or Critical Fail this scene: by the book it can't be tried again until things change. Rolling anyway.",
+      "InReach": "{name} is within 5 ft: Ranged and Spell Attacks have Disadvantage.",
+      "Cover": "Target in cover",
+      "CoverDetail": "Disadvantage (beyond melee reach)",
+      "Invisible": "Invisible (Hidden)",
+      "InvisibleUntil": "Until you attack, fail a check or show yourself",
+      "Revealed": "{name} gave away their hiding place.",
+      "BloodTrailCured": "First Aid stops the bleeding: Blood Trail ends for {names}.",
+      "HiddenUngraded": "{name} is hidden (Invisible). The roll had no targets or Difficulty: remove it if a foe spots them.",
+      "PotionTooSoon": "{name} drank a potion too soon after the last one: Potion Sickness.",
+      "RuleOfThree": "{name} has {count} External Buffs active. The Rule of Three allows {limit}.",
+      "Pace": {
+        "Name": "Travel pace",
+        "Hint": "Fast: Disadvantage on Perception and Survival, and no Hiding. Slow: Advantage on them.",
+        "fast": "Fast",
+        "normal": "Normal",
+        "slow": "Slow",
+        "fastNote": "Fast travel pace: Disadvantage.",
+        "slowNote": "Slow travel pace: Advantage.",
+        "fastHide": "Fast travel pace: there's no hiding at this speed."
+      },
+      "ShowOff": "Play to the cameras",
+      "ShowOffDetail": "Disadvantage; a success earns a Popularity or AI Favor award",
+      "ShowOffCard": "{name} showed off for the cameras on {check} and pulled it off. Award Popularity or AI Favor?",
+      "OpenAwards": "Open Awards",
+      "CluesExtra": "Amazing Success or better: one extra clue. No clue to give? The GM can grant the party an edge instead.",
+      "ClueEdge": "No clue: party gets Advantage",
+      "ClueEdgeName": "Clue: Advantage",
+      "ClueEdgeUntil": "Your next Attack or Evade",
+      "ClueEdgeGiven": "{names}: Advantage on the next Attack or Evade.",
+      "HideDifficulty": {
+        "Name": "Hide Difficulties from players",
+        "Hint": "Players' check and attack cards show the result (and Near Miss) but not the Difficulty or Evade it was rolled against. The GM still sees everything."
+      },
+      "Pvp": {
+        "Name": "PvP mode (optional rule)",
+        "Hint": "For fights between crawlers: each crawler has one Action a round plus an Evade, and a crawler attacked by a crawler Evades against the attack's total. Each round every crawler rolls initiative (d20 + DEX) and they act in that order.",
+        "Toggle": "PvP mode (crawler vs crawler)",
+        "On": "PvP mode on: crawlers roll initiative each round (d20 + DEX) and have one Action plus Evade.",
+        "Off": "PvP mode off.",
+        "InitiativeTitle": "PvP initiative, round {round}",
+        "InitiativeHint": "Highest acts first. Equal totals act at the same time.",
+        "Tied": "tied",
+        "TurnHint": "Their turn: highest initiative not yet done",
+        "InitiativeLabel": "Initiative (d20 + DEX)"
+      },
+      "PvpAwaiting": "Evade vs {total}",
+      "PvpEvade": "Evade (DC {total})",
+      "PvpEvaded": "Evaded ({total})",
+      "PvpHit": "Hit (Evade {total})",
+      "PvpNotYours": "Only the target's owner can roll this Evade."
+    },
+    "Tools": {
+      "Title": "Table Tools",
+      "Hint": "Call for a check from the party, drop someone down a hole, or set the travel pace.",
+      "CallCheck": "Call for a check",
+      "Check": "Skill or stat",
+      "Difficulty": "Difficulty",
+      "DifficultyHint": "One number, or several (12, 17, 22) for an Escalating Check: each roll earns every step it meets.",
+      "AsParty": "Party Check (the party succeeds if half or more succeed; no Help)",
+      "Who": "Who rolls",
+      "Post": "Post",
+      "Roll": "Roll",
+      "Steps": "Steps met: {steps}",
+      "GroupCheck": "Check: {check}",
+      "PartyCheck": "Party Check: {check}",
+      "PartyRule": "Each Amazing Success turns a failure into a success; each Major Fail turns a success into a failure.",
+      "PartySuccess": "The party succeeds ({successes} of {needed} needed).",
+      "PartyFail": "The party fails ({successes} of {needed} needed).",
+      "PartyWaiting": "Waiting on rolls: {successes} successes so far, {needed} needed.",
+      "FailGives": "Failure: {debuff}",
+      "NotYours": "That roll belongs to someone else's crawler.",
+      "Falling": "Falling",
+      "FallingHint": "Falling damage for {names}: 1d6 Bludgeoning per 10 ft (up to 20d6), and they land prone (Take Down).",
+      "FallingNoTokens": "Select or target the tokens that fall first.",
+      "Feet": "Feet fallen",
+      "Fall": "Fall",
+      "FallingCard": "Falling ({feet} ft)",
+      "Travel": "Travel",
+      "TravelSoFar": "Travel today so far: {hours} hours.",
+      "TravelAdd": "Hours travelled",
+      "TravelClockHint": "The clock moves forward by the hours travelled. A new day on the clock starts the day's count again.",
+      "Save": "Save",
+      "Endurance": "Endurance",
+      "AwardLevels": "Award +{n} levels",
+      "Awarded": "{names} gained {n} levels.",
+      "GMOnly": "Only the GM can do that.",
+      "BossLevels": "{name} ({tier} Boss) is down: each party member gains levels.",
+      "CrawlerLevels": "{killer} killed {name}",
+      "CrawlerLevelsNote": "1d6 rolled {roll}, adjusted by the level gap ({killer} vs {victim}); at least 1, at most 15.",
+      "QuestLevels": "Quest completed: {name}",
+      "QuestLevelsNote": "At least one level each. Change it by hand if the quest was worth more.",
+      "SafeFall": "Safe Fall: {names} land on their feet and take no damage."
+    },
+    "Buff": {
+      "ReflectTitle": "Damage Reflection",
+      "ReflectAsk": "{name} lost {slots} Health Bar slot(s) to {attacker}. Use Damage Reflection to make {attacker} lose 1 slot?",
+      "ReflectButton": "Reflect 1 slot onto {attacker}",
+      "ReflectNotYours": "Only the buffed crawler's owner can use their Damage Reflection.",
+      "ReflectGone": "The Damage Reflection buff is no longer there.",
+      "ReflectUsed": "Damage Reflection was already used for this hit.",
+      "ResistTitle": "Resistances & Immunities: {name}",
+      "ResistKind": "Response",
+      "Resistance": "Resistance (half damage)",
+      "Immunity": "Immunity (no damage)",
+      "ResistHint": "Pick the damage types it protects against. The buff is renamed to match, e.g. Resistance (Fire).",
+      "ResistOk": "Set"
+    },
+    "Escape": {
+      "Extinguish": "Extinguish: {name}",
+      "ExtinguishHint": "Put the flames out: a DEX Stat Check against 10 + Floor. Success ends Burned.",
+      "Escape": "Escape: {name}",
+      "EscapeHint": "Break free: Escape Artist (or STR without it) against the targeted holder's STR Difficulty, or 10 + Floor with no target. Success ends Held."
     }
   }
 }

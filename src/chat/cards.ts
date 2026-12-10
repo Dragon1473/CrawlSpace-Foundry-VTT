@@ -11,6 +11,14 @@ import { promptRepair } from '../rules/repair'
 import { answerCraftRequest } from '../actors/crafting'
 import { ExperimentReview } from '../apps/craft-review'
 import { regeneratePet } from '../actors/pets'
+import { interveneBar, interveneOnCard, interveneOnDefense, redirectOnDefense } from '../combat/intervene'
+import { awardLevels, rollGroupCheck } from '../apps/table-tools'
+import { cureBloodTrail, giveClueEdge, hideDifficulties, pvpEvade, stripDifficulties } from '../effects/table-aids'
+import { openAwards } from '../apps/awards'
+import { partyCrawlers } from '../actors/party'
+import { isNearMiss } from '../rules/crb-rules'
+import { reflectDamage } from '../effects/buffs'
+import { naturalD20 } from '../dice/rolls'
 
 /**
  * Damage and healing run on the active GM's client when there is one, so the triggers and hooks they set off
@@ -74,7 +82,7 @@ async function onAction(message: any, button: HTMLElement) {
       const targets = hits.map((target: any) => target.uuid)
       // The Size rule's melee damage, when every target hit qualifies for it.
       const { damage, details } = withSizeDamage(flags.damage, hits)
-      return rollDamage(speaker, damage, { label: flags.label, subtitle: flags.subtitle, img: flags.img, tier, targets, sources: flags.sources, details })
+      return rollDamage(speaker, damage, { label: flags.label, subtitle: flags.subtitle, img: flags.img, tier, targets, sources: flags.sources, itemId: flags.itemId || undefined, details })
     }
     case 'apply-damage': {
       const multiplier = Number(button.dataset.multiplier) || 1
@@ -84,9 +92,13 @@ async function onAction(message: any, button: HTMLElement) {
         const block = blocking ? shieldBlockFor(actor) : null
         const shieldBlock = block && shieldBlockAllowed({ area: flags.area, types: flags.types }, block.rank) ? block : undefined
         if (blocking && !shieldBlock) ui.notifications.warn(game.i18n.format('CRAWLSPACE.Damage.CannotBlock', { name: actor.name }))
-        await healthAction(actor, 'applyDamage', total, {
+        // A failed Evade's extra damage for this target (a Major Fail's +Floor, a Critical Fail's ×2).
+        const mod = flags.targetMods?.[actor.uuid] ?? {}
+        await healthAction(actor, 'applyDamage', total + (Number(mod.bonus) || 0), {
           types: flags.types ?? [],
-          multiplier,
+          multiplier: multiplier * (Number(mod.multiplier) || 1),
+          ignoreDr: !!flags.ignoreDr,
+          fromDebuff: flags.fromDebuff || undefined,
           armorPiercing: flags.armorPiercing,
           magic: flags.magic,
           area: flags.area,
@@ -102,7 +114,9 @@ async function onAction(message: any, button: HTMLElement) {
       return
     }
     case 'apply-heal': {
-      for (const actor of await rowActors(button, flags.targets ?? [])) await healthAction(actor, 'applyHealing', total)
+      const healed = await rowActors(button, flags.targets ?? [])
+      for (const actor of healed) await healthAction(actor, 'applyHealing', total)
+      if (flags.firstAid) await cureBloodTrail(healed)
       return
     }
     case 'toggle-block': {
@@ -161,6 +175,29 @@ async function onAction(message: any, button: HTMLElement) {
       if (combat && game.user.isGM) return combat.rollDeclarationDamage(flags.declarationId)
       return
     }
+    case 'intervene':
+      return interveneOnCard(message)
+    case 'intervene-defense':
+      return interveneOnDefense(message, button.dataset.target ?? '')
+    case 'pvp-evade':
+      return pvpEvade(message, button.dataset.target ?? '')
+    case 'clue-edge':
+      return giveClueEdge(partyCrawlers())
+    case 'open-awards': {
+      if (!game.user.isGM) return
+      const actor = await fromUuid(button.dataset.actor ?? '')
+      return actor ? openAwards([actor]) : undefined
+    }
+    case 'group-check-roll':
+      return rollGroupCheck(message, button.dataset.actor ?? '')
+    case 'award-levels':
+      return awardLevels(button)
+    case 'reflect-damage':
+      return reflectDamage(message, button)
+    case 'catch-hit':
+      return redirectOnDefense(message, button.dataset.target ?? '', 'catch')
+    case 'taunt-hit':
+      return redirectOnDefense(message, button.dataset.target ?? '', 'taunt')
     case 'end-turn': {
       const combat = game.combats.get(button.dataset.combat ?? '')
       if (combat) return combatAction(combat, 'markDone', button.dataset.combatant)
@@ -173,7 +210,10 @@ async function onAction(message: any, button: HTMLElement) {
 async function renderFooter(message: any) {
   const flags = message.flags?.crawlspace ?? {}
   if (flags.kind === 'attack') {
-    const targets = flags.targets ?? []
+    // A Fail by 1–2 is announced as a Near Miss, so an ally can Intervene.
+    const total = (Number(message.rolls?.[0]?.total) || 0) + (flags.intervene ?? []).reduce((sum: number, entry: any) => sum + (Number(entry.value) || 0), 0)
+    const natural = naturalD20(message.rolls?.[0])
+    const targets = (flags.targets ?? []).map((target: any) => (isNearMiss(total, target.difficulty, natural) ? { ...target, outcome: game.i18n.localize('CRAWLSPACE.Roll.NearMiss') } : target))
     return foundry.applications.handlebars.renderTemplate('systems/crawlspace/templates/chat/card-footer.hbs', {
       isAttack: true,
       targets,
@@ -191,6 +231,7 @@ async function renderFooter(message: any) {
       canBlock: !!block,
       blockAllowed: !!block && shieldBlockAllowed({ area: flags.area, types: flags.types }, block.rank),
       blocked: blocked.has(uuid),
+      note: flags.targetMods?.[uuid]?.note ?? '',
     }
   })
   // Always offer the controlled tokens too, so a GM can apply the card to someone else.
@@ -229,6 +270,13 @@ export function registerChatHandlers() {
       })
     })
     const kind = message.flags?.crawlspace?.kind
+    // The GM can keep Difficulties off players' cards (the result still shows).
+    if (!game.user.isGM && hideDifficulties()) stripDifficulties(html)
+    // Intervene: who helped, the new result, and the button while the card can still be helped (combat/intervene.ts).
+    if (['check', 'attack'].includes(kind) && !html.querySelector('.intervene-bar')) {
+      const bar = interveneBar(message)
+      if (bar) html.querySelector('.message-content')?.insertAdjacentHTML('beforeend', bar)
+    }
     if (!['attack', 'damage', 'healing'].includes(kind) || html.querySelector('.crawl-footer')) return
     // Cards posted before the footer existed carry their buttons in the header already.
     if (html.querySelector('.attack-targets, [data-crawl-action="damage-tier"], .crawl-apply')) return

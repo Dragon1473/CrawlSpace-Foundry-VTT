@@ -17,7 +17,7 @@
   <div class="char-attributes">
     {{#each stats as |stat|}}
     <section class="attribute-card">
-      <h3><a class="rollable" data-action="rollStat" data-stat="{{stat.key}}" data-tooltip="{{localize 'CRAWLSPACE.Roll.StatHint'}}">{{stat.label}}</a></h3>
+      <h3><a class="rollable" data-action="rollStat" data-stat="{{stat.key}}" data-tooltip="{{localize 'CRAWLSPACE.Roll.StatHint'}}">{{stat.label}}</a>{{#if stat.lift}} <i class="fa-solid fa-circle-info lift-info" data-tooltip="{{localize 'CRAWLSPACE.Stat.Lift' lbs=stat.lift}}" aria-label="{{localize 'CRAWLSPACE.Stat.Lift' lbs=stat.lift}}"></i>{{/if}}</h3>
       <div class="stat-values">
         <label>
           <input type="text" value="{{crawlNumberOrBlank stat.total}}" readonly tabindex="-1" aria-label="{{stat.label}} {{localize 'CRAWLSPACE.Sheet.Enhanced'}}"

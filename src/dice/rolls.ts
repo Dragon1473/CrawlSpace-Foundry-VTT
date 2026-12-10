@@ -1,5 +1,6 @@
 import { endConditionsOn } from '../effects/end-triggers'
 import { floorCheckDc } from '../rules/floor-checks'
+import { changesDice, dieChangeFor, itemRollName, resizeFormula } from '../rules/die-size'
 import { attackOutcome, doubleDice, outcomeLabel, resolveFormulaTokens, SUCCESS_OUTCOMES, type AttackOutcome } from '../rules/core'
 import { debuffById } from '../rules/debuffs'
 import { isRepairSkill, shieldBlockSkill } from '../rules/shield-block'
@@ -12,6 +13,9 @@ import { opposedDifficulty } from '../rules/opposed'
 import { STATS, type StatKey } from '../config'
 import type { AttackDamage } from '../actors/attacks'
 import { playItemAnimation } from '../tokens/animations'
+import { hasEvadeEdge, spendEvadeEdge } from '../effects/crb-effects'
+import { calledPlayUse, isNearMiss, isStatSources, mobPenalized } from '../rules/crb-rules'
+import { afterHideCheck, consumePending, cureBloodTrail, firstAidPatients, isFirstAid, coverModifier, hostileInReach, noteFailedRetry, paceEffect, pendingModifiers, retryWarning, pvpTarget, revealOnAttack, showOffAward, showOffModifier, spendClueEdge } from '../effects/table-aids'
 
 export type RollModeName = 'normal' | 'advantage' | 'disadvantage'
 export type Modifier = {
@@ -35,6 +39,11 @@ export type Modifier = {
   detail?: string
   /** The stat whose modifier this is (str, dex…), so a Modifier Loss (Woozy) can take it away. */
   stat?: string
+  /** An ally's bonus waiting on the actor (effects/table-aids.ts): used up once rolled. `play`: a Called Play. */
+  pendingId?: string
+  play?: boolean
+  /** Playing to the cameras: Disadvantage, and a success earns the GM's Popularity or AI Favor award. */
+  showOff?: boolean
 }
 
 export type CheckOptions = {
@@ -45,6 +54,8 @@ export type CheckOptions = {
   /** Names the effect targets can match, e.g. the skill name, `Spells`, `Ranged`. */
   sources?: string[]
   floorDifficulty?: number
+  /** Tick the Floor check by default (an Unopposed skill's check: rollCheck sets it). */
+  floorDefault?: boolean
   difficulty?: number | null
   /** Skip the dialog (shift-click). */
   fast?: boolean
@@ -135,7 +146,7 @@ export function penaltyModifiers(actor: any): Modifier[] {
 async function promptCheck(options: CheckOptions, mode: RollModeName) {
   const content = await foundry.applications.handlebars.renderTemplate(
     'systems/crawlspace/templates/dialogs/roll-check.hbs',
-    { modifiers: options.modifiers.map((modifier, index) => ({ ...modifier, index, enabled: modifier.enabled !== false })), mode, difficulty: options.difficulty, floorDifficulty: options.floorDifficulty, notes: options.notes ?? [] },
+    { modifiers: options.modifiers.map((modifier, index) => ({ ...modifier, index, enabled: modifier.enabled !== false })), mode, difficulty: options.difficulty, floorDifficulty: options.floorDifficulty, floorDefault: !!options.floorDefault && options.difficulty == null, notes: options.notes ?? [] },
   )
   return foundry.applications.api.DialogV2.wait({
     window: { title: options.label },
@@ -177,6 +188,16 @@ async function promptCheck(options: CheckOptions, mode: RollModeName) {
 
 /** Roll a d20 check with toggled modifiers. Returns the evaluated Roll and the chosen mode. */
 export async function rollD20(actor: any, options: CheckOptions) {
+  // CRB table aids: the travel pace's mode, the no-retry warning, and allies' Called Plays and Help.
+  const pace = paceEffect(actor, options.kind, options.sources)
+  const retry = retryWarning(actor, options.kind, options.sources)
+  if (retry) ui.notifications.warn(retry)
+  // Changed in place: the caller (rollCheck) reads the Difficulty the dialog picked off this same object.
+  Object.assign(options, {
+    extraModes: [...(options.extraModes ?? []), ...(pace.mode ? [pace.mode] : [])],
+    notes: [...(options.notes ?? []), ...(pace.note ? [pace.note] : []), ...(retry ? [retry] : [])],
+    modifiers: [...options.modifiers, ...pendingModifiers(actor, options), ...showOffModifier(actor, options.kind, options.sources)],
+  })
   let mode = effectRollMode(actor, options.kind, options.sources, options.targets, options.extraModes)
   if (options.advantage) mode = mode === 'disadvantage' ? 'normal' : 'advantage'
   // A stat modifier lost for this kind of roll (Woozy: DEX on attacks) counts for nothing.
@@ -192,13 +213,19 @@ export async function rollD20(actor: any, options: CheckOptions) {
     if (answer.extra) modifiers.push({ label: answer.extraLabel, value: answer.extra })
     mode = answer.mode
     options.difficulty = answer.difficulty
-  } else modifiers = modifiers.filter((modifier) => modifier.enabled !== false)
+  } else {
+    modifiers = modifiers.filter((modifier) => modifier.enabled !== false)
+    // Rolled without the dialog: an Unopposed skill's check is against the Floor's Difficulty, as the dialog would be.
+    if (options.floorDefault && options.difficulty == null && options.floorDifficulty != null) options.difficulty = options.floorDifficulty
+  }
   // Ticked damage effects can set the roll mode (Aiming: keep lower).
   mode = toggledRollMode(mode, modifiers)
   const terms = modifiers.filter((modifier) => modifier.value !== 0).map((modifier) => `${modifier.value >= 0 ? '+' : '-'} ${Math.abs(modifier.value)}[${modifier.label.replace(/[[\]]/g, '')}]`)
   const roll = Roll.create(`${MODE_FORMULA[mode]} ${terms.join(' ')}`.trim())
   await roll.evaluate()
-  return { roll, mode, modifiers }
+  await consumePending(actor, modifiers.map((modifier) => modifier.pendingId).filter(Boolean) as string[])
+  const playBonus = modifiers.filter((modifier) => modifier.play).reduce((sum, modifier) => sum + modifier.value, 0)
+  return { roll, mode, modifiers, playBonus, showOff: modifiers.some((modifier) => modifier.showOff) }
 }
 
 /** The natural d20 kept by a check roll. */
@@ -221,9 +248,25 @@ async function afterAction(actor: any) {
   await endConditionsOn(actor, 'action')
 }
 
+/** The check is with an Unopposed skill the actor has (its first source). */
+function isUnopposedSkill(actor: any, sources: string[] = []) {
+  const name = String(sources[0] ?? '').trim().toLowerCase()
+  const skill = name && actor?.items?.find?.((item: any) => item.type === 'skill' && String(item.name).trim().toLowerCase() === name)
+  return !!skill && String(skill.system?.checkType ?? '').trim().toLowerCase() === 'unopposed'
+}
+
+/** The worst of some check results ('Crit miss' first), or null when there are none. */
+function worstOutcome(outcomes: (AttackOutcome | undefined)[]) {
+  const order: AttackOutcome[] = ['Crit miss', 'Major miss', 'Miss', 'Hit', 'Amazing hit', 'Critical hit']
+  const known = outcomes.filter((outcome): outcome is AttackOutcome => !!outcome && order.includes(outcome))
+  return known.length ? known.reduce((worst, outcome) => (order.indexOf(outcome) < order.indexOf(worst) ? outcome : worst)) : null
+}
+
 /** A plain check (attribute, skill, spell): optional difficulty gives an outcome. */
 export async function rollCheck(actor: any, options: CheckOptions) {
   options.floorDifficulty = floorCheckDc(actor.system.details?.floor ?? actor.system.floor, options.sources?.some((name) => /^(STR|INT|CON|DEX|CHA)$/.test(name)) ? 'stat' : 'skill')
+  // An Unopposed skill's check is against the Floor's Difficulty unless the roller says otherwise.
+  options.floorDefault ??= options.kind === 'check' && options.difficulty == null && !options.opposed && isUnopposedSkill(actor, options.sources)
   const result = await rollD20(actor, options)
   if (!result) return null
   if (options.pay && !(await options.pay())) return null
@@ -232,20 +275,27 @@ export async function rollCheck(actor: any, options: CheckOptions) {
   const success = outcome ? SUCCESS_OUTCOMES.includes(outcome) : null
   // A successful Repair check can mend one broken item from its card.
   const repair = !!success && (options.sources ?? []).some((name) => isRepairSkill(name))
+  // A Stat Check says so: no Intervene or Help on it.
+  if (options.flags?.statCheck || isStatSources(options.sources))
+    options.details = `${options.details ?? ''}<p class="hint stat-check-note">${foundry.utils.escapeHTML(game.i18n.localize('CRAWLSPACE.Roll.StatCheckNote'))}</p>`
+  // A Called Play the check didn't need goes to the damage instead.
+  if (result.playBonus && options.difficulty != null && success && calledPlayUse(roll.total, result.playBonus, options.difficulty, naturalD20(roll)) === 'damage')
+    options.details = `${options.details ?? ''}<p class="hint">${foundry.utils.escapeHTML(game.i18n.format('CRAWLSPACE.Aid.PlayToDamage', { n: result.playBonus }))}</p>`
   // A Stat-Opposed check against targets: each target's Difficulty in that stat, and how the roll fared against it.
   const opposed = options.opposed ?? null
   const targets = opposed
     ? (options.targets ?? []).map((target: any) => {
         const difficulty = opposedDifficultyOf(target, opposed, actor)
         const result = outcomeFor(roll, difficulty)
-        return { name: target.name, uuid: target.uuid, difficulty, outcome: outcomeLabel(result, true), success: SUCCESS_OUTCOMES.includes(result) }
+        const label = isNearMiss(roll.total, difficulty, naturalD20(roll)) ? game.i18n.localize('CRAWLSPACE.Roll.NearMiss') : outcomeLabel(result, true)
+        return { name: target.name, uuid: target.uuid, difficulty, outcome: label, grade: result, success: SUCCESS_OUTCOMES.includes(result) }
       })
     : []
   const flavor = await foundry.applications.handlebars.renderTemplate('systems/crawlspace/templates/chat/check.hbs', {
     label: options.label,
     flavor: options.flavor,
     mode: mode === 'normal' ? '' : game.i18n.localize(`CRAWLSPACE.Roll.Mode.${mode}`),
-    outcome: outcome ? outcomeLabel(outcome, options.kind !== 'attack') : null,
+    outcome: outcome ? (isNearMiss(roll.total, options.difficulty, naturalD20(roll)) ? game.i18n.localize('CRAWLSPACE.Roll.NearMiss') : outcomeLabel(outcome, options.kind !== 'attack')) : null,
     success,
     difficulty: options.difficulty,
     details: options.details ?? '',
@@ -254,12 +304,21 @@ export async function rollCheck(actor: any, options: CheckOptions) {
     targets,
   })
   await roll.toMessage(
-    { speaker: ChatMessage.getSpeaker({ actor }), flavor, flags: { crawlspace: { kind: 'check', outcome, sources: options.sources ?? [], ...(opposed ? { opposed, targets } : {}), ...options.flags } } },
+    { speaker: ChatMessage.getSpeaker({ actor }), flavor, flags: { crawlspace: { kind: 'check', outcome, difficulty: options.difficulty ?? null, sources: options.sources ?? [], ...(opposed ? { opposed, targets } : {}), ...options.flags } } },
     { messageMode: messageMode() },
   )
   // A Shield Block check that Major or Critically Fails wears the shield down.
   const blockSkill = shieldBlockSkill(actor)
   if (blockSkill && (options.sources ?? []).includes(blockSkill.name)) await wearShields(actor, outcome)
+  // An opposed check (Hide in Shadows is INT-Opposed) is graded against its targets: its worst result counts for the
+  // no-retry warning, and it succeeds only by beating every target. A Natural 1 is a Critical Fail either way.
+  const natural = naturalD20(roll)
+  const graded = outcome ?? (natural === 1 ? 'Crit miss' : worstOutcome(targets.map((target: any) => target.grade)))
+  const gradedSuccess = success ?? (natural === 1 ? false : targets.length ? targets.every((target: any) => target.success) : null)
+  await noteFailedRetry(actor, graded, options.sources)
+  if (result.showOff && success) await showOffAward(actor, options.label)
+  await afterHideCheck(actor, options.sources, gradedSuccess, natural)
+  if (gradedSuccess && isFirstAid(options.sources)) await cureBloodTrail(firstAidPatients(actor))
   await afterAction(actor)
   return { roll, outcome }
 }
@@ -331,7 +390,10 @@ export function withSizeDamage<T extends { undoubled?: string }>(damage: T, hits
 /** Target defense used against an attack: Evade for everyone in CrawlSpace, 5 up or down for a Mob with Advantage or Disadvantage. */
 export function targetDefense(actor: any): number {
   const evade = Number(actor?.system?.evade?.total) || 0
-  return actor?.type === 'mob' ? (mobDifficulty(evade, mobMode(actor, 'evade')) ?? evade) : evade
+  if (actor?.type !== 'mob') return evade
+  // A Mob's debuff penalties lower its Evade Difficulty too.
+  const penalized = mobPenalized(evade, actor.system?.checkPenalty) ?? evade
+  return mobDifficulty(penalized, mobMode(actor, 'evade')) ?? penalized
 }
 
 /**
@@ -345,18 +407,28 @@ export async function rollAttack(actor: any, attack: AttackSource, options: { fa
   const melee = !attack.ranged && !attack.damage.magic
   const sizes = targets.map((target) => sizeFor(actor, target, melee))
   const sizeNotes = sizes.map((size) => size.note).filter(Boolean)
+  // An Amazing or Critical Evade against these mobs earned Advantage on this Attack (CRB Degrees of Success in Combat).
+  const edge = hasEvadeEdge(actor, targets)
+  if (edge) sizeNotes.push(game.i18n.localize('CRAWLSPACE.Combat.EvadeEdgeUsed'))
+  // A Ranged or Spell Attack with a hostile within 5 ft has Disadvantage; beyond reach, Cover is the dialog's toggle.
+  const distant = !!attack.ranged || !!attack.damage.magic
+  const reach = distant ? hostileInReach(actor) : null
+  if (reach) sizeNotes.push(game.i18n.format('CRAWLSPACE.Aid.InReach', { name: reach.name }))
   const result = await rollD20(actor, {
     label: attack.label,
     kind: 'attack',
-    modifiers: attack.modifiers,
+    modifiers: distant ? [...attack.modifiers, coverModifier()] : attack.modifiers,
     sources: [...attack.sources, ...(attack.ranged ? ['Ranged'] : []), ...(attack.damage.magic ? ['Spells'] : [])],
     fast: options.fast,
     targets,
-    extraModes: sizes.map((size) => size.mode),
+    extraModes: [...sizes.map((size) => size.mode), ...(edge ? ['advantage'] : []), ...(reach ? ['disadvantage'] : [])],
     notes: sizeNotes,
   })
   if (!result) return null
   if (attack.pay && !(await attack.pay())) return null
+  if (edge) await spendEvadeEdge(actor, targets)
+  await revealOnAttack(actor)
+  await spendClueEdge(actor)
   const { roll, mode } = result
   // Damage effects ticked in the dialog add their damage (the base doubles on a Critical Hit, Rank dice don't) or
   // multiply the base dice or the total.
@@ -377,6 +449,9 @@ export async function rollAttack(actor: any, attack: AttackSource, options: { fa
   const natural = naturalD20(roll)
   const floor = Number(actor?.system?.details?.floor ?? actor?.system?.floor) || 0
   const rows = targets.map((target, index) => {
+    // PvP mode: a crawler target Evades against this attack's total instead (effects/table-aids.ts).
+    if (pvpTarget(actor, target))
+      return { name: target.name, uuid: target.uuid, difficulty: roll.total, outcome: game.i18n.format('CRAWLSPACE.Aid.PvpAwaiting', { total: roll.total }) as any, success: natural !== 1, pvpPending: natural !== 1, sizeDamage: mode === 'disadvantage' ? sizes[index].damage : 0 }
     const difficulty = targetDefense(target)
     const outcome: AttackOutcome = attackOutcome(roll.total, difficulty, natural)
     return {
@@ -390,6 +465,12 @@ export async function rollAttack(actor: any, attack: AttackSource, options: { fa
       sizeDamage: mode === 'disadvantage' ? sizes[index].damage : 0,
     }
   })
+  // A Called Play every hit didn't need goes to the damage (not doubled on a Critical Hit).
+  const hits = rows.filter((row) => row.success)
+  if (result.playBonus && hits.length && hits.every((row) => calledPlayUse(roll.total, result.playBonus, row.difficulty, natural) === 'damage')) {
+    attack = { ...attack, damage: { ...attack.damage, rankDice: joinParts(attack.damage.rankDice ?? '', String(result.playBonus)) } }
+    sizeNotes.push(game.i18n.format('CRAWLSPACE.Aid.PlayToDamage', { n: result.playBonus }))
+  }
   const formula = resolveFormulaTokens(attack.damage.formula, { floor })
   // The card's tags name the skills behind the attack and their Ranks (the attack skill, then each ticked damage
   // effect), then the damage types and the rest. The damage itself is on the damage buttons.
@@ -421,6 +502,7 @@ export async function rollAttack(actor: any, attack: AttackSource, options: { fa
           img: attack.img ?? '',
           targets: rows,
           sources: attack.sources,
+          itemId: attack.item?.id ?? '',
         },
       },
     },
@@ -445,6 +527,7 @@ function damageTags(damage: AttackDamage, formula = '') {
     ...(damage.armorPiercing ? [tag('CRAWLSPACE.Item.ArmorPiercing')] : []),
     ...(damage.magic ? [tag('CRAWLSPACE.Item.Magic')] : []),
     ...(damage.area ? [tag('CRAWLSPACE.Item.Area')] : []),
+    ...(damage.ignoreDr ? [tag('CRAWLSPACE.Damage.IgnoresDr')] : []),
   ]
 }
 
@@ -465,9 +548,25 @@ export async function rollDamage(
     details?: string
     /** The attack's skills, spells and weapon (for triggered rules). */
     sources?: string[]
+    /** Per target (by actor UUID): a failed Evade's extra damage and multiplier, and the note shown on its row. */
+    targetMods?: Record<string, { bonus?: number; multiplier?: number; note?: string }>
+    /** False for damage the roller's Die Size effects don't touch (falling, explosions). */
+    dieSize?: boolean
+    /** The item rolled with: a Die Size rule targeting "This item" on it changes this roll. */
+    itemId?: string
   } = {},
 ) {
   const floor = damage.floor ?? (Number(actor?.system?.details?.floor ?? actor?.system?.floor) || 0)
+  // Die Size effects (rules/die-size.ts) on Damage or Healing, the item's name, or the attack's skills and weapon.
+  // A debuff's Clean Up damage is the effect's, not the actor's roll.
+  if (options.dieSize !== false && !(damage as any).fromDebuff) {
+    const names = [options.healing ? 'Healing' : 'Damage', ...String(options.label ?? '').split(':'), options.subtitle ?? '', ...(options.sources ?? []), ...(options.itemId ? [itemRollName(options.itemId)] : [])]
+    const change = dieChangeFor(actor?.system?.dieSizes, names)
+    if (changesDice(change)) {
+      const resize = (formula: string | undefined) => (formula ? resizeFormula(formula, change) : formula)
+      damage = { ...damage, formula: resize(damage.formula) ?? '', rankDice: resize(damage.rankDice), undoubled: resize(damage.undoubled) }
+    }
+  }
   const formula = damageRollFormula(damage, { floor, tier: options.tier })
   if (!formula) return null
   // A formula Foundry can't parse says which formula, rather than the parser's message alone.
@@ -509,6 +608,11 @@ export async function rollDamage(
           armorPiercing: !!damage.armorPiercing,
           magic: !!damage.magic,
           area: !!damage.area,
+          ignoreDr: !!damage.ignoreDr,
+          fromDebuff: damage.fromDebuff ?? '',
+          // First Aid's healing also stops Blood Trail when it is applied (effects/table-aids.ts).
+          firstAid: !!options.healing && isFirstAid([options.label ?? '']),
+          targetMods: options.targetMods ?? {},
           damageKind: damage.kind ?? null,
           magicBase,
           killingBlowSpell: damage.killingBlowSpell,

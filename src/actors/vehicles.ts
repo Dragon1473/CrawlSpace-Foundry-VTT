@@ -77,6 +77,7 @@ export function registerVehicleExplosions() {
       label: game.i18n.format('CRAWLSPACE.Vehicle.Explodes', { vehicle: actor.name }),
       targets: driver ? [driver.uuid] : [],
       details: `<p class="hint">${game.i18n.localize('CRAWLSPACE.Vehicle.ExplodesHint')}</p>`,
+      dieSize: false,
     })
   })
   // Repairing it back above 0% lets it blow up again later.

@@ -650,6 +650,9 @@ export function registerActionHud() {
   for (const hook of ['canvasReady', 'controlToken', 'updateUser']) Hooks.on(hook, () => refreshHud())
   // The Actions and Step/Move under the portrait follow the combat.
   for (const hook of ['crawlspaceEconomyChanged', 'deleteCombat']) Hooks.on(hook, () => hud?.rendered && hud.render())
+  // Conditions add and remove actions (Extinguish while Burned, Escape while Held: effects/crb-effects.ts).
+  for (const hook of ['createActiveEffect', 'deleteActiveEffect', 'updateActiveEffect'])
+    Hooks.on(hook, (effect: any) => hud?.rendered && effect?.parent && effect.parent === (hud as any).actor && hud.render())
   Hooks.once('ready', () => refreshHud())
   // Hotlist slots 1–10 on Shift+1 … Shift+0 (core's hotbar keeps the bare digits); users can rebind them.
   for (let slot = 1; slot <= 10; slot++) {

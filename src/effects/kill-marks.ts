@@ -5,6 +5,7 @@
  * them back. The Kills window still edits the counts by hand.
  */
 import { actorAction } from '../socket'
+import { offerKillLevels } from '../apps/table-tools'
 import { masterOf } from '../actors/pets'
 import { cleanLeaderboard } from '../rules/leaderboard'
 import { creditsKill, killKindOf, onLeaderboard } from '../rules/crawler-marks'
@@ -33,6 +34,8 @@ export async function countKill(victim: any, attackerUuid: string | undefined) {
   if (!key) return
   await victim.setFlag('crawlspace', 'killCounted', killer.uuid)
   await actorAction(killer, 'recordKill', key)
+  // The book's level gains for a Boss or a crawler: a card for the GM to award them.
+  await offerKillLevels(killer, victim)
 }
 
 /** A crawler's health reached 0: the active GM counts it for whoever dealt its last blow. */

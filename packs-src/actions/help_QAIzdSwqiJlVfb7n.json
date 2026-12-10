@@ -1,0 +1,36 @@
+{
+  "_id": "QAIzdSwqiJlVfb7n",
+  "name": "Help",
+  "type": "action",
+  "img": "icons/skills/social/intimidation-impressing.webp",
+  "sort": 800,
+  "system": {
+    "description": "<p>Outside combat, help one targeted ally with a Skill Check before they roll: 1d6 if you have Ranks in the skill, 1d2 if not. Not for Stat Checks or Party Checks.</p>",
+    "notes": "",
+    "source": {
+      "database": "",
+      "id": null,
+      "book": "",
+      "pages": ""
+    },
+    "kind": "action",
+    "behavior": "help",
+    "skills": "",
+    "formula": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "crawlspace",
+    "systemVersion": "0.9.9.38",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!QAIzdSwqiJlVfb7n"
+}

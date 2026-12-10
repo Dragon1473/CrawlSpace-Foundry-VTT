@@ -2,14 +2,18 @@
   {{#if crawl}}
   <ol class="phase-strip">
     {{#each crawl.phases as |phase|}}
-    <li class="phase side-{{phase.side}} {{#if phase.active}}active{{/if}} {{#if phase.past}}past{{/if}}"
-        {{#if @root.crawl.isGM}}data-action="crawlPhase" data-phase="{{phase.index}}"{{/if}} data-tooltip="{{phase.label}}">
+    <li class="phase side-{{phase.side}} {{#if phase.active}}active{{/if}} {{#if phase.past}}past{{/if}} {{#if phase.skipped}}skipped{{/if}}"
+        {{#if @root.crawl.isGM}}data-action="crawlPhase" data-phase="{{phase.index}}"{{/if}} data-tooltip="{{phase.label}}{{#if phase.skipped}} ({{localize 'CRAWLSPACE.Combat.SurpriseSkipped'}}){{/if}}">
       <span class="phase-number">{{phase.number}}</span>
     </li>
     {{/each}}
   </ol>
   <div class="phase-current">
+    <span class="phase-round {{#if crawl.surprise}}surprise{{/if}}">{{#if crawl.surprise}}<i class="fa-solid fa-bolt"></i> {{/if}}{{crawl.roundLabel}}</span>
     <strong>{{crawl.current.label}}</strong>
+    {{#if crawl.canSurprise}}
+      <button type="button" class="surprise" data-action="crawlSurprise" data-tooltip="{{localize 'CRAWLSPACE.Combat.SurpriseStartHint'}}"><i class="fa-solid fa-bolt"></i> {{localize 'CRAWLSPACE.Combat.SurpriseRound'}}</button>
+    {{/if}}
     {{#if crawl.canDeclare}}
       <button type="button" class="declare" data-action="crawlDeclare"><i class="fa-solid fa-bullhorn"></i> {{localize "CRAWLSPACE.Combat.Declare"}}</button>
     {{/if}}
@@ -17,9 +21,11 @@
   {{#if crawl.waiting.length}}
   <ul class="phase-waiting">
     {{#each crawl.waiting}}
-    <li class="{{#if done}}done{{/if}}">
+    <li class="{{#if done}}done{{/if}} {{#if pvpTurn}}pvp-turn{{/if}}">
       <img src="{{img}}" alt="">
       <span>{{name}}</span>
+      {{#if pvpTurn}}<small class="pvp-turn-label" data-tooltip="{{localize 'CRAWLSPACE.Aid.Pvp.TurnHint'}}"><i class="fa-solid fa-play"></i></small>{{/if}}
+      {{#if initiative includeZero=true}}<small class="crawl-initiative" data-tooltip="{{localize 'CRAWLSPACE.Aid.Pvp.InitiativeLabel'}}">{{initiative}}</small>{{/if}}
       {{#if actions}}<small class="crawl-actions {{#if actions.spent}}spent{{/if}}" data-tooltip="{{localize 'CRAWLSPACE.Mob.ActionsHint'}}">{{actions.declared}}/{{actions.total}}</small>{{/if}}
       {{#if canToggle}}<a data-action="crawlDone" data-combatant-id="{{id}}" data-tooltip="{{localize 'CRAWLSPACE.Combat.MarkDone'}}"><i class="fa-solid {{#if done}}fa-square-check{{else}}fa-square{{/if}}"></i></a>{{/if}}
     </li>

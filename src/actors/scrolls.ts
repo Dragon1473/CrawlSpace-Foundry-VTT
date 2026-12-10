@@ -3,6 +3,7 @@
  * Mana, as a temporary copy (like an inherent spell), and uses one up. On the hotlist, an attack spell's scroll joins
  * the Attacks table and any other the Actions tables, listed under the scroll's own name.
  */
+import { tomeRank } from '../rules/crb-rules'
 import { cachedSpellData, findSpellData } from './inherent'
 import { recordUse } from './item-value'
 import { speakerFor } from '../dice/rolls'
@@ -20,17 +21,25 @@ export async function pickScrollSpell(item: any): Promise<{ name: string; rank: 
   const content = `<p>${esc(game.i18n.format('CRAWLSPACE.Scroll.PickHint', { name: item.name }))}</p>
     <label class="crawl-dialog-field"><span>${t('Spell')}</span><input type="text" name="spell" list="${id}" value="${esc(spellFromName(item.name))}" required autofocus></label>
     <datalist id="${id}">${spellNames().map((name) => `<option value="${esc(name)}"></option>`).join('')}</datalist>
-    <label class="crawl-dialog-field"><span>${t('Rank')}</span><input type="number" name="rank" value="${Math.max(1, Number(item.system?.spell?.rank) || 1)}" min="1" step="1"></label>`
+    <label class="crawl-dialog-field"><span>${t('Rank')}</span><input type="number" name="rank" value="${Math.max(1, Number(item.system?.spell?.rank) || 1)}" min="1" step="1"></label>
+    ${isTome(item) ? `<label><input type="checkbox" name="rollRank"> ${esc(t('RollRank'))}</label>` : ''}`
   const picked = await foundry.applications.api.DialogV2.prompt({
     window: { title: game.i18n.format('CRAWLSPACE.Scroll.PickTitle', { name: item.name }), icon: isTome(item) ? 'fa-solid fa-book' : 'fa-solid fa-scroll' },
     content,
     ok: {
       label: t('PickOk'),
-      callback: (_event: Event, button: any) => ({ name: String(button.form.elements.spell.value ?? '').trim(), rank: Math.max(1, Math.floor(Number(button.form.elements.rank.value) || 1)) }),
+      callback: (_event: Event, button: any) => ({ name: String(button.form.elements.spell.value ?? '').trim(), rank: Math.max(1, Math.floor(Number(button.form.elements.rank.value) || 1)), rollRank: !!button.form.elements.rollRank?.checked }),
     },
     rejectClose: false,
   })
-  return picked?.name ? picked : null
+  if (!picked?.name) return null
+  // A tome of unknown Rank: 1d6 − 1, at least 1, rolled in the open.
+  if (picked.rollRank) {
+    const roll = await Roll.create('1d6').evaluate()
+    picked.rank = tomeRank(Number(roll.total) || 1)
+    await roll.toMessage({ flavor: esc(game.i18n.format('CRAWLSPACE.Scroll.RankRolled', { name: item.name, rank: picked.rank })) })
+  }
+  return { name: picked.name, rank: picked.rank }
 }
 
 /** Give a blank scroll or tome its spell: from a tome's title when it names a known spell, else by asking. */

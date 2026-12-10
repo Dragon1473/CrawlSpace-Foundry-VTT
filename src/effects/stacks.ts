@@ -35,7 +35,9 @@ export async function removeStack(effect: any) {
 /** Apply a status (or add a stack if the actor has it). Immunities are checked by addDebuff. */
 export async function applyStatus(actor: any, statusId: string) {
   if (debuffById(statusId)) return actor.addDebuff(statusId)
-  if (withStatus(actor, statusId).length) return
+  // A stacking buff (Damage Reflection) gains a stack instead.
+  const existing = withStatus(actor, statusId)
+  if (existing.length) return isStackable(existing[0]) ? addStack(existing[0]) : undefined
   return actor.toggleStatusEffect(statusId, { active: true, overlay: statusId === 'dead' })
 }
 

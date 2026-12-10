@@ -16,13 +16,14 @@ test('Blade Clap catches edged weapons only, missiles require rank 5', () => {
   for (const extra of [{ toHit: null }, { isArea: true }, { magic: true }, { damageTypes: ['Bludgeoning'] }, { ranged: true }]) assert.equal(bladeClapAllowed({ ...edged, ...extra }, 4), false)
   assert.equal(bladeClapAllowed({ ...edged, ranged: true }, 5), true)
 })
-test('rank 20 needs both floor 7 and a matching cap exception', () => {
+test('rank 20 needs a matching cap exception, on any floor (D9: its benefits wait for Floor 6)', () => {
   const abilities = [{ properties: { effects: [{ type: 'rankCap', target: 'Fireball', value: '20' }] } }]
-  assert.equal(advancementCap('Fireball', 6, abilities), 15)
+  assert.equal(advancementCap('Fireball', 3, abilities), 20)
   assert.equal(advancementCap('Fireball', 7, abilities), 20)
   assert.equal(advancementCap('Ice', 7, abilities), 15)
   assert.equal(advancementCheck(15, 'floor', 7).eligible, false)
   assert.equal(advancementCheck(15, 'floor', 7, true).eligible, true)
+  assert.equal(advancementCheck(15, 'floor', 2, true).eligible, true)
   assert.equal(advancementCheck(5, 'session', 7, true).eligible, false)
 })
 test('grinding preserves actual hours, caps aid, and banks progress between days', () => {

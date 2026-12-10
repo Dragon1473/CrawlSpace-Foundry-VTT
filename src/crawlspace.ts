@@ -34,6 +34,9 @@ import { registerConditionDrops } from './effects/use-conditions'
 import { registerConditionItems } from './effects/condition-items'
 import { registerTriggers } from './effects/triggers'
 import { registerKillMarks } from './effects/kill-marks'
+import { registerTableAids } from './effects/table-aids'
+import { buffStatusEffects, registerBuffs } from './effects/buffs'
+import { registerTableTools } from './apps/table-tools'
 import { createTokenHUD } from './effects/stacks'
 import { createCrawlToken } from './canvas/token-badges'
 import { advanceTime, settleTime, registerTime } from './time'
@@ -261,6 +264,8 @@ Hooks.once('init', () => {
       },
     })
   }
+  // The standard buffs follow, each tagged Internal or External (rules/buffs.ts).
+  CONFIG.statusEffects.push(...buffStatusEffects())
   if (dead) CONFIG.statusEffects.push(dead)
 
   // UI.
@@ -347,6 +352,9 @@ Hooks.once('init', () => {
   registerConditionItems()
   registerTriggers()
   registerKillMarks()
+  registerTableAids()
+  registerBuffs()
+  registerTableTools()
   registerGridCalibration()
   registerSceneConfigTweaks()
   registerItemCreateGroups()
