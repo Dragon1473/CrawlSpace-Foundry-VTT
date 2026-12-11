@@ -1,3 +1,92 @@
+# CrawlSpace for Foundry VTT — DanKoz Development Fork
+
+![Foundry VTT](https://img.shields.io/badge/Foundry_VTT-V14-blue)
+![Upstream Baseline](https://img.shields.io/badge/Upstream-v0.9.9.39-blue)
+![Baseline Tests](https://img.shields.io/badge/Baseline_Tests-606_Passing-brightgreen)
+![License](https://img.shields.io/badge/License-CrawlSpace_Community-blue)
+![Status](https://img.shields.io/badge/Status-Development-orange)
+
+An unofficial development fork of [Mythaell's CrawlSpace for Foundry VTT](https://github.com/mythaell/CrawlSpace-Foundry-VTT).
+
+## About This Fork
+
+As a member of the Dungeon Crawler Carl tabletop RPG community and a tech enthusiast with some coding background, I created this fork as a way to support my group's (seemingly eternal) Game Master from a technical standpoint.
+
+My goal is to explore enhancements, improve gameplay automation, resolve bugs, and expand the functionality available to Game Masters and players, ultimately allowing our GM to spend less time managing the technical aspects of the game and more time running it.
+
+This project also serves as a hands-on software development learning experience, emphasizing test-driven development, regression testing, version control, and automated release management.
+
+Where appropriate, improvements will be submitted to the original project for consideration and potential inclusion in future official releases.
+
+## Current Development Status
+
+| | |
+|---|---|
+| **Upstream Baseline** | v0.9.9.39 |
+| **Compatibility** | Foundry VTT V14 |
+| **Baseline Tests** | 606 passing |
+| **TypeScript Validation** | Passed |
+| **Production Build** | Passed |
+| **Live Gameplay Validation** | Pending |
+
+## Development History
+
+The original experimental release, v0.9.8.49.2, explored improvements to inherent attack spell resolution and condition stack reduction.
+
+Both areas have since received implementations in the upstream project. Development has therefore transitioned to the newer upstream baseline rather than maintaining redundant implementations.
+
+| Enhancement | Status |
+|---|---|
+| Inherent Attack Spell resolution | Superseded by upstream |
+| Reduce Condition Rule Element | Superseded by upstream, pending behavioral validation |
+| Granted inherent spell descriptions | Planned |
+| Embedded inherent spell drag-and-drop | Planned |
+| Granted inherent spell hotlist integration | Planned |
+| Grinding progress viewer and GM editor | Planned |
+
+## Installation and Distribution
+
+Users should install CrawlSpace through the [official upstream releases](https://github.com/mythaell/CrawlSpace-Foundry-VTT/releases).
+
+Beginning with upstream v0.9.9.37, CrawlSpace is distributed under the CrawlSpace Community License. Future distribution of modified builds is subject to that license and any required permission from the original developer.
+
+Earlier experimental releases are retained as historical development work under their applicable licensing terms.
+
+## Repository Structure
+
+| Branch | Purpose |
+|---|---|
+| `fork-home` | Public-facing fork documentation |
+| `main` | Clean upstream mirror |
+| `development` | Development foundation |
+| `fix/*` | Independent bug fixes |
+| `feature/*` | Independent enhancements |
+| `release/*` | Historical experimental releases |
+| `archive/*` | Preserved historical branch references |
+| `sync/*` | Upstream synchronization branches |
+
+## Local Development
+
+The current development baseline has been validated using Node.js 24 and npm 11.
+
+Upstream's release workflow uses Node.js 22.
+
+    npm ci
+    npm test
+    npm run typecheck
+    npm run build
+
+## Acknowledgments
+
+Full credit for the original CrawlSpace system belongs to Mythaell and the contributing CrawlSpace community.
+
+This fork is intended to support the continued development of the system through independent testing, experimentation, and upstream contributions.
+
+---
+
+# Original Project Documentation
+
+
 # CrawlSpace for Foundry VTT
 
 A game system for **Foundry Virtual Tabletop V14** that plays CrawlSpace. It covers:
